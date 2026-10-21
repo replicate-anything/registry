@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-30T08:48:53Z",
+  "generated_at": "2026-10-21T09:56:54Z",
   "schema_version": 2,
-  "n": 14,
+  "n": 15,
   "studies": [
     {
       "folder": "10.1257_aer.91.5.1369",
@@ -294,8 +294,8 @@
         "mathematica": false
       },
       "notes": {
-        "data_unavailable": false,
-        "missing_engine": false
+        "data_unavailable": true,
+        "missing_engine": true
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -442,6 +442,44 @@
       "source_repository_kinds": {
         "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/WJQITU": "dataverse"
       },
+      "maintainer_name": "Macartan Humphreys",
+      "maintainer_email": "macartan.humphreys@wzb.eu"
+    },
+    {
+      "folder": "rep-pnas",
+      "handle": "rep-pnas",
+      "doi": "",
+      "key": "rep-pnas",
+      "title": "Digital literacy alters engagement with emotionally manipulative political content on social media",
+      "authors": "Kristina A. Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke, Macartan Humphreys, Heike Klüver",
+      "year": "2025",
+      "journal": "",
+      "citation_label": "Pedersen et al (2025) \"Digital literacy alters engagement with emotionally manipulative political content on social media\"",
+      "collections": [
+        "IPI"
+      ],
+      "languages": [
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": false,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "",
+      "repo": "replicate-anything/rep-pnas-2026",
+      "study_url": "https://github.com/replicate-anything/rep-pnas-2026",
+      "source_repository": "",
+      "source_repository_kind": "",
+      "source_repositories": [],
+      "source_repository_kinds": [],
       "maintainer_name": "Macartan Humphreys",
       "maintainer_email": "macartan.humphreys@wzb.eu"
     },
@@ -663,6 +701,10 @@
       {
         "value": "10.1017/s0003055421001143",
         "label": "Madsen et al (2021) Sovereignty,..."
+      },
+      {
+        "value": "rep-pnas",
+        "label": "Pedersen et al (2025) Digital..."
       },
       {
         "value": "10.1038/s41591-021-01454-y",

@@ -60,4 +60,4 @@ See `vignette("folder-replication-checklist", package = "replicateEverything")`.
 - `scripts/build_outputs.R` builds folder-backed papers only when a local checkout is available as a monorepo sibling (outputs are otherwise built in the study repo via `build_study_outputs()`).
 - `index.csv` `repo` column should name the study repository slug.
 - For local monorepo development, clone the study repo as a sibling folder (e.g. `rep-10.1017-S0003055403000534`) and set `replicateEverything.use_sibling_packages = TRUE`.
-- **Substantive checks:** encourage submitters to add `tests/substantive/<step_id>.R` comparing replicated estimates to published benchmarks (see Fearon & Laitin `tab_1`). [check_replication()] and [audit_everything()] report and run these when present.
+- **Substantive checks:** encourage submitters to add `tests/substantive/<step_id>.R` comparing replicated estimates to published benchmarks (see Fearon & Laitin `tab_1`). [check_and_bake_study()] and [audit_everything()] report and run these when present.
