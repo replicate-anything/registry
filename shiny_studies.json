@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:14:56Z",
+  "generated_at": "2026-12-10T14:28:44Z",
   "schema_version": 2,
   "n": 15,
   "studies": [
@@ -43,48 +43,6 @@
       ],
       "source_repository_kinds": {
         "https://economics.mit.edu/people/faculty/daron-acemoglu/data-archive": "personal"
-      },
-      "maintainer_name": "Macartan Humphreys",
-      "maintainer_email": "macartan.humphreys@wzb.eu"
-    },
-    {
-      "folder": "10.1073_pnas.2618942123",
-      "handle": "10.1073_pnas.2618942123",
-      "doi": "10.1073/pnas.2618942123",
-      "key": "10.1073/pnas.2618942123",
-      "title": "Digital literacy alters engagement with emotionally manipulative political content on social media",
-      "authors": "Kristina Aleksandrovna Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke, Macartan Humphreys, Heike Klüver",
-      "year": "2026",
-      "journal": "Proceedings of the National Academy of Sciences",
-      "citation_label": "Aleksandrovna Pedersen et al (2026) \"Digital literacy alters engagement with emotionally manipulative political content on social media\"",
-      "collections": [
-        "IPI"
-      ],
-      "languages": [
-        "r"
-      ],
-      "engines": {
-        "r": true,
-        "stata": false,
-        "python": false,
-        "mathematica": false
-      },
-      "notes": {
-        "data_unavailable": false,
-        "missing_engine": false
-      },
-      "related_upstream": [],
-      "related_downstream": [],
-      "article_url": "https://www.pnas.org/doi/10.1073/pnas.2618942123",
-      "repo": "replicate-anything/rep-10.1073-pnas.2618942123",
-      "study_url": "https://github.com/replicate-anything/rep-10.1073-pnas.2618942123",
-      "source_repository": "https://osf.io/js9ra/overview",
-      "source_repository_kind": "osf",
-      "source_repositories": [
-        "https://osf.io/js9ra/overview"
-      ],
-      "source_repository_kinds": {
-        "https://osf.io/js9ra/overview": "osf"
       },
       "maintainer_name": "Macartan Humphreys",
       "maintainer_email": "macartan.humphreys@wzb.eu"
@@ -488,6 +446,48 @@
       "maintainer_email": "macartan.humphreys@wzb.eu"
     },
     {
+      "folder": "10.1073_pnas.2618942123",
+      "handle": "10.1073_pnas.2618942123",
+      "doi": "10.1073/pnas.2618942123",
+      "key": "10.1073/pnas.2618942123",
+      "title": "Digital literacy alters engagement with emotionally manipulative political content on social media",
+      "authors": "Kristina A. Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke, Macartan Humphreys, Heike Klüver",
+      "year": "2026",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "citation_label": "Pedersen et al (2026) \"Digital literacy alters engagement with emotionally manipulative political content on social media\"",
+      "collections": [
+        "IPI"
+      ],
+      "languages": [
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": false,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "https://www.pnas.org/doi/10.1073/pnas.2618942123",
+      "repo": "replicate-anything/rep-10.1073-pnas.2618942123",
+      "study_url": "https://github.com/replicate-anything/rep-10.1073-pnas.2618942123",
+      "source_repository": "https://wzb-ipi.github.io/digital-literacy/2_analysis.html",
+      "source_repository_kind": "personal",
+      "source_repositories": [
+        "https://wzb-ipi.github.io/digital-literacy/2_analysis.html"
+      ],
+      "source_repository_kinds": {
+        "https://wzb-ipi.github.io/digital-literacy/2_analysis.html": "personal"
+      },
+      "maintainer_name": "Macartan Humphreys",
+      "maintainer_email": "macartan.humphreys@wzb.eu"
+    },
+    {
       "folder": "10.1038_s41591-021-01454-y",
       "handle": "10.1038_s41591-021-01454-y",
       "doi": "10.1038/s41591-021-01454-y",
@@ -671,10 +671,6 @@
         "label": "Acemoglu et al (2001) The Colonial..."
       },
       {
-        "value": "10.1073/pnas.2618942123",
-        "label": "Aleksandrovna Pedersen et al (2026) Digital..."
-      },
-      {
         "value": "10.1596/1813-9450-10626",
         "label": "Bertoli et al (2023) Migration,..."
       },
@@ -709,6 +705,10 @@
       {
         "value": "10.1017/s0003055421001143",
         "label": "Madsen et al (2021) Sovereignty,..."
+      },
+      {
+        "value": "10.1073/pnas.2618942123",
+        "label": "Pedersen et al (2026) Digital..."
       },
       {
         "value": "10.1038/s41591-021-01454-y",
