@@ -8,10 +8,12 @@ paper:
     content on social media
   journal: Proceedings of the National Academy of Sciences
   year: 2026
-  authors: Kristina A. Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke,
-    Macartan Humphreys, Heike Klüver
+  authors: Kristina Aleksandrovna Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes
+    Giesecke, Macartan Humphreys, Heike Klüver
+  abstract: |
+    Emotionally charged political content thrives in short-form video environments optimized for attention and rapid interaction. Can digital literacy interventions alter how individuals respond to such content? We conducted a preregistered online experiment during the 2025 German election in which over 4,400 participants were randomly assigned to an interactive workshop on recognizing emotional manipulation and then exposed to a TikTok-like social media platform containing authentic political and entertainment videos. The intervention reduced liking and increased reporting of emotionally manipulative political posts in the short term, but not in the longer term. Treated participants also watched longer and skipped less, consistent with greater attention to content. Our findings provide behavioral evidence that brief, scalable interventions can alter observed engagement with emotionally manipulative political content, at least in the short run.
   article_url: https://www.pnas.org/doi/10.1073/pnas.2618942123
-  source_repository: https://github.com/replicate-anything/rep-10.1073-pnas.2618942123
+  source_repository: https://osf.io/js9ra/overview
   materials: folder
   study_repo: replicate-anything/rep-10.1073-pnas.2618942123
   study_ref: main
