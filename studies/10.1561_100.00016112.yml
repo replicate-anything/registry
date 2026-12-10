@@ -1,0 +1,33 @@
+# Lightweight registry stub for a folder-backed study.
+# Generated from study replication.yml by sync_study_to_registry().
+# Registry folder: 10.1561_100.00016112
+
+paper:
+  doi: 10.1561/100.00016112
+  title: The Long-lasting Effects of Newspaper Op-Eds on Public Opinion
+  journal: Quarterly Journal of Political Science
+  year: '2018'
+  authors:
+  - Coppock
+  - Ekins
+  - Kirby
+  abstract: Maintained reproduction. Every table and figure here is rerun from the
+    deposited data by the maintained rewrite, and the ground_truth step compares every
+    number the article prints with the deposit's own code and with the rewrite. The
+    exhibits are the rewrite's output, not facsimiles of the published ones. Corrections
+    to the published article are listed in https://github.com/active-maintenance-aec/coppock_ekins_kirby_2018/blob/main/coppock_ekins_kirby_2018_errata.pdf
+  study_url: https://github.com/active-maintenance-aec/coppock_ekins_kirby_2018
+  source_repository: https://doi.org/10.7910/DVN/3KBCJF
+  materials: folder
+  study_repo: active-maintenance-aec/coppock_ekins_kirby_2018
+  study_ref: main
+  study_folder: coppock_ekins_kirby_2018
+repo: active-maintenance-aec/coppock_ekins_kirby_2018
+maintainer:
+  name: Alexander Coppock
+  email: alex.coppock@northwestern.edu
+collections:
+- Alex Coppock's papers
+languages:
+- r
+

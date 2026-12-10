@@ -1,0 +1,35 @@
+# Lightweight registry stub for a folder-backed study.
+# Generated from study replication.yml by sync_study_to_registry().
+# Registry folder: 10.1017_pan.2016.6
+
+paper:
+  doi: 10.1017/pan.2016.6
+  title: Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes
+    in Randomized Experiments
+  journal: Political Analysis
+  year: '2017'
+  authors:
+  - Coppock
+  - Gerber
+  - Green
+  - Kern
+  abstract: Maintained reproduction. Every table and figure here is rerun from the
+    deposited data by the maintained rewrite, and the ground_truth step compares every
+    number the article prints with the deposit's own code and with the rewrite. The
+    exhibits are the rewrite's output, not facsimiles of the published ones. Corrections
+    to the published article are listed in https://github.com/active-maintenance-aec/coppock_etal_2017/blob/main/coppock_etal_2017_errata.pdf
+  study_url: https://github.com/active-maintenance-aec/coppock_etal_2017
+  source_repository: https://doi.org/10.7910/DVN/AQB4MP
+  materials: folder
+  study_repo: active-maintenance-aec/coppock_etal_2017
+  study_ref: main
+  study_folder: coppock_etal_2017
+repo: active-maintenance-aec/coppock_etal_2017
+maintainer:
+  name: Alexander Coppock
+  email: alex.coppock@northwestern.edu
+collections:
+- Alex Coppock's papers
+languages:
+- r
+

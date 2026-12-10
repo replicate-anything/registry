@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T14:28:44Z",
+  "generated_at": "2026-12-10T22:11:38Z",
   "schema_version": 2,
-  "n": 15,
+  "n": 17,
   "studies": [
     {
       "folder": "10.1257_aer.91.5.1369",
@@ -133,6 +133,90 @@
       },
       "maintainer_name": "Macartan Humphreys",
       "maintainer_email": "macartan.humphreys@wzb.eu"
+    },
+    {
+      "folder": "10.1017_pan.2016.6",
+      "handle": "10.1017_pan.2016.6",
+      "doi": "10.1017/pan.2016.6",
+      "key": "10.1017/pan.2016.6",
+      "title": "Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments",
+      "authors": "Coppock, Gerber, Green, Kern",
+      "year": "2017",
+      "journal": "Political Analysis",
+      "citation_label": "Coppock and Green (2017) \"Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments\"",
+      "collections": [
+        "Alex Coppock's papers"
+      ],
+      "languages": [
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": false,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "",
+      "repo": "active-maintenance-aec/coppock_etal_2017",
+      "study_url": "https://github.com/active-maintenance-aec/coppock_etal_2017",
+      "source_repository": "https://doi.org/10.7910/DVN/AQB4MP",
+      "source_repository_kind": "dataverse",
+      "source_repositories": [
+        "https://doi.org/10.7910/DVN/AQB4MP"
+      ],
+      "source_repository_kinds": {
+        "https://doi.org/10.7910/DVN/AQB4MP": "dataverse"
+      },
+      "maintainer_name": "Alexander Coppock",
+      "maintainer_email": "alex.coppock@northwestern.edu"
+    },
+    {
+      "folder": "10.1561_100.00016112",
+      "handle": "10.1561_100.00016112",
+      "doi": "10.1561/100.00016112",
+      "key": "10.1561/100.00016112",
+      "title": "The Long-lasting Effects of Newspaper Op-Eds on Public Opinion",
+      "authors": "Coppock, Ekins, Kirby",
+      "year": "2018",
+      "journal": "Quarterly Journal of Political Science",
+      "citation_label": "Coppock and Kirby (2018) \"The Long-lasting Effects of Newspaper Op-Eds on Public Opinion\"",
+      "collections": [
+        "Alex Coppock's papers"
+      ],
+      "languages": [
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": false,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "",
+      "repo": "active-maintenance-aec/coppock_ekins_kirby_2018",
+      "study_url": "https://github.com/active-maintenance-aec/coppock_ekins_kirby_2018",
+      "source_repository": "https://doi.org/10.7910/DVN/3KBCJF",
+      "source_repository_kind": "dataverse",
+      "source_repositories": [
+        "https://doi.org/10.7910/DVN/3KBCJF"
+      ],
+      "source_repository_kinds": {
+        "https://doi.org/10.7910/DVN/3KBCJF": "dataverse"
+      },
+      "maintainer_name": "Alexander Coppock",
+      "maintainer_email": "alex.coppock@northwestern.edu"
     },
     {
       "folder": "10.1177_00491241211036161",
@@ -679,6 +763,14 @@
         "label": "Blair et al (2022) Preventing..."
       },
       {
+        "value": "10.1017/pan.2016.6",
+        "label": "Coppock and Green (2017) Combining..."
+      },
+      {
+        "value": "10.1561/100.00016112",
+        "label": "Coppock and Kirby (2018) The..."
+      },
+      {
         "value": "10.1177/00491241211036161",
         "label": "Dawid et al (2022) Bounding Causes..."
       },
@@ -735,6 +827,10 @@
       {
         "value": "AER",
         "label": "AER"
+      },
+      {
+        "value": "Alex Coppock's papers",
+        "label": "Alex Coppock's papers"
       },
       {
         "value": "APSR",
