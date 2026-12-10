@@ -1,22 +1,22 @@
 {
   "patience": "NA",
-  "started_at": "2026-10-21T09:56:54Z",
-  "finished_at": "2026-10-21T09:56:54Z",
-  "studies": 15,
-  "runs": 127,
-  "success": 118,
+  "started_at": "2026-12-10T14:11:10Z",
+  "finished_at": "2026-12-10T14:11:10Z",
+  "studies": 16,
+  "runs": 157,
+  "success": 148,
   "failed": 7,
   "timed_out": 7,
   "skipped": 2,
   "substantive_failed": 0,
   "missing_engine": 1,
   "progress": {
-    "replicating": 118,
+    "replicating": 148,
     "timed_out": 7,
     "substantive_fail": 0,
     "missing_engine": 1,
     "other": 1,
-    "total": 127
+    "total": 157
   },
   "missing_source_repository": []
 }

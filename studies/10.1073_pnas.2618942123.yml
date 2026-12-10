@@ -1,19 +1,22 @@
 # Lightweight registry stub for a folder-backed study.
 # Generated from study replication.yml by sync_study_to_registry().
-# Registry folder: rep-pnas
+# Registry folder: 10.1073_pnas.2618942123
 
 paper:
-  study_handle: rep-pnas
+  doi: https://doi.org/10.1073/pnas.2618942123
   title: Digital literacy alters engagement with emotionally manipulative political
     content on social media
-  year: 2025
+  journal: Proceedings of the National Academy of Sciences
+  year: 2026
   authors: Kristina A. Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke,
     Macartan Humphreys, Heike Klüver
+  article_url: https://www.pnas.org/doi/10.1073/pnas.2618942123
+  source_repository: https://github.com/replicate-anything/rep-10.1073-pnas.2618942123
   materials: folder
-  study_repo: replicate-anything/rep-pnas-2026
+  study_repo: replicate-anything/rep-10.1073-pnas.2618942123
   study_ref: main
-  study_folder: rep-pnas-2026
-repo: replicate-anything/rep-pnas-2026
+  study_folder: rep-10.1073-pnas.2618942123
+repo: replicate-anything/rep-10.1073-pnas.2618942123
 maintainer:
   name: Macartan Humphreys
   email: macartan.humphreys@wzb.eu
