@@ -1,0 +1,328 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-12T08:15:28Z",
+  "doi": "10.1257/aer.91.5.1369",
+  "folder": "10.1257_aer.91.5.1369",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "tab_1",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Summary Statistics",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tab_1.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 1.5,
+      "timed_out": false,
+      "runtime_label": "1.5s"
+    },
+    {
+      "id": "tab_1_stata",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Summary Statistics (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_1_stata.log",
+        "outputs/tab_1_stata.html"
+      ],
+      "code": "code/tab_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 27.97,
+      "timed_out": false,
+      "runtime_label": "28s"
+    },
+    {
+      "id": "tab_2",
+      "group": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "OLS Regressions",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "code/tab_2.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.39,
+      "timed_out": false,
+      "runtime_label": "0.4s"
+    },
+    {
+      "id": "tab_2_stata",
+      "group": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "OLS Regressions (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_2_stata.log",
+        "outputs/tab_2_stata.html"
+      ],
+      "code": "code/tab_2.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 120.19,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "runtime_label": "timeout (120s)"
+    },
+    {
+      "id": "tab_3",
+      "group": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Determinants of Institutions",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html"
+      ],
+      "code": "code/tab_3.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.5,
+      "timed_out": false,
+      "runtime_label": "0.5s"
+    },
+    {
+      "id": "tab_3_stata",
+      "group": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Determinants of Institutions (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_3_stata.log",
+        "outputs/tab_3_stata.html"
+      ],
+      "code": "code/tab_3.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 120.31,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "runtime_label": "timeout (120s)"
+    },
+    {
+      "id": "tab_4",
+      "group": "tab_4",
+      "type": "table",
+      "label": "Table 4",
+      "description": "IV Regressions of Log GDP per Capita",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_4.html"
+      ],
+      "code": "code/tab_4.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.46,
+      "timed_out": false,
+      "runtime_label": "0.5s"
+    },
+    {
+      "id": "tab_4_stata",
+      "group": "tab_4",
+      "type": "table",
+      "label": "Table 4",
+      "description": "IV Regressions of Log GDP per Capita (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_4_stata.log",
+        "outputs/tab_4_stata.html"
+      ],
+      "code": "code/tab_4.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 120.07,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "runtime_label": "timeout (120s)"
+    },
+    {
+      "id": "tab_5",
+      "group": "tab_5",
+      "type": "table",
+      "label": "Table 5",
+      "description": "IV Regressions of Log GDP per Capita with Additional Controls",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_5.html"
+      ],
+      "code": "code/tab_5.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.11,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    },
+    {
+      "id": "tab_5_stata",
+      "group": "tab_5",
+      "type": "table",
+      "label": "Table 5",
+      "description": "IV Regressions with Additional Controls (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_5_stata.log",
+        "outputs/tab_5_stata.html"
+      ],
+      "code": "code/tab_5.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 120.05,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "runtime_label": "timeout (120s)"
+    },
+    {
+      "id": "tab_6",
+      "group": "tab_6",
+      "type": "table",
+      "label": "Table 6",
+      "description": "Robustness Checks for IV Regressions with Log GDP Per Capita",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_6.html"
+      ],
+      "code": "code/tab_6.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.14,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    },
+    {
+      "id": "tab_6_stata",
+      "group": "tab_6",
+      "type": "table",
+      "label": "Table 6",
+      "description": "Robustness Checks (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_6_stata.log",
+        "outputs/tab_6_stata.html"
+      ],
+      "code": "code/tab_6.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 120.23,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "runtime_label": "timeout (120s)"
+    },
+    {
+      "id": "tab_7",
+      "group": "tab_7",
+      "type": "table",
+      "label": "Table 7",
+      "description": "Geography and Health Variables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_7.html"
+      ],
+      "code": "code/tab_7.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.17,
+      "timed_out": false,
+      "runtime_label": "0.2s"
+    },
+    {
+      "id": "tab_7_stata",
+      "group": "tab_7",
+      "type": "table",
+      "label": "Table 7",
+      "description": "Geography and Health Variables (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_7_stata.log",
+        "outputs/tab_7_stata.html"
+      ],
+      "code": "code/tab_7.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 37.72,
+      "timed_out": false,
+      "runtime_label": "38s"
+    },
+    {
+      "id": "tab_8",
+      "group": "tab_8",
+      "type": "table",
+      "label": "Table 8",
+      "description": "Overidentification Tests",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_8.html"
+      ],
+      "code": "code/tab_8.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.21,
+      "timed_out": false,
+      "runtime_label": "0.2s"
+    },
+    {
+      "id": "tab_8_stata",
+      "group": "tab_8",
+      "type": "table",
+      "label": "Table 8",
+      "description": "Overidentification Tests (original MIT Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_8_stata.log",
+        "outputs/tab_8_stata.html"
+      ],
+      "code": "code/tab_8.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 120.2,
+      "timed_out": true,
+      "timeout_seconds": 120,
+      "runtime_label": "timeout (120s)"
+    }
+  ]
+}

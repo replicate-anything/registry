@@ -1,0 +1,178 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-11T22:41:40Z",
+  "doi": "10.1017/pan.2016.6",
+  "folder": "10.1017_pan.2016.6",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "deposit",
+      "type": "transform",
+      "label": "Deposit",
+      "description": "Verify every file of the deposited archive against its checksum",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/deposit.csv"
+      ],
+      "code": "replicate_everything/steps.R"
+    },
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Table 1: attrition by treatment condition, initial and follow-up samples. Errata entry 3 applies to this exhibit as published; see the errata linked in the abstract.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 3.45,
+      "timed_out": false,
+      "runtime_label": "3.4s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Table 2: Wave 2 outcome means by condition, for initial responders and for the double sampled responders recruited from among the initial nonrespondents.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 2.4,
+      "timed_out": false,
+      "runtime_label": "2.4s"
+    },
+    {
+      "id": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Table 3: worst-case bounds on the Polarized versus Moderate ATE on Perceived Polarization, without double sampling, with it, and with poststratification.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.53,
+      "timed_out": false,
+      "runtime_label": "0.5s"
+    },
+    {
+      "id": "tab_a1",
+      "type": "table",
+      "label": "Table A1",
+      "description": "Appendix Table 1: immediate and over-time treatment effects on Perceived Polarization and Extremity, estimated among initial Wave 2 responders under the assumption that missingness is independent of potential outcomes.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_a1.html"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 6.75,
+      "timed_out": false,
+      "runtime_label": "6.8s"
+    },
+    {
+      "id": "tab_a2",
+      "type": "table",
+      "label": "Table A2",
+      "description": "Appendix Table 2: double sampling worst-case bounds for all three pairwise treatment comparisons on both dependent variables, as promised in the preanalysis plan.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_a2.html"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.67,
+      "timed_out": false,
+      "runtime_label": "0.7s"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "Figure 1 and Appendix Figure 1: identification region and expected 95% confidence interval for the ATE as a function of the follow-up response rate.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 12.5,
+      "timed_out": false,
+      "runtime_label": "12s"
+    },
+    {
+      "id": "fig_2",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Figure 2: sensitivity of the Polarized versus Moderate bounds to violations of ignorability among the follow-up nonrespondents, indexed by the mixing parameter delta, together with the delta star at which the 90% interval first covers zero.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2.png"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 1.65,
+      "timed_out": false,
+      "runtime_label": "1.6s"
+    },
+    {
+      "id": "fig_a1",
+      "type": "figure",
+      "label": "Figure A1",
+      "description": "Figure 1 and Appendix Figure 1: identification region and expected 95% confidence interval for the ATE as a function of the follow-up response rate.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_a1.png"
+      ],
+      "code": "replicate_everything/steps.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 7.7,
+      "timed_out": false,
+      "runtime_label": "7.7s"
+    },
+    {
+      "id": "ground_truth",
+      "type": "transform",
+      "label": "Ground truth",
+      "description": "Compare every published number with the deposit rerun and the maintained rewrite; halt on a gate failure",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [],
+      "code": "replicate_everything/steps.R"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T22:11:38Z",
-  "schema_version": 2,
+  "generated_at": "2026-12-10T22:56:58Z",
+  "schema_version": 3,
   "n": 17,
   "studies": [
     {
@@ -30,6 +30,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 3.53,
+        "timed_out": false,
+        "runtime_label": "3.5s"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -75,6 +83,14 @@
         "data_unavailable": false,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 22.54,
+        "timed_out": false,
+        "runtime_label": "23s"
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "",
@@ -118,6 +134,14 @@
         "data_unavailable": false,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 5.11,
+        "timed_out": false,
+        "runtime_label": "5.1s"
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "https://doi.org/10.1017/S0003055422000284",
@@ -159,6 +183,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": "NA",
+        "timed_out": false,
+        "runtime_label": ""
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -202,6 +234,14 @@
         "data_unavailable": false,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": "NA",
+        "timed_out": false,
+        "runtime_label": ""
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "",
@@ -243,6 +283,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 0.2,
+        "timed_out": false,
+        "runtime_label": "0.2s"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -286,6 +334,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 4.46,
+        "timed_out": false,
+        "runtime_label": "4.5s"
       },
       "related_upstream": [],
       "related_downstream": [
@@ -339,6 +395,14 @@
         "data_unavailable": true,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 8.99,
+        "timed_out": false,
+        "runtime_label": "9.0s"
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "",
@@ -380,6 +444,14 @@
       "notes": {
         "data_unavailable": true,
         "missing_engine": true
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 10.38,
+        "timed_out": false,
+        "runtime_label": "10s"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -424,6 +496,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": true
+      },
+      "audit": {
+        "audited": true,
+        "passed": false,
+        "ground_truth": null,
+        "seconds": 180.31,
+        "timed_out": true,
+        "runtime_label": "timeout (180s)"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -471,6 +551,14 @@
         "data_unavailable": false,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 28.66,
+        "timed_out": false,
+        "runtime_label": "29s"
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "",
@@ -512,6 +600,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 14.54,
+        "timed_out": false,
+        "runtime_label": "15s"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -555,6 +651,14 @@
         "data_unavailable": false,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 7.5,
+        "timed_out": false,
+        "runtime_label": "7.5s"
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "https://www.pnas.org/doi/10.1073/pnas.2618942123",
@@ -596,6 +700,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 42.05,
+        "timed_out": false,
+        "runtime_label": "42s"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -639,6 +751,14 @@
         "data_unavailable": false,
         "missing_engine": false
       },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 0.07,
+        "timed_out": false,
+        "runtime_label": "0.1s"
+      },
       "related_upstream": [],
       "related_downstream": [],
       "article_url": "",
@@ -678,6 +798,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": null,
+        "seconds": 0.22,
+        "timed_out": false,
+        "runtime_label": "0.2s"
       },
       "related_upstream": [
         {
@@ -730,6 +858,14 @@
       "notes": {
         "data_unavailable": false,
         "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 15.18,
+        "timed_out": false,
+        "runtime_label": "15s"
       },
       "related_upstream": [],
       "related_downstream": [],
