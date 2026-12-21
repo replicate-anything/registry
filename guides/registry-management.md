@@ -71,9 +71,13 @@ Optionally re-render the HTML catalog (also writes a full `index.csv` with
 
 ```bash
 quarto render index.qmd
+# If GitHub Pages publishes docs/ at the site root:
+# copy index.html docs/index.html
 ```
 
-Commit `index.csv`, `index.html`, and changed `studies/*.yml`.
+The cover table lists public `studies/*.yml` stubs (drafts in `drafts/` stay out). Re-render it when the study list changes. Audit jobs update `docs/audit_everything.html`; they do not refresh the cover bibliography.
+
+Commit `index.csv`, `index.html`, `docs/index.html`, and changed `studies/*.yml`.
 
 ## Check artifact consistency
 

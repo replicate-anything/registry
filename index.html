@@ -2199,11 +2199,11 @@ vertical-align: -.125em;
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
 
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -2212,7 +2212,7 @@ vertical-align: -.125em;
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -2224,170 +2224,417 @@ vertical-align: -.125em;
 </header>
 
 
-<p>Welcome to the <strong>Replication Registry</strong>. This catalog lists replication packages from stub files in <code>studies/</code> (<code>&lt;folder&gt;.yml</code>), one row per study.</p>
-<p>Code, data, and artifacts live in <strong>folder-backed study repos</strong> or <strong>package-backed</strong> study packages linked from each stub.</p>
-<p>For folder-backed studies, build display artifacts in the study repository:</p>
+<p>Welcome to the <strong>Replication Registry</strong>. This catalog lists public replication packages from stub files in <code>studies/</code> (<code>&lt;folder&gt;.yml</code>), one row per study. Draft stubs in <code>drafts/</code> are omitted.</p>
+<p>Code, data, and artifacts live in study repos linked from each stub. Root <code>replication.yml</code> maps the DAG; canonical folders are <code>code/</code>, <code>data/</code>, and <code>outputs/</code>.</p>
+<p>This page is a bibliography of registered studies. It updates when the study list changes (<code>quarto render index.qmd</code>). Audit status belongs in the <a href="https://replicate-anything.github.io/registry/audit_everything.html">registry audit report</a> and in Shiny exhibit rows.</p>
+<p>Build display artifacts in the study repository:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>replicateEverything<span class="sc">::</span><span class="fu">build_study_outputs</span>(<span class="st">&quot;.&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For package-backed studies, use <code>build_study_outputs()</code> in the study package.</p>
 <p>Verify precomputed files are present (run after clone or before Shiny):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/validate_outputs.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Each replication script in a study repo follows a fixed layout: <code>library()</code> calls at the top, then analysis functions (<code>make_*</code>), then optional display functions (<code>format_*</code>), then a one-line execute footer that loads <code>data/...</code> and runs the pipeline.</p>
 <p>Artifacts store <strong>analysis output</strong> (e.g. <code>.rds</code> model objects) when <code>replication.yml</code> defines a separate <code>format:</code> step; otherwise they store display-ready output (<code>.html</code>, <code>.png</code>). The Shiny app applies <code>format_*</code> at display time when registered.</p>
 <div class="cell">
+<style type="text/css">
+.registry-catalog {
+width: 100%;
+table-layout: fixed;
+}
+.registry-catalog colgroup col:nth-child(1),
+.registry-catalog colgroup col:nth-child(2),
+.registry-catalog colgroup col:nth-child(8) {
+width: 3.2rem !important;
+}
+.registry-catalog colgroup col:nth-child(3) {
+width: 44% !important;
+}
+.registry-catalog colgroup col:nth-child(4) {
+width: 14% !important;
+}
+.registry-catalog colgroup col:nth-child(5) {
+width: 5% !important;
+}
+.registry-catalog colgroup col:nth-child(6) {
+width: 10% !important;
+}
+.registry-catalog colgroup col:nth-child(7) {
+width: 16% !important;
+}
+.registry-catalog th:nth-child(1),
+.registry-catalog td:nth-child(1),
+.registry-catalog th:nth-child(2),
+.registry-catalog td:nth-child(2),
+.registry-catalog th:nth-child(8),
+.registry-catalog td:nth-child(8) {
+width: 2.6rem;
+text-align: center !important;
+white-space: nowrap;
+vertical-align: middle;
+}
+.registry-catalog th:nth-child(3),
+.registry-catalog td:nth-child(3) {
+width: 44%;
+min-width: 18rem;
+}
+.registry-catalog td:nth-child(7) {
+white-space: nowrap;
+max-width: 12rem;
+}
+.registry-catalog a.reg-icon {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+color: #0d6efd;
+text-decoration: none;
+}
+.registry-catalog a.reg-icon:hover {
+color: #0a58ca;
+}
+.registry-catalog a.reg-icon svg {
+display: block;
+}
+.registry-catalog .doi-badge {
+display: inline-block;
+font-size: 0.68rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+border: 1px solid currentColor;
+border-radius: 0.2rem;
+padding: 0.05rem 0.22rem;
+line-height: 1.2;
+}
+</style>
+</div>
+<div class="cell" data-tbl-colwidths="[5,6,40,12,6,10,16,5]">
 <div class="cell-output-display">
-<table class="table table-striped caption-top table-sm small">
+<table class="table table-striped registry-catalog caption-top table-sm small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Folder</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Stub</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">DOI</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Title</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Journal</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Year</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Year</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Collections</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Authors</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Repository</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Repo</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="studies/10.1257_aer.20250166.yml">10.1257_aer.20250166</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1257/aer.20250166">10.1257/aer.20250166</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1257_aer.20250166.yml" title="Registry stub: 10.1257_aer.20250166" aria-label="Registry stub: 10.1257_aer.20250166" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1257/aer.20250166" class="reg-icon" aria-label="DOI: 10.1257/aer.20250166" target="_blank" rel="noopener noreferrer" title="DOI: 10.1257/aer.20250166"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
 <td style="text-align: left;">American Economic Review</td>
-<td style="text-align: right;">2026</td>
+<td style="text-align: left;">2026</td>
 <td style="text-align: left;">AER</td>
-<td style="text-align: left;">Robert W. Hahn, Nathaniel Hendren, Robert D. Metcalfe, Ben Sprung-Keyser</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1257-aer.20250166">replicate-anything/rep-10.1257-aer.20250166</a></td>
+<td style="text-align: left;"><span title="Robert W. Hahn, Nathaniel Hendren, Robert D. Metcalfe, Ben Sprung-Keyser">Robert W. Hahn et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1257-aer.20250166" title="Repository: replicate-anything/rep-10.1257-aer.20250166" aria-label="Repository: replicate-anything/rep-10.1257-aer.20250166" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="studies/10.1017_s0003055426101622.yml">10.1017_s0003055426101622</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055426101622">10.1017/s0003055426101622</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1017_s0003055426101622.yml" title="Registry stub: 10.1017_s0003055426101622" aria-label="Registry stub: 10.1017_s0003055426101622" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055426101622" class="reg-icon" aria-label="DOI: 10.1017/s0003055426101622" target="_blank" rel="noopener noreferrer" title="DOI: 10.1017/s0003055426101622"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs</td>
 <td style="text-align: left;">American Political Science Review</td>
-<td style="text-align: right;">2026</td>
+<td style="text-align: left;">2026</td>
 <td style="text-align: left;">APSR</td>
-<td style="text-align: left;">Velez, Yamil Ricardo, Liu, Patrick, Clifford, Scott</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1017-s0003055426101622">replicate-anything/rep-10.1017-s0003055426101622</a></td>
+<td style="text-align: left;"><span title="Velez, Yamil Ricardo, Liu, Patrick, Clifford, Scott">Velez, Yamil Ricardo et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1017-s0003055426101622" title="Repository: replicate-anything/rep-10.1017-s0003055426101622" aria-label="Repository: replicate-anything/rep-10.1017-s0003055426101622" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="studies/10.1177_00491241211036161.yml">10.1177_00491241211036161</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1177/00491241211036161">10.1177/00491241211036161</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1177_00491241211036161.yml" title="Registry stub: 10.1177_00491241211036161" aria-label="Registry stub: 10.1177_00491241211036161" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1177/00491241211036161" class="reg-icon" aria-label="DOI: 10.1177/00491241211036161" target="_blank" rel="noopener noreferrer" title="DOI: 10.1177/00491241211036161"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Bounding Causes of Effects With Mediators</td>
 <td style="text-align: left;">Sociological Methods &amp; Research</td>
-<td style="text-align: right;">2022</td>
+<td style="text-align: left;">2022</td>
 <td style="text-align: left;">IPI</td>
-<td style="text-align: left;">Philip Dawid, Macartan Humphreys, Monica Musio</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1177-00491241211036161">replicate-anything/rep-10.1177-00491241211036161</a></td>
+<td style="text-align: left;"><span title="Philip Dawid, Macartan Humphreys, Monica Musio">Philip Dawid et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1177-00491241211036161" title="Repository: replicate-anything/rep-10.1177-00491241211036161" aria-label="Repository: replicate-anything/rep-10.1177-00491241211036161" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="studies/10.1038_s41591-021-01454-y.yml">10.1038_s41591-021-01454-y</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1038/s41591-021-01454-y">10.1038/s41591-021-01454-y</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1017_pan.2016.6.yml" title="Registry stub: 10.1017_pan.2016.6" aria-label="Registry stub: 10.1017_pan.2016.6" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1017/pan.2016.6" class="reg-icon" aria-label="DOI: 10.1017/pan.2016.6" target="_blank" rel="noopener noreferrer" title="DOI: 10.1017/pan.2016.6"><span class="doi-badge">DOI</span></a></td>
+<td style="text-align: left;">Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments</td>
+<td style="text-align: left;">Political Analysis</td>
+<td style="text-align: left;">2017</td>
+<td style="text-align: left;">Alex Coppock&#39;s papers</td>
+<td style="text-align: left;"><span title="Coppock, Gerber, Green, Kern">Coppock et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/active-maintenance-aec/coppock_etal_2017" title="Repository: active-maintenance-aec/coppock_etal_2017" aria-label="Repository: active-maintenance-aec/coppock_etal_2017" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1038_s41591-021-01454-y.yml" title="Registry stub: 10.1038_s41591-021-01454-y" aria-label="Registry stub: 10.1038_s41591-021-01454-y" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1038/s41591-021-01454-y" class="reg-icon" aria-label="DOI: 10.1038/s41591-021-01454-y" target="_blank" rel="noopener noreferrer" title="DOI: 10.1038/s41591-021-01454-y"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries</td>
 <td style="text-align: left;">Nature Medicine</td>
-<td style="text-align: right;">2021</td>
+<td style="text-align: left;">2021</td>
 <td style="text-align: left;">IPI</td>
-<td style="text-align: left;">Julio S. Solís Arce, Shana S. Warren, Niccolò F. Meriggi, Alexandra Scacco, Nina McMurry, Maarten Voors, Georgiy Syunyaev, Amyn Abdul Malik, Samya Aboutajdine, Opeyemi Adeojo, Deborah Anigo, Alex Armand, Saher Asad, Martin Atyera, Britta Augsburg, Manisha Awasthi, Gloria Eden Ayesiga, Antonella Bancalari, Martina Björkman Nyqvist, Ekaterina Borisova, Constantin Manuel Bosancianu, Magarita Rosa Cabra García, Ali Cheema, Elliott Collins, Filippo Cuccaro, Ahsan Zia Farooqi, Tatheer Fatima, Mattia Fracchia, Mery Len Galindo Soria, Andrea Guariso, Ali Hasanain, Sofía Jaramillo, Sellu Kallon, Anthony Kamwesigye, Arjun Kharel, Sarah Kreps, Madison Levine, Rebecca Littman, Mohammad Malik, Gisele Manirabaruta, Jean Léodomir Habarimana Mfura, Fatoma Momoh, Alberto Mucauque, Imamo Mussa, Jean Aime Nsabimana, Isaac Obara, María Juliana Otálora, Béchir Wendemi Ouédraogo, Touba Bakary Pare, Melina R. Platas, Laura Polanco, Javaeria Ashraf Qureshi, Mariam Raheem, Vasudha Ramakrishna, Ismail Rendrá, Taimur Shah, Sarene Eyla Shaked, Jacob N. Shapiro, Jakob Svensson, Ahsan Tariq, Achille Mignondo Tchibozo, Hamid Ali Tiwana, Bhartendu Trivedi, Corey Vernot, Pedro C. Vicente, Laurin B. Weissinger, Basit Zafar, Baobao Zhang, Dean Karlan, Michael Callen, Matthieu Teachout, Macartan Humphreys, Ahmed Mushfiq Mobarak, Saad B. Omer</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1038-s41591-021-01454-y">replicate-anything/rep-10.1038-s41591-021-01454-y</a></td>
+<td style="text-align: left;"><span title="Julio S. Solís Arce, Shana S. Warren, Niccolò F. Meriggi, Alexandra Scacco, Nina McMurry, Maarten Voors, Georgiy Syunyaev, Amyn Abdul Malik, Samya Aboutajdine, Opeyemi Adeojo, Deborah Anigo, Alex Armand, Saher Asad, Martin Atyera, Britta Augsburg, Manisha Awasthi, Gloria Eden Ayesiga, Antonella Bancalari, Martina Björkman Nyqvist, Ekaterina Borisova, Constantin Manuel Bosancianu, Magarita Rosa Cabra García, Ali Cheema, Elliott Collins, Filippo Cuccaro, Ahsan Zia Farooqi, Tatheer Fatima, Mattia Fracchia, Mery Len Galindo Soria, Andrea Guariso, Ali Hasanain, Sofía Jaramillo, Sellu Kallon, Anthony Kamwesigye, Arjun Kharel, Sarah Kreps, Madison Levine, Rebecca Littman, Mohammad Malik, Gisele Manirabaruta, Jean Léodomir Habarimana Mfura, Fatoma Momoh, Alberto Mucauque, Imamo Mussa, Jean Aime Nsabimana, Isaac Obara, María Juliana Otálora, Béchir Wendemi Ouédraogo, Touba Bakary Pare, Melina R. Platas, Laura Polanco, Javaeria Ashraf Qureshi, Mariam Raheem, Vasudha Ramakrishna, Ismail Rendrá, Taimur Shah, Sarene Eyla Shaked, Jacob N. Shapiro, Jakob Svensson, Ahsan Tariq, Achille Mignondo Tchibozo, Hamid Ali Tiwana, Bhartendu Trivedi, Corey Vernot, Pedro C. Vicente, Laurin B. Weissinger, Basit Zafar, Baobao Zhang, Dean Karlan, Michael Callen, Matthieu Teachout, Macartan Humphreys, Ahmed Mushfiq Mobarak, Saad B. Omer">Julio S. Solís Arce et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1038-s41591-021-01454-y" title="Repository: replicate-anything/rep-10.1038-s41591-021-01454-y" aria-label="Repository: replicate-anything/rep-10.1038-s41591-021-01454-y" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1073_pnas.2618942123.yml" title="Registry stub: 10.1073_pnas.2618942123" aria-label="Registry stub: 10.1073_pnas.2618942123" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1073/pnas.2618942123" class="reg-icon" aria-label="DOI: 10.1073/pnas.2618942123" target="_blank" rel="noopener noreferrer" title="DOI: 10.1073/pnas.2618942123"><span class="doi-badge">DOI</span></a></td>
+<td style="text-align: left;">Digital literacy alters engagement with emotionally manipulative political content on social media</td>
+<td style="text-align: left;">Proceedings of the National Academy of Sciences</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">IPI</td>
+<td style="text-align: left;"><span title="Kristina A. Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke, Macartan Humphreys, Heike Klüver">Kristina A. Pedersen et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1073-pnas.2618942123" title="Repository: replicate-anything/rep-10.1073-pnas.2618942123" aria-label="Repository: replicate-anything/rep-10.1073-pnas.2618942123" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="studies/10.1017_s0003055403000534.yml">10.1017_s0003055403000534</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055403000534">10.1017/s0003055403000534</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1017_s0003055403000534.yml" title="Registry stub: 10.1017_s0003055403000534" aria-label="Registry stub: 10.1017_s0003055403000534" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055403000534" class="reg-icon" aria-label="DOI: 10.1017/s0003055403000534" target="_blank" rel="noopener noreferrer" title="DOI: 10.1017/s0003055403000534"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Ethnicity, Insurgency, and Civil War</td>
 <td style="text-align: left;">American Political Science Review</td>
-<td style="text-align: right;">2003</td>
+<td style="text-align: left;">2003</td>
 <td style="text-align: left;">APSR</td>
-<td style="text-align: left;">James Fearon, David Laitin</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1017-S0003055403000534">replicate-anything/rep-10.1017-S0003055403000534</a></td>
+<td style="text-align: left;"><span title="James Fearon, David Laitin">James Fearon, David Laitin</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1017-S0003055403000534" title="Repository: replicate-anything/rep-10.1017-S0003055403000534" aria-label="Repository: replicate-anything/rep-10.1017-S0003055403000534" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="studies/10.1257_aer.20240673.yml">10.1257_aer.20240673</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1257/aer.20240673">10.1257/aer.20240673</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1257_aer.20240673.yml" title="Registry stub: 10.1257_aer.20240673" aria-label="Registry stub: 10.1257_aer.20240673" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1257/aer.20240673" class="reg-icon" aria-label="DOI: 10.1257/aer.20240673" target="_blank" rel="noopener noreferrer" title="DOI: 10.1257/aer.20240673"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Ideological Alignment and Evidence-Based Policy Adoption</td>
 <td style="text-align: left;">American Economic Review</td>
-<td style="text-align: right;">2026</td>
+<td style="text-align: left;">2026</td>
 <td style="text-align: left;">AER</td>
-<td style="text-align: left;">Jorge García-Hombrados, Marcel Jansen, Ángel Martínez, Berkay Ozcan, Pedro Rey-Biel, Antonio Roldán-Monés</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1257-aer.20240673">replicate-anything/rep-10.1257-aer.20240673</a></td>
+<td style="text-align: left;"><span title="Jorge García-Hombrados, Marcel Jansen, Ángel Martínez, Berkay Ozcan, Pedro Rey-Biel, Antonio Roldán-Monés">Jorge García-Hombrados et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1257-aer.20240673" title="Repository: replicate-anything/rep-10.1257-aer.20240673" aria-label="Repository: replicate-anything/rep-10.1257-aer.20240673" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="studies/rep-10.1017-S0003055403000534--alt-1.yml">rep-10.1017-S0003055403000534--alt-1</a></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">Illustration of re-analysis repo</td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;">2026</td>
-<td style="text-align: left;">IPI</td>
-<td style="text-align: left;">replicateEverything Team</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1017-S0003055403000534--alt-1">replicate-anything/rep-10.1017-S0003055403000534--alt-1</a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="studies/10.1596_1813-9450-10626.yml">10.1596_1813-9450-10626</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1596/1813-9450-10626">10.1596/1813-9450-10626</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1596_1813-9450-10626.yml" title="Registry stub: 10.1596_1813-9450-10626" aria-label="Registry stub: 10.1596_1813-9450-10626" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1596/1813-9450-10626" class="reg-icon" aria-label="DOI: 10.1596/1813-9450-10626" target="_blank" rel="noopener noreferrer" title="DOI: 10.1596/1813-9450-10626"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Migration, Families, and Counterfactual Families</td>
 <td style="text-align: left;">World Bank Policy Research Working Paper</td>
-<td style="text-align: right;">2023</td>
-<td style="text-align: left;">World Bank|PED</td>
-<td style="text-align: left;">Simone Bertoli, Elie Murard, David McKenzie</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1596-1813-9450-10626">replicate-anything/rep-10.1596-1813-9450-10626</a></td>
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">World Bank · PED</td>
+<td style="text-align: left;"><span title="Simone Bertoli, Elie Murard, David McKenzie">Simone Bertoli et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1596-1813-9450-10626" title="Repository: replicate-anything/rep-10.1596-1813-9450-10626" aria-label="Repository: replicate-anything/rep-10.1596-1813-9450-10626" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="studies/rep-template.yml">rep-template</a></td>
+<tr class="even">
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/rep-template.yml" title="Registry stub: rep-template" aria-label="Registry stub: rep-template" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Minimal folder-backed template study</td>
 <td style="text-align: left;"></td>
-<td style="text-align: right;">2026</td>
+<td style="text-align: left;">2026a</td>
 <td style="text-align: left;">IPI</td>
-<td style="text-align: left;">ReplicateEverything Team</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-template">replicate-anything/rep-template</a></td>
+<td style="text-align: left;"><span title="ReplicateEverything Team">ReplicateEverything Team</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-template" title="Repository: replicate-anything/rep-template" aria-label="Repository: replicate-anything/rep-template" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/rep-10.1017-S0003055403000534--alt-1.yml" title="Registry stub: rep-10.1017-S0003055403000534--alt-1" aria-label="Registry stub: rep-10.1017-S0003055403000534--alt-1" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Minimal reanalysis template repo</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">2026b</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span title="ReplicateEverything Team">ReplicateEverything Team</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1017-S0003055403000534--alt-1" title="Repository: replicate-anything/rep-10.1017-S0003055403000534--alt-1" aria-label="Repository: replicate-anything/rep-10.1017-S0003055403000534--alt-1" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="studies/10.1017_s0003055426101749.yml">10.1017_s0003055426101749</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055426101749">10.1017/s0003055426101749</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1017_s0003055426101749.yml" title="Registry stub: 10.1017_s0003055426101749" aria-label="Registry stub: 10.1017_s0003055426101749" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055426101749" class="reg-icon" aria-label="DOI: 10.1017/s0003055426101749" target="_blank" rel="noopener noreferrer" title="DOI: 10.1017/s0003055426101749"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China</td>
 <td style="text-align: left;">American Political Science Review</td>
-<td style="text-align: right;">2026</td>
+<td style="text-align: left;">2026</td>
 <td style="text-align: left;">APSR</td>
-<td style="text-align: left;">Junyan Jiang, Songpo Yang</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1017-s0003055426101749">replicate-anything/rep-10.1017-s0003055426101749</a></td>
+<td style="text-align: left;"><span title="Junyan Jiang, Songpo Yang">Junyan Jiang, Songpo Yang</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1017-s0003055426101749" title="Repository: replicate-anything/rep-10.1017-s0003055426101749" aria-label="Repository: replicate-anything/rep-10.1017-s0003055426101749" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="studies/10.1017_s0003055422000284.yml">10.1017_s0003055422000284</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055422000284">10.1017/s0003055422000284</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1017_s0003055422000284.yml" title="Registry stub: 10.1017_s0003055422000284" aria-label="Registry stub: 10.1017_s0003055422000284" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055422000284" class="reg-icon" aria-label="DOI: 10.1017/s0003055422000284" target="_blank" rel="noopener noreferrer" title="DOI: 10.1017/s0003055422000284"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia</td>
 <td style="text-align: left;">American Political Science Review</td>
-<td style="text-align: right;">2022</td>
+<td style="text-align: left;">2022</td>
 <td style="text-align: left;">APSR</td>
-<td style="text-align: left;">Robert A. Blair, Manuel Moscoso, Andrés Vargas Castillo, Michael Weintraub</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1017-s0003055422000284">replicate-anything/rep-10.1017-s0003055422000284</a></td>
+<td style="text-align: left;"><span title="Robert A. Blair, Manuel Moscoso, Andrés Vargas Castillo, Michael Weintraub">Robert A. Blair et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1017-s0003055422000284" title="Repository: replicate-anything/rep-10.1017-s0003055422000284" aria-label="Repository: replicate-anything/rep-10.1017-s0003055422000284" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="studies/10.1371_journal.pone.0278337.yml">10.1371_journal.pone.0278337</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1371/journal.pone.0278337">10.1371/journal.pone.0278337</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1371_journal.pone.0278337.yml" title="Registry stub: 10.1371_journal.pone.0278337" aria-label="Registry stub: 10.1371_journal.pone.0278337" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1371/journal.pone.0278337" class="reg-icon" aria-label="DOI: 10.1371/journal.pone.0278337" target="_blank" rel="noopener noreferrer" title="DOI: 10.1371/journal.pone.0278337"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany</td>
 <td style="text-align: left;">PLOS ONE</td>
-<td style="text-align: right;">2022</td>
+<td style="text-align: left;">2022</td>
 <td style="text-align: left;">IPI</td>
-<td style="text-align: left;">Ferdinand Geissler, Felix Hartmann, Macartan Humphreys, Heike Klüver, Johannes Giesecke</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1371-journal.pone.0278337">replicate-anything/rep-10.1371-journal.pone.0278337</a></td>
+<td style="text-align: left;"><span title="Ferdinand Geissler, Felix Hartmann, Macartan Humphreys, Heike Klüver, Johannes Giesecke">Ferdinand Geissler et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1371-journal.pone.0278337" title="Repository: replicate-anything/rep-10.1371-journal.pone.0278337" aria-label="Repository: replicate-anything/rep-10.1371-journal.pone.0278337" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="studies/10.1017_s0003055421001143.yml">10.1017_s0003055421001143</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055421001143">10.1017/s0003055421001143</a></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1017_s0003055421001143.yml" title="Registry stub: 10.1017_s0003055421001143" aria-label="Registry stub: 10.1017_s0003055421001143" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1017/s0003055421001143" class="reg-icon" aria-label="DOI: 10.1017/s0003055421001143" target="_blank" rel="noopener noreferrer" title="DOI: 10.1017/s0003055421001143"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">Sovereignty, Substance, and Public Support for European Courts&#39; Human Rights Rulings</td>
 <td style="text-align: left;">American Political Science Review</td>
-<td style="text-align: right;">2021</td>
+<td style="text-align: left;">2021</td>
 <td style="text-align: left;">APSR</td>
-<td style="text-align: left;">Madsen, Mikael Rask, Mayoral, Juan, Strezhnev, Anton, Voeten, Erik</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1017-s0003055421001143">replicate-anything/rep-10.1017-s0003055421001143</a></td>
+<td style="text-align: left;"><span title="Madsen, Mikael Rask, Mayoral, Juan, Strezhnev, Anton, Voeten, Erik">Madsen, Mikael Rask et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1017-s0003055421001143" title="Repository: replicate-anything/rep-10.1017-s0003055421001143" aria-label="Repository: replicate-anything/rep-10.1017-s0003055421001143" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="studies/10.1257_aer.91.5.1369.yml">10.1257_aer.91.5.1369</a></td>
-<td style="text-align: left;"><a href="https://doi.org/10.1257/aer.91.5.1369">10.1257/aer.91.5.1369</a></td>
+<tr class="even">
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1257_aer.91.5.1369.yml" title="Registry stub: 10.1257_aer.91.5.1369" aria-label="Registry stub: 10.1257_aer.91.5.1369" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1257/aer.91.5.1369" class="reg-icon" aria-label="DOI: 10.1257/aer.91.5.1369" target="_blank" rel="noopener noreferrer" title="DOI: 10.1257/aer.91.5.1369"><span class="doi-badge">DOI</span></a></td>
 <td style="text-align: left;">The Colonial Origins of Comparative Development</td>
 <td style="text-align: left;">American Economic Review</td>
-<td style="text-align: right;">2001</td>
-<td style="text-align: left;">PED</td>
-<td style="text-align: left;">Daron Acemoglu, Simon Johnson, James A. Robinson</td>
-<td style="text-align: left;"><a href="https://github.com/replicate-anything/rep-10.1257-aer.91.5.1369">replicate-anything/rep-10.1257-aer.91.5.1369</a></td>
+<td style="text-align: left;">2001</td>
+<td style="text-align: left;">PED · AER</td>
+<td style="text-align: left;"><span title="Daron Acemoglu, Simon Johnson, James A. Robinson">Daron Acemoglu et al.</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/rep-10.1257-aer.91.5.1369" title="Repository: replicate-anything/rep-10.1257-aer.91.5.1369" aria-label="Repository: replicate-anything/rep-10.1257-aer.91.5.1369" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/replicate-anything/registry/blob/main/studies/10.1561_100.00016112.yml" title="Registry stub: 10.1561_100.00016112" aria-label="Registry stub: 10.1561_100.00016112" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z" />
+</svg>
+</a></td>
+<td style="text-align: left;"><a href="https://doi.org/10.1561/100.00016112" class="reg-icon" aria-label="DOI: 10.1561/100.00016112" target="_blank" rel="noopener noreferrer" title="DOI: 10.1561/100.00016112"><span class="doi-badge">DOI</span></a></td>
+<td style="text-align: left;">The Long-lasting Effects of Newspaper Op-Eds on Public Opinion</td>
+<td style="text-align: left;">Quarterly Journal of Political Science</td>
+<td style="text-align: left;">2018</td>
+<td style="text-align: left;">Alex Coppock&#39;s papers</td>
+<td style="text-align: left;"><span title="Coppock, Ekins, Kirby">Coppock, Ekins, Kirby</span></td>
+<td style="text-align: left;"><a class="reg-icon" href="https://github.com/active-maintenance-aec/coppock_ekins_kirby_2018" title="Repository: active-maintenance-aec/coppock_ekins_kirby_2018" aria-label="Repository: active-maintenance-aec/coppock_ekins_kirby_2018" target="_blank" rel="noopener noreferrer">
+<svg viewbox="0 0 16 16" width="16" height="16" aria-hidden="true">
+<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+</svg>
+</a></td>
 </tr>
 </tbody>
 </table>

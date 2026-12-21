@@ -5,14 +5,17 @@ format:
   html:
     output-file: index.html
     toc: false
+    page-layout: full
 execute:
   echo: false
   warning: false
 ---
 
-Welcome to the **Replication Registry**. This catalog lists replication packages from stub files in `studies/` (`<folder>.yml`), one row per study. 
+Welcome to the **Replication Registry**. This catalog lists public replication packages from stub files in `studies/` (`<folder>.yml`), one row per study. Draft stubs in `drafts/` are omitted.
 
 Code, data, and artifacts live in study repos linked from each stub. Root `replication.yml` maps the DAG; canonical folders are `code/`, `data/`, and `outputs/`.
+
+This page is a bibliography of registered studies. It updates when the study list changes (`quarto render index.qmd`). Audit status belongs in the [registry audit report](https://replicate-anything.github.io/registry/audit_everything.html) and in Shiny exhibit rows.
 
 Build display artifacts in the study repository:
 
@@ -31,8 +34,80 @@ Each replication script in a study repo follows a fixed layout: `library()` call
 
 Artifacts store **analysis output** (e.g. `.rds` model objects) when `replication.yml` defines a separate `format:` step; otherwise they store display-ready output (`.html`, `.png`). The Shiny app applies `format_*` at display time when registered.
 
+```{css}
+/*| echo: false */
+.registry-catalog {
+  width: 100%;
+  table-layout: fixed;
+}
+.registry-catalog colgroup col:nth-child(1),
+.registry-catalog colgroup col:nth-child(2),
+.registry-catalog colgroup col:nth-child(8) {
+  width: 3.2rem !important;
+}
+.registry-catalog colgroup col:nth-child(3) {
+  width: 44% !important;
+}
+.registry-catalog colgroup col:nth-child(4) {
+  width: 14% !important;
+}
+.registry-catalog colgroup col:nth-child(5) {
+  width: 5% !important;
+}
+.registry-catalog colgroup col:nth-child(6) {
+  width: 10% !important;
+}
+.registry-catalog colgroup col:nth-child(7) {
+  width: 16% !important;
+}
+.registry-catalog th:nth-child(1),
+.registry-catalog td:nth-child(1),
+.registry-catalog th:nth-child(2),
+.registry-catalog td:nth-child(2),
+.registry-catalog th:nth-child(8),
+.registry-catalog td:nth-child(8) {
+  width: 2.6rem;
+  text-align: center !important;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.registry-catalog th:nth-child(3),
+.registry-catalog td:nth-child(3) {
+  width: 44%;
+  min-width: 18rem;
+}
+.registry-catalog td:nth-child(7) {
+  white-space: nowrap;
+  max-width: 12rem;
+}
+.registry-catalog a.reg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d6efd;
+  text-decoration: none;
+}
+.registry-catalog a.reg-icon:hover {
+  color: #0a58ca;
+}
+.registry-catalog a.reg-icon svg {
+  display: block;
+}
+.registry-catalog .doi-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  padding: 0.05rem 0.22rem;
+  line-height: 1.2;
+}
+```
+
 ```{r}
 #| label: studies-table
+#| tbl-colwidths: [5, 6, 40, 12, 6, 10, 16, 5]
 
 library(yaml)
 
@@ -44,6 +119,15 @@ field_or <- function(x, default = "") {
   if (is.null(x) || length(x) == 0) default else x
 }
 
+html_escape <- function(x) {
+  x <- as.character(x %||% "")
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  x <- gsub(">", "&gt;", x, fixed = TRUE)
+  x <- gsub("\"", "&quot;", x, fixed = TRUE)
+  x
+}
+
 format_authors <- function(authors) {
   if (is.null(authors)) {
     ""
@@ -52,6 +136,52 @@ format_authors <- function(authors) {
   } else {
     paste(authors, collapse = ", ")
   }
+}
+
+author_parts <- function(authors) {
+  authors <- trimws(as.character(authors %||% ""))
+  if (!nzchar(authors)) {
+    return(character())
+  }
+  parts <- trimws(unlist(strsplit(authors, ",", fixed = TRUE)))
+  parts[nzchar(parts)]
+}
+
+first_author_label <- function(authors) {
+  parts <- author_parts(authors)
+  if (length(parts) == 0L) {
+    return("")
+  }
+  if (length(parts) >= 2L && !grepl("\\s", parts[[1]]) && grepl("\\s", parts[[2]])) {
+    return(paste(parts[[1]], parts[[2]], sep = ", "))
+  }
+  parts[[1]]
+}
+
+shorten_authors <- function(authors) {
+  full <- trimws(as.character(authors %||% ""))
+  if (!nzchar(full)) {
+    return("")
+  }
+  parts <- author_parts(full)
+  if (length(parts) > 3L || nchar(full) > 40L) {
+    paste0(first_author_label(full), " et al.")
+  } else {
+    full
+  }
+}
+
+authors_cell <- function(authors) {
+  full <- trimws(as.character(authors %||% ""))
+  short <- shorten_authors(full)
+  if (!nzchar(full)) {
+    return("")
+  }
+  sprintf(
+    '<span title="%s">%s</span>',
+    html_escape(full),
+    html_escape(short)
+  )
 }
 
 doi_href <- function(doi) {
@@ -88,6 +218,50 @@ infer_repo_slug <- function(meta) {
     return("replicate-anything/registry")
   }
   as.character(repo[[1]])
+}
+
+icon_svg_stub <- paste0(
+  '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">',
+  '<path fill="currentColor" d="M4 1.5A1.5 1.5 0 0 1 5.5 0h5A1.5 1.5 0 0 1 12 1.5V2h1.5A1.5 1.5 0 0 1 15 3.5v11A1.5 1.5 0 0 1 13.5 16h-11A1.5 1.5 0 0 1 1 14.5v-11A1.5 1.5 0 0 1 2.5 2H4v-.5zM5.5 1a.5.5 0 0 0-.5.5V2h6v-.5a.5.5 0 0 0-.5-.5h-5zM2.5 3a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H13v1.5A1.5 1.5 0 0 1 11.5 6h-7A1.5 1.5 0 0 1 3 4.5V3h-.5z"/>',
+  "</svg>"
+)
+
+icon_svg_github <- paste0(
+  '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">',
+  '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>',
+  "</svg>"
+)
+
+icon_link <- function(href, title, inner_html) {
+  href <- trimws(as.character(href %||% ""))
+  title <- trimws(as.character(title %||% ""))
+  if (!nzchar(href)) {
+    return("")
+  }
+  sprintf(
+    '<a class="reg-icon" href="%s" title="%s" aria-label="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+    html_escape(href),
+    html_escape(title),
+    html_escape(title),
+    inner_html
+  )
+}
+
+stub_href <- function(folder) {
+  sprintf(
+    "https://github.com/replicate-anything/registry/blob/main/studies/%s.yml",
+    folder
+  )
+}
+
+repo_href <- function(repo) {
+  repo <- trimws(as.character(repo %||% ""))
+  repo <- sub("^https?://github.com/", "", repo, ignore.case = TRUE)
+  repo <- sub("\\.git$", "", repo)
+  if (!nzchar(repo)) {
+    return("")
+  }
+  paste0("https://github.com/", repo)
 }
 
 # Prefer package compiler so index.csv stays in sync with Shiny / load_index().
@@ -210,35 +384,40 @@ if (nrow(studies) == 0) {
   )
 } else {
   display <- data.frame(
-    Folder = sprintf(
-      '<a href="studies/%s.yml">%s</a>',
-      studies$folder,
-      studies$folder
-    ),
-    DOI = ifelse(
-      studies$doi_href != "",
-      sprintf('<a href="%s">%s</a>', studies$doi_href, studies$doi),
-      studies$doi
-    ),
-    Title = studies$title,
-    Journal = studies$journal,
+    Stub = vapply(seq_len(nrow(studies)), function(i) {
+      folder <- as.character(studies$folder[[i]])
+      icon_link(stub_href(folder), paste0("Registry stub: ", folder), icon_svg_stub)
+    }, character(1)),
+    DOI = vapply(seq_len(nrow(studies)), function(i) {
+      href <- as.character(studies$doi_href[[i]] %||% "")
+      doi <- as.character(studies$doi[[i]] %||% "")
+      if (!nzchar(href) || !nzchar(doi)) {
+        return("")
+      }
+      icon_link(href, paste0("DOI: ", doi), '<span class="doi-badge">DOI</span>')
+    }, character(1)),
+    Title = vapply(studies$title, html_escape, character(1)),
+    Journal = vapply(studies$journal, html_escape, character(1)),
     Year = studies$year,
-    Collections = studies$collections,
-    Authors = studies$authors,
-    Repository = sprintf(
-      '<a href="https://github.com/%s">%s</a>',
-      studies$repo,
-      studies$repo
-    ),
+    Collections = vapply(studies$collections, function(x) {
+      html_escape(gsub("|", " · ", as.character(x %||% ""), fixed = TRUE))
+    }, character(1)),
+    Authors = vapply(studies$authors, authors_cell, character(1)),
+    Repo = vapply(seq_len(nrow(studies)), function(i) {
+      repo <- as.character(studies$repo[[i]] %||% "")
+      icon_link(repo_href(repo), paste0("Repository: ", repo), icon_svg_github)
+    }, character(1)),
     stringsAsFactors = FALSE,
     check.names = FALSE
   )
+  rownames(display) <- NULL
 
   knitr::kable(
     display,
     format = "html",
     escape = FALSE,
-    table.attr = 'class="table table-striped"'
+    row.names = FALSE,
+    table.attr = 'class="table table-striped registry-catalog"'
   )
 }
 ```

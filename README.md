@@ -1,6 +1,6 @@
 # registry
 
-Study metadata lives in `studies/<folder>.yml` stub files. Rebuild derived registry files with `refresh_registry(".")` (or `Rscript scripts/build_index.R .`). Rendering `index.qmd` updates `index.html` and also writes a full `index.csv` (including `collections`, `maintainer_*`, `languages`) for `replicateEverything` and Shiny.
+Study metadata lives in `studies/<folder>.yml` stub files. Rebuild derived registry files with `refresh_registry(".")` (or `Rscript scripts/build_index.R .`). Rendering `index.qmd` updates `index.html` and also writes a full `index.csv` (including `collections`, `maintainer_*`, `languages`) for `replicateEverything` and Shiny. Copy the rendered catalog to `docs/index.html` when GitHub Pages publishes `docs/` at the site root. The catalog is a study bibliography: re-render it when stubs change. Audit runs update `docs/audit_everything.html`, not the cover table.
 
 **Maintainer guide:** [guides/registry-management.md](guides/registry-management.md) — catalog updates, artifact checks, audit workflow, Shiny deploy.
 
