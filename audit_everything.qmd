@@ -194,6 +194,81 @@ fmt_when <- function(x) {
   as.character(x[[1]])
 }
 
+recorded_job_caps <- function(jobs, results = NULL) {
+  src <- NULL
+  if (!is.null(jobs) && is.data.frame(jobs) && nrow(jobs) > 0L &&
+      "timeout_seconds" %in% names(jobs)) {
+    src <- jobs[["timeout_seconds"]]
+  } else if (!is.null(results) && is.data.frame(results) && nrow(results) > 0L &&
+             "timeout_seconds" %in% names(results)) {
+    src <- results[["timeout_seconds"]]
+  }
+  if (is.null(src)) {
+    return(numeric())
+  }
+  vals <- suppressWarnings(as.numeric(src))
+  sort(unique(vals[is.finite(vals) & vals > 0]))
+}
+
+fmt_seconds_label <- function(x) {
+  format(as.numeric(x), trim = TRUE, scientific = FALSE)
+}
+
+join_cap_labels <- function(caps) {
+  bits <- paste0(vapply(caps, fmt_seconds_label, character(1)), "s")
+  if (length(bits) <= 1L) {
+    return(bits)
+  }
+  if (length(bits) == 2L) {
+    return(paste(bits, collapse = " and "))
+  }
+  paste(c(paste(bits[-length(bits)], collapse = ", "), bits[[length(bits)]]), collapse = ", and ")
+}
+
+audit_cap_intro_text <- function(jobs, results = NULL, fallback_patience = NULL) {
+  caps <- recorded_job_caps(jobs, results)
+  skip_note <- paste(
+    "Incomplete or unavailable steps are **Skipped**.",
+    "Failures are recorded and the audit continues."
+  )
+  if (length(caps) == 1L) {
+    cap_txt <- fmt_seconds_label(caps[[1]])
+    return(paste0(
+      "Runnable jobs stop after **", cap_txt,
+      "** seconds (the audit cap recorded on each job). ",
+      skip_note
+    ))
+  }
+  if (length(caps) > 1L) {
+    extra <- if (identical(as.numeric(caps), c(120, 1200))) {
+      " This portfolio includes jobs audited at 120s and later timeout reruns at 1200s."
+    } else {
+      paste0(" This portfolio includes jobs audited at ", join_cap_labels(caps), ".")
+    }
+    return(paste0(
+      "Runnable jobs stop at the cap recorded on each job.",
+      extra,
+      " The tables below list Cap (s) for each job. ",
+      skip_note
+    ))
+  }
+  fallback <- suppressWarnings(as.numeric(fallback_patience[[1]] %||% fallback_patience))
+  if (is.finite(fallback) && fallback > 0) {
+    return(paste0(
+      "Runnable jobs stop after **", fmt_seconds_label(fallback),
+      "** seconds (the audit cap). ",
+      skip_note
+    ))
+  }
+  paste0("Runnable jobs stop at the configured audit cap. ", skip_note)
+}
+
+audit_cap_intro <- audit_cap_intro_text(
+  jobs,
+  if (exists("results", inherits = FALSE)) results else NULL,
+  patience
+)
+
 status_label <- function(success, timed_out, skipped) {
   replicateEverything:::audit_result_status(success, timed_out, skipped)
 }
@@ -222,7 +297,7 @@ report_kable <- function(x, align = NULL) {
 
 This is the user-facing registry health report. It is **generated** from saved audit jobs after each registry audit write (full or partial). Do not hand-edit the HTML. A stale report date compared with job `last_checked_at` means the recompile hook did not run.
 
-Runnable jobs stop after **`r patience`** seconds (the audit cap). Incomplete or unavailable steps are **Skipped**. Failures are recorded and the audit continues.
+`r audit_cap_intro`
 
 **Started:** `r fmt_when(started_at)`  
 **Finished:** `r fmt_when(finished_at)`  
