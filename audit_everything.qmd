@@ -18,7 +18,7 @@ format:
   html:
     toc: true
     toc-depth: 3
-    toc-expand: true
+    toc-expand: 1
     code-fold: true
     theme: flatly
 ---
@@ -71,6 +71,45 @@ options(replicateEverything.registry_root = registry_root)
   if (is.null(a) || (length(a) == 1L && is.na(a))) b else a
 }
 
+# Unexported; library(replicateEverything) does not attach it.
+load_saved_audit_summary <- function(root) {
+  tryCatch(
+    replicateEverything:::load_registry_audit_summary(root),
+    error = function(e) NULL
+  )
+}
+
+ensure_audit_summary_counts <- function(audit_summary, jobs) {
+  if (is.null(audit_summary) || !is.list(audit_summary)) {
+    audit_summary <- list()
+  }
+  fields <- c(
+    "studies", "runs", "success", "failed",
+    "timed_out", "skipped", "substantive_failed"
+  )
+  missing <- vapply(fields, function(nm) {
+    val <- audit_summary[[nm]]
+    is.null(val) || (length(val) == 1L && is.na(val))
+  }, logical(1))
+  if (!any(missing)) {
+    return(audit_summary)
+  }
+  if (is.null(jobs) || !is.data.frame(jobs) || nrow(jobs) < 1L) {
+    return(audit_summary)
+  }
+  derived <- tryCatch(
+    replicateEverything:::summary_from_audit_jobs(jobs),
+    error = function(e) NULL
+  )
+  if (is.null(derived)) {
+    return(audit_summary)
+  }
+  for (nm in fields[missing]) {
+    audit_summary[[nm]] <- derived[[nm]]
+  }
+  audit_summary
+}
+
 patience <- if (is.null(params$patience)) 20 else params$patience
 install_deps <- isTRUE(params$install_deps)
 dois <- params$dois
@@ -81,10 +120,7 @@ safe_jobs <- tryCatch(
   replicateEverything:::read_registry_audit_jobs(registry_root),
   error = function(e) NULL
 )
-summary_json <- tryCatch(
-  load_registry_audit_summary(registry_root),
-  error = function(e) NULL
-)
+summary_json <- load_saved_audit_summary(registry_root)
 audit_rds <- file.path(registry_root, "audit_latest.rds")
 
 if (isTRUE(refresh)) {
@@ -106,10 +142,7 @@ if (isTRUE(refresh)) {
     replicateEverything:::read_registry_audit_jobs(registry_root),
     error = function(e) NULL
   )
-  summary <- tryCatch(
-    load_registry_audit_summary(registry_root),
-    error = function(e) audit$summary
-  )
+  summary <- load_saved_audit_summary(registry_root) %||% audit$summary
   started_at <- audit$started_at
   finished_at <- audit$finished_at
 } else {
@@ -140,6 +173,16 @@ if (isTRUE(refresh)) {
     finished_at <- summary$finished_at %||% NA
   }
 }
+
+summary <- ensure_audit_summary_counts(summary, jobs)
+if (is.null(summary$started_at) && exists("started_at", inherits = FALSE)) {
+  summary$started_at <- started_at
+}
+if (is.null(summary$finished_at) && exists("finished_at", inherits = FALSE)) {
+  summary$finished_at <- finished_at
+}
+started_at <- summary$started_at %||% started_at %||% NA
+finished_at <- summary$finished_at %||% finished_at %||% NA
 
 fmt_when <- function(x) {
   if (is.null(x) || (length(x) == 1L && (is.na(x) || !nzchar(as.character(x))))) {
@@ -234,6 +277,7 @@ cat(report_kable(sm, align = c("l", "r")), "\n", sep = "")
 
 ```{r summary-bar}
 #| echo: false
+#| results: asis
 attempted <- n_runs - n_skip
 if (is.finite(attempted) && attempted > 0) {
   pct <- round(100 * n_ok / attempted, 1)

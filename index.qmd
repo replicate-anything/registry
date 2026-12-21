@@ -11,28 +11,9 @@ execute:
   warning: false
 ---
 
-Welcome to the **Replication Registry**. This catalog lists public replication packages from stub files in `studies/` (`<folder>.yml`), one row per study. Draft stubs in `drafts/` are omitted.
+Welcome to the replicateEverything Registry. This catalog lists public replication packages listed in the replicateEverything registry. Details for each study are contained in [studies/](https://github.com/replicate-anything/registry/tree/main/studies) (`<folder>.yml`).
 
-Code, data, and artifacts live in study repos linked from each stub. Root `replication.yml` maps the DAG; canonical folders are `code/`, `data/`, and `outputs/`.
-
-This page is a bibliography of registered studies. It updates when the study list changes (`quarto render index.qmd`). Audit status belongs in the [registry audit report](https://replicate-anything.github.io/registry/audit_everything.html) and in Shiny exhibit rows.
-
-Build display artifacts in the study repository:
-
-```r
-replicateEverything::build_study_outputs(".")
-```
-
-
-Verify precomputed files are present (run after clone or before Shiny):
-
-```bash
-Rscript scripts/validate_outputs.R
-```
-
-Each replication script in a study repo follows a fixed layout: `library()` calls at the top, then analysis functions (`make_*`), then optional display functions (`format_*`), then a one-line execute footer that loads `data/...` and runs the pipeline.
-
-Artifacts store **analysis output** (e.g. `.rds` model objects) when `replication.yml` defines a separate `format:` step; otherwise they store display-ready output (`.html`, `.png`). The Shiny app applies `format_*` at display time when registered.
+[Audit report](https://replicate-anything.github.io/registry/audit_everything.html) · [Shiny](https://shiny.wzb.eu/replicate/)
 
 ```{css}
 /*| echo: false */
