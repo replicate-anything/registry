@@ -6,7 +6,7 @@ paper:
   study_handle: rep-10.1017-S0003055403000534--alt-1
   title: Minimal reanalysis template repo
   year: 2026b
-  authors: ReplicateEverything Team
+  author: "{ReplicateEverything Team}"
   abstract: |
     Replication using linear models with robust standard errors (estimatr::lm_robust) rather than glm. Prepared data are inherited from the [Fearon & Laitin (2003)](https://doi.org/10.1017/S0003055403000534) study repo.
   study_url: https://github.com/replicate-anything/rep-10.1017-S0003055403000534--alt-1

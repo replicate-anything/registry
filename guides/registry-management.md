@@ -7,10 +7,11 @@ This guide lists the routine steps maintainers use to keep the [registry](https:
 | Path | Role |
 |------|------|
 | `studies/<folder>.yml` | Lightweight stub per study (DOI, title, repo link) |
-| `index.qmd` | Renders the HTML catalog; also refreshes `index.csv` (full stub fields) |
+| `index.qmd` | Source for the HTML catalog; also refreshes `index.csv` (full stub fields) |
 | `index.csv` | Machine-readable index (`replicateEverything`, Shiny) — includes `collections`, `maintainer_*`, `languages` |
 | `audit_everything.qmd` | Quarto source for the user-facing audit report |
-| `docs/index.html` | Cover bibliography served as `https://replicate-anything.github.io/registry/` (GitHub Pages publishes `docs/` at the site root) |
+| `docs/` | The only GitHub Pages folder. Published at `https://replicate-anything.github.io/registry/` |
+| `docs/index.html` | Cover bibliography served as `https://replicate-anything.github.io/registry/` |
 | `docs/audit_everything.html` | Generated user-facing HTML report, served as `https://replicate-anything.github.io/registry/audit_everything.html` (do not hand-edit) |
 | `audit_jobs.csv` | Upsert store of per-job rows (doi × object × engine) |
 | `audit_summary.json` | Derived portfolio counts + `progress` (Shiny health bar) |
@@ -72,13 +73,17 @@ Optionally re-render the HTML catalog (also writes a full `index.csv` with
 
 ```bash
 quarto render index.qmd
-# GitHub Pages publishes docs/ at the site root:
+# GitHub Pages publishes only docs/ at the site root.
+# Copy the rendered cover into docs/, then delete the root leftover.
 cp index.html docs/index.html
+rm index.html
 ```
+
+Do not use `quarto render index.qmd --output-dir docs`; that recreates `docs/` and can wipe `docs/audit_everything.html`.
 
 The cover table lists public `studies/*.yml` stubs (drafts in `drafts/` stay out). Re-render it when the study list changes. Audit jobs update `docs/audit_everything.html`; they do not refresh the cover bibliography.
 
-Commit `index.csv`, `index.html`, `docs/index.html`, and changed `studies/*.yml`.
+Commit `index.csv`, `docs/index.html`, and changed `studies/*.yml`. Do not commit a root `index.html`.
 
 ## Check artifact consistency
 
@@ -139,6 +144,7 @@ Rscript scripts/run_audit.R
 # Do not use --output-dir docs: Quarto recreates that folder and deletes docs/index.html.
 quarto render audit_everything.qmd -P refresh:false
 # then copy audit_everything.html to docs/audit_everything.html
+# and delete the root leftover audit_everything.html
 ```
 
 Default Quarto param is now `refresh: false`. Pass `-P refresh:true` only when you intend a live audit from Quarto.
@@ -197,7 +203,7 @@ Create `local.R` once from `local.R.example` (registry path, Stata executable, e
 
 1. Study repos updated and pushed.
 2. `studies/<folder>.yml` stubs current.
-3. Rebuild index: `Rscript scripts/build_index.R .` (and `quarto render index.qmd`, then copy `index.html` to `docs/index.html`) → commit `index.csv` / `index.html` / `docs/index.html`.
+3. Rebuild index: `Rscript scripts/build_index.R .` (and `quarto render index.qmd`, then copy `index.html` to `docs/index.html` and delete the root leftover) → commit `index.csv` / `docs/index.html`.
 4. `Rscript scripts/validate_outputs.R`.
 5. Live audit (`audit_everything()` / `Rscript scripts/run_audit.R`) → commit `audit_jobs.csv` + audit JSON/RDS/`docs/audit_everything.html` (includes substantive checks when studies define `tests/substantive/`). Confirm the HTML finished date is not older than CSV `last_checked_at`.
 6. Copy `audit_latest.rds` to `replicateEverything/inst/vignette-data/` if publishing the package.

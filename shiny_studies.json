@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:26:37Z",
+  "generated_at": "2026-12-21T10:11:37Z",
   "schema_version": 3,
   "n": 17,
   "studies": [
@@ -9,7 +9,7 @@
       "doi": "10.1257/aer.91.5.1369",
       "key": "10.1257/aer.91.5.1369",
       "title": "The Colonial Origins of Comparative Development",
-      "authors": "Daron Acemoglu, Simon Johnson, James A. Robinson",
+      "authors": "Acemoglu, Daron and Johnson, Simon and Robinson, James A",
       "year": "2001",
       "journal": "American Economic Review",
       "citation_label": "Acemoglu et al (2001) \"The Colonial Origins of Comparative Development\"",
@@ -61,7 +61,7 @@
       "doi": "10.1596/1813-9450-10626",
       "key": "10.1596/1813-9450-10626",
       "title": "Migration, Families, and Counterfactual Families",
-      "authors": "Simone Bertoli, Elie Murard, David McKenzie",
+      "authors": "Bertoli, Simone and Murard, Elie and McKenzie, David J.",
       "year": "2023",
       "journal": "World Bank Policy Research Working Paper",
       "citation_label": "Bertoli et al (2023) \"Migration, Families, and Counterfactual Families\"",
@@ -113,7 +113,7 @@
       "doi": "10.1017/s0003055422000284",
       "key": "10.1017/s0003055422000284",
       "title": "Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia",
-      "authors": "Robert A. Blair, Manuel Moscoso, Andrés Vargas Castillo, Michael Weintraub",
+      "authors": "Blair, Robert A. and Moscoso-Rojas, Manuel and Vargas Castillo, Andrés and Weintraub, Michael",
       "year": "2022",
       "journal": "American Political Science Review",
       "citation_label": "Blair et al (2022) \"Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia\"",
@@ -164,10 +164,10 @@
       "doi": "10.1017/pan.2016.6",
       "key": "10.1017/pan.2016.6",
       "title": "Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments",
-      "authors": "Coppock, Gerber, Green, Kern",
+      "authors": "Coppock, Alexander and Gerber, Alan S. and Green, Donald P. and Kern, Holger L.",
       "year": "2017",
       "journal": "Political Analysis",
-      "citation_label": "Coppock and Green (2017) \"Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments\"",
+      "citation_label": "Coppock et al (2017) \"Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments\"",
       "collections": [
         "Alex Coppock's papers"
       ],
@@ -214,10 +214,10 @@
       "doi": "10.1561/100.00016112",
       "key": "10.1561/100.00016112",
       "title": "The Long-lasting Effects of Newspaper Op-Eds on Public Opinion",
-      "authors": "Coppock, Ekins, Kirby",
+      "authors": "Coppock, Alexander and Ekins, Emily and Kirby, David",
       "year": "2018",
       "journal": "Quarterly Journal of Political Science",
-      "citation_label": "Coppock and Kirby (2018) \"The Long-lasting Effects of Newspaper Op-Eds on Public Opinion\"",
+      "citation_label": "Coppock et al (2018) \"The Long-lasting Effects of Newspaper Op-Eds on Public Opinion\"",
       "collections": [
         "Alex Coppock's papers"
       ],
@@ -264,7 +264,7 @@
       "doi": "10.1177/00491241211036161",
       "key": "10.1177/00491241211036161",
       "title": "Bounding Causes of Effects With Mediators",
-      "authors": "Philip Dawid, Macartan Humphreys, Monica Musio",
+      "authors": "Dawid, Philip and Humphreys, Macartan and Musio, Monica",
       "year": "2022",
       "journal": "Sociological Methods & Research",
       "citation_label": "Dawid et al (2022) \"Bounding Causes of Effects With Mediators\"",
@@ -314,7 +314,7 @@
       "doi": "10.1017/s0003055403000534",
       "key": "10.1017/s0003055403000534",
       "title": "Ethnicity, Insurgency, and Civil War",
-      "authors": "James Fearon, David Laitin",
+      "authors": "Fearon, James D. and Laitin, David D.",
       "year": "2003",
       "journal": "American Political Science Review",
       "citation_label": "Fearon and Laitin (2003) \"Ethnicity, Insurgency, and Civil War\"",
@@ -375,7 +375,7 @@
       "doi": "10.1257/aer.20240673",
       "key": "10.1257/aer.20240673",
       "title": "Ideological Alignment and Evidence-Based Policy Adoption",
-      "authors": "Jorge García-Hombrados, Marcel Jansen, Ángel Martínez, Berkay Ozcan, Pedro Rey-Biel, Antonio Roldán-Monés",
+      "authors": "García-Hombrados, Jorge and Jansen, Marcel and Martínez, Ángel and Özcan, Berkay and Rey-Biel, Pedro and Roldán-Monés, Antonio",
       "year": "2026",
       "journal": "American Economic Review",
       "citation_label": "García-Hombrados et al (2026) \"Ideological Alignment and Evidence-Based Policy Adoption\"",
@@ -425,7 +425,7 @@
       "doi": "10.1371/journal.pone.0278337",
       "key": "10.1371/journal.pone.0278337",
       "title": "Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany",
-      "authors": "Ferdinand Geissler, Felix Hartmann, Macartan Humphreys, Heike Klüver, Johannes Giesecke",
+      "authors": "Geissler, Ferdinand and Hartmann, Felix and Humphreys, Macartan and Klüver, Heike and Giesecke, Johannes",
       "year": "2022",
       "journal": "PLOS ONE",
       "citation_label": "Geissler et al (2022) \"Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany\"",
@@ -475,7 +475,7 @@
       "doi": "10.1257/aer.20250166",
       "key": "10.1257/aer.20250166",
       "title": "A Welfare Analysis of Policies Impacting Climate Change",
-      "authors": "Robert W. Hahn, Nathaniel Hendren, Robert D. Metcalfe, Ben Sprung-Keyser",
+      "authors": "Hahn, Robert W. and Hendren, Nathaniel and Metcalfe, Robert D. and Sprung-Keyser, Ben",
       "year": "2026",
       "journal": "American Economic Review",
       "citation_label": "Hahn et al (2026) \"A Welfare Analysis of Policies Impacting Climate Change\"",
@@ -529,7 +529,7 @@
       "doi": "10.1017/s0003055426101749",
       "key": "10.1017/s0003055426101749",
       "title": "Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China",
-      "authors": "Junyan Jiang, Songpo Yang",
+      "authors": "Jiang, Junyan and Yang, Songpo",
       "year": "2026",
       "journal": "American Political Science Review",
       "citation_label": "Jiang and Yang (2026) \"Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China\"",
@@ -581,7 +581,7 @@
       "doi": "10.1017/s0003055421001143",
       "key": "10.1017/s0003055421001143",
       "title": "Sovereignty, Substance, and Public Support for European Courts' Human Rights Rulings",
-      "authors": "Madsen, Mikael Rask, Mayoral, Juan, Strezhnev, Anton, Voeten, Erik",
+      "authors": "Madsen, Mikael Rask and Mayoral, Juan A. and Strezhnev, Anton and Voeten, Erik",
       "year": "2021",
       "journal": "American Political Science Review",
       "citation_label": "Madsen et al (2021) \"Sovereignty, Substance, and Public Support for European Courts' Human Rights Rulings\"",
@@ -631,7 +631,7 @@
       "doi": "10.1073/pnas.2618942123",
       "key": "10.1073/pnas.2618942123",
       "title": "Digital literacy alters engagement with emotionally manipulative political content on social media",
-      "authors": "Kristina A. Pedersen, Ferdinand Geissler, Felix Hartmann, Johannes Giesecke, Macartan Humphreys, Heike Klüver",
+      "authors": "Pedersen, Kristina Aleksandrovna and Geissler, Ferdinand and Hartmann, Felix and Giesecke, Johannes and Humphreys, Macartan and Klüver, Heike",
       "year": "2026",
       "journal": "Proceedings of the National Academy of Sciences",
       "citation_label": "Pedersen et al (2026) \"Digital literacy alters engagement with emotionally manipulative political content on social media\"",
@@ -676,65 +676,15 @@
       "maintainer_email": "macartan.humphreys@wzb.eu"
     },
     {
-      "folder": "10.1038_s41591-021-01454-y",
-      "handle": "10.1038_s41591-021-01454-y",
-      "doi": "10.1038/s41591-021-01454-y",
-      "key": "10.1038/s41591-021-01454-y",
-      "title": "COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries",
-      "authors": "Julio S. Solís Arce, Shana S. Warren, Niccolò F. Meriggi, Alexandra Scacco, Nina McMurry, Maarten Voors, Georgiy Syunyaev, Amyn Abdul Malik, Samya Aboutajdine, Opeyemi Adeojo, Deborah Anigo, Alex Armand, Saher Asad, Martin Atyera, Britta Augsburg, Manisha Awasthi, Gloria Eden Ayesiga, Antonella Bancalari, Martina Björkman Nyqvist, Ekaterina Borisova, Constantin Manuel Bosancianu, Magarita Rosa Cabra García, Ali Cheema, Elliott Collins, Filippo Cuccaro, Ahsan Zia Farooqi, Tatheer Fatima, Mattia Fracchia, Mery Len Galindo Soria, Andrea Guariso, Ali Hasanain, Sofía Jaramillo, Sellu Kallon, Anthony Kamwesigye, Arjun Kharel, Sarah Kreps, Madison Levine, Rebecca Littman, Mohammad Malik, Gisele Manirabaruta, Jean Léodomir Habarimana Mfura, Fatoma Momoh, Alberto Mucauque, Imamo Mussa, Jean Aime Nsabimana, Isaac Obara, María Juliana Otálora, Béchir Wendemi Ouédraogo, Touba Bakary Pare, Melina R. Platas, Laura Polanco, Javaeria Ashraf Qureshi, Mariam Raheem, Vasudha Ramakrishna, Ismail Rendrá, Taimur Shah, Sarene Eyla Shaked, Jacob N. Shapiro, Jakob Svensson, Ahsan Tariq, Achille Mignondo Tchibozo, Hamid Ali Tiwana, Bhartendu Trivedi, Corey Vernot, Pedro C. Vicente, Laurin B. Weissinger, Basit Zafar, Baobao Zhang, Dean Karlan, Michael Callen, Matthieu Teachout, Macartan Humphreys, Ahmed Mushfiq Mobarak, Saad B. Omer",
-      "year": "2021",
-      "journal": "Nature Medicine",
-      "citation_label": "Solís Arce et al (2021) \"COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries\"",
-      "collections": [
-        "IPI"
-      ],
-      "languages": [
-        "r"
-      ],
-      "engines": {
-        "r": true,
-        "stata": false,
-        "python": false,
-        "mathematica": false
-      },
-      "notes": {
-        "data_unavailable": false,
-        "missing_engine": false
-      },
-      "audit": {
-        "audited": true,
-        "passed": true,
-        "ground_truth": true,
-        "seconds": 27.6,
-        "timed_out": false,
-        "runtime_label": "28s"
-      },
-      "related_upstream": [],
-      "related_downstream": [],
-      "article_url": "",
-      "repo": "replicate-anything/rep-10.1038-s41591-021-01454-y",
-      "study_url": "https://github.com/replicate-anything/rep-10.1038-s41591-021-01454-y",
-      "source_repository": "https://github.com/wzb-ipi/covid_vaccines_nmed",
-      "source_repository_kind": "git",
-      "source_repositories": [
-        "https://github.com/wzb-ipi/covid_vaccines_nmed"
-      ],
-      "source_repository_kinds": {
-        "https://github.com/wzb-ipi/covid_vaccines_nmed": "git"
-      },
-      "maintainer_name": "Macartan Humphreys",
-      "maintainer_email": "macartan.humphreys@wzb.eu"
-    },
-    {
       "folder": "rep-template",
       "handle": "rep-template",
       "doi": "",
       "key": "rep-template",
       "title": "Minimal folder-backed template study",
-      "authors": "ReplicateEverything Team",
+      "authors": "{ReplicateEverything Team}",
       "year": "2026a",
       "journal": "",
-      "citation_label": "Team (2026a) \"Minimal folder-backed template study\"",
+      "citation_label": "ReplicateEverything Team (2026a) \"Minimal folder-backed template study\"",
       "collections": [
         "IPI"
       ],
@@ -781,10 +731,10 @@
       "doi": "",
       "key": "rep-10.1017-S0003055403000534--alt-1",
       "title": "Minimal reanalysis template repo",
-      "authors": "ReplicateEverything Team",
+      "authors": "{ReplicateEverything Team}",
       "year": "2026b",
       "journal": "",
-      "citation_label": "Team (2026b) \"Minimal reanalysis template repo\"",
+      "citation_label": "ReplicateEverything Team (2026b) \"Minimal reanalysis template repo\"",
       "collections": [],
       "languages": [
         "r"
@@ -834,12 +784,62 @@
       "maintainer_email": "macartan.humphreys@wzb.eu"
     },
     {
+      "folder": "10.1038_s41591-021-01454-y",
+      "handle": "10.1038_s41591-021-01454-y",
+      "doi": "10.1038/s41591-021-01454-y",
+      "key": "10.1038/s41591-021-01454-y",
+      "title": "COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries",
+      "authors": "Solís Arce, Julio S. and Warren, Shana S. and Meriggi, Niccolò F. and Scacco, Alexandra and McMurry, Nina and Voors, Maarten and Syunyaev, Georgiy and Malik, Amyn Abdul and Aboutajdine, Samya and Adeojo, Opeyemi and Anigo, Deborah and Armand, Alex and Asad, Saher and Atyera, Martin and Augsburg, Britta and Awasthi, Manisha and Ayesiga, Gloria Eden and Bancalari, Antonella and Björkman Nyqvist, Martina and Borisova, Ekaterina and Bosancianu, Constantin Manuel and Cabra García, Magarita Rosa and Cheema, Ali and Collins, Elliott and Cuccaro, Filippo and Farooqi, Ahsan Zia and Fatima, Tatheer and Fracchia, Mattia and Galindo Soria, Mery Len and Guariso, Andrea and Hasanain, Ali and Jaramillo, Sofía and Kallon, Sellu and Kamwesigye, Anthony and Kharel, Arjun and Kreps, Sarah and Levine, Madison and Littman, Rebecca and Malik, Mohammad and Manirabaruta, Gisele and Mfura, Jean Léodomir Habarimana and Momoh, Fatoma and Mucauque, Alberto and Mussa, Imamo and Nsabimana, Jean Aime and Obara, Isaac and Otálora, María Juliana and Ouédraogo, Béchir Wendemi and Pare, Touba Bakary and Platas, Melina R. and Polanco, Laura and Qureshi, Javaeria Ashraf and Raheem, Mariam and Ramakrishna, Vasudha and Rendrá, Ismail and Shah, Taimur and Shaked, Sarene Eyla and Shapiro, Jacob N. and Svensson, Jakob and Tariq, Ahsan and Tchibozo, Achille Mignondo and Tiwana, Hamid Ali and Trivedi, Bhartendu and Vernot, Corey and Vicente, Pedro C. and Weissinger, Laurin B. and Zafar, Basit and Zhang, Baobao and Karlan, Dean and Callen, Michael and Teachout, Matthieu and Humphreys, Macartan and Mobarak, Ahmed Mushfiq and Omer, Saad B.",
+      "year": "2021",
+      "journal": "Nature Medicine",
+      "citation_label": "Solís Arce et al (2021) \"COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries\"",
+      "collections": [
+        "IPI"
+      ],
+      "languages": [
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": false,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 27.6,
+        "timed_out": false,
+        "runtime_label": "28s"
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "",
+      "repo": "replicate-anything/rep-10.1038-s41591-021-01454-y",
+      "study_url": "https://github.com/replicate-anything/rep-10.1038-s41591-021-01454-y",
+      "source_repository": "https://github.com/wzb-ipi/covid_vaccines_nmed",
+      "source_repository_kind": "git",
+      "source_repositories": [
+        "https://github.com/wzb-ipi/covid_vaccines_nmed"
+      ],
+      "source_repository_kinds": {
+        "https://github.com/wzb-ipi/covid_vaccines_nmed": "git"
+      },
+      "maintainer_name": "Macartan Humphreys",
+      "maintainer_email": "macartan.humphreys@wzb.eu"
+    },
+    {
       "folder": "10.1017_s0003055426101622",
       "handle": "10.1017_s0003055426101622",
       "doi": "10.1017/s0003055426101622",
       "key": "10.1017/s0003055426101622",
       "title": "Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs",
-      "authors": "Velez, Yamil Ricardo, Liu, Patrick, Clifford, Scott",
+      "authors": "Velez, Yamil Ricardo and Liu, Patrick and Clifford, Scott",
       "year": "2026",
       "journal": "American Political Science Review",
       "citation_label": "Velez et al (2026) \"Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs\"",
@@ -900,11 +900,11 @@
       },
       {
         "value": "10.1017/pan.2016.6",
-        "label": "Coppock and Green (2017) Combining..."
+        "label": "Coppock et al (2017) Combining..."
       },
       {
         "value": "10.1561/100.00016112",
-        "label": "Coppock and Kirby (2018) The..."
+        "label": "Coppock et al (2018) The..."
       },
       {
         "value": "10.1177/00491241211036161",
@@ -939,16 +939,16 @@
         "label": "Pedersen et al (2026) Digital..."
       },
       {
-        "value": "10.1038/s41591-021-01454-y",
-        "label": "Solís Arce et al (2021) COVID-19..."
-      },
-      {
         "value": "rep-template",
-        "label": "Team (2026a) Minimal..."
+        "label": "ReplicateEverything Team (2026a) Minimal..."
       },
       {
         "value": "rep-10.1017-S0003055403000534--alt-1",
-        "label": "Team (2026b) Minimal..."
+        "label": "ReplicateEverything Team (2026b) Minimal..."
+      },
+      {
+        "value": "10.1038/s41591-021-01454-y",
+        "label": "Solís Arce et al (2021) COVID-19..."
       },
       {
         "value": "10.1017/s0003055426101622",

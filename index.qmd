@@ -109,52 +109,79 @@ html_escape <- function(x) {
   x
 }
 
-format_authors <- function(authors) {
+parse_bib_authors <- function(authors) {
   if (is.null(authors)) {
-    ""
-  } else if (is.character(authors) && length(authors) == 1) {
-    authors
-  } else {
-    paste(authors, collapse = ", ")
-  }
-}
-
-author_parts <- function(authors) {
-  authors <- trimws(as.character(authors %||% ""))
-  if (!nzchar(authors)) {
     return(character())
   }
-  parts <- trimws(unlist(strsplit(authors, ",", fixed = TRUE)))
-  parts[nzchar(parts)]
+  if (length(authors) > 1L) {
+    authors <- paste(as.character(authors), collapse = " and ")
+  }
+  raw <- trimws(as.character(authors[[1]] %||% ""))
+  raw <- sub("^\\{(.*)\\}$", "\\1", raw)
+  if (!nzchar(raw)) {
+    return(character())
+  }
+  if (grepl("\\sand\\s", raw, ignore.case = TRUE)) {
+    parts <- trimws(unlist(strsplit(raw, "(?i)\\s+and\\s+", perl = TRUE)))
+    parts <- sub("^\\{(.*)\\}$", "\\1", parts)
+    return(parts[nzchar(parts)])
+  }
+  raw
 }
 
-first_author_label <- function(authors) {
-  parts <- author_parts(authors)
+first_author_family <- function(authors) {
+  parts <- parse_bib_authors(authors)
   if (length(parts) == 0L) {
     return("")
   }
-  if (length(parts) >= 2L && !grepl("\\s", parts[[1]]) && grepl("\\s", parts[[2]])) {
-    return(paste(parts[[1]], parts[[2]], sep = ", "))
+  lead <- parts[[1]]
+  if (grepl(",", lead, fixed = TRUE)) {
+    return(trimws(sub(",.*$", "", lead)))
   }
-  parts[[1]]
+  lead
+}
+
+readable_authors <- function(authors) {
+  parts <- parse_bib_authors(authors)
+  if (length(parts) == 0L) {
+    return("")
+  }
+  vapply(parts, function(name) {
+    name <- trimws(name)
+    if (!grepl(",", name, fixed = TRUE)) {
+      return(name)
+    }
+    family <- trimws(sub(",.*$", "", name))
+    given <- trimws(sub("^[^,]+,\\s*", "", name))
+    if (!nzchar(given)) family else paste(given, family)
+  }, character(1))
+}
+
+format_authors <- function(authors) {
+  paste(readable_authors(authors), collapse = ", ")
 }
 
 shorten_authors <- function(authors) {
-  full <- trimws(as.character(authors %||% ""))
-  if (!nzchar(full)) {
+  parts <- parse_bib_authors(authors)
+  readable <- readable_authors(authors)
+  if (length(readable) == 0L) {
     return("")
   }
-  parts <- author_parts(full)
+  full <- paste(readable, collapse = ", ")
   if (length(parts) > 3L || nchar(full) > 40L) {
-    paste0(first_author_label(full), " et al.")
+    family <- first_author_family(authors)
+    if (!nzchar(family)) {
+      family <- readable[[1]]
+    }
+    paste0(family, " et al.")
   } else {
     full
   }
 }
 
 authors_cell <- function(authors) {
-  full <- trimws(as.character(authors %||% ""))
-  short <- shorten_authors(full)
+  full <- format_authors(authors)
+  short <- shorten_authors(authors)
   if (!nzchar(full)) {
     return("")
   }
@@ -248,6 +275,10 @@ repo_href <- function(repo) {
 # Prefer package compiler so index.csv stays in sync with Shiny / load_index().
 # Quarto used to write a thin CSV (no collections/maintainer/languages), which
 # wiped those columns every time the catalog was re-rendered.
+pkg_src <- normalizePath(file.path("..", "replicateEverything"), mustWork = FALSE)
+if (dir.exists(pkg_src) && requireNamespace("pkgload", quietly = TRUE)) {
+  try(pkgload::load_all(pkg_src, quiet = TRUE), silent = TRUE)
+}
 built <- NULL
 if (requireNamespace("replicateEverything", quietly = TRUE)) {
   built <- tryCatch(
@@ -305,7 +336,10 @@ if (!is.null(built) && is.data.frame(built$index) && nrow(built$index) > 0L) {
       title = as.character(field_or(paper$title)),
       journal = as.character(field_or(paper$journal)),
       year = as.integer(field_or(paper$year, NA_integer_)),
-      authors = format_authors(paper$authors),
+      authors = {
+        raw <- paper$author %||% paper$authors %||% ""
+        if (length(raw) > 1L) paste(as.character(raw), collapse = " and ") else trimws(as.character(raw[[1]] %||% ""))
+      },
       repo = infer_repo_slug(meta),
       collections = collections,
       maintainer_name = as.character(maintainer$name %||% ""),
@@ -355,6 +389,11 @@ if (!is.null(built) && is.data.frame(built$index) && nrow(built$index) > 0L) {
     row.names = FALSE,
     fileEncoding = "UTF-8"
   )
+}
+
+if (nrow(studies) > 0L) {
+  family <- vapply(studies$authors, first_author_family, character(1))
+  studies <- studies[order(tolower(family), studies$year, studies$title), , drop = FALSE]
 }
 
 if (nrow(studies) == 0) {

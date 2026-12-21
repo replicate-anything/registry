@@ -8,11 +8,7 @@ paper:
     in Randomized Experiments
   journal: Political Analysis
   year: '2017'
-  authors:
-  - Coppock
-  - Gerber
-  - Green
-  - Kern
+  author: "Coppock, Alexander and Gerber, Alan S. and Green, Donald P. and Kern, Holger L."
   abstract: Maintained reproduction. Every table and figure here is rerun from the
     deposited data by the maintained rewrite, and the ground_truth step compares every
     number the article prints with the deposit's own code and with the rewrite. The

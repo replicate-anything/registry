@@ -42,9 +42,9 @@ registry_folder_from_paper <- function(paper, folder_fallback = NULL) {
 
 row_from_meta <- function(meta) {
   paper <- meta$paper
-  authors <- paper$authors %||% ""
+  authors <- paper$author %||% paper$authors %||% ""
   if (length(authors) > 1L) {
-    authors <- paste(authors, collapse = ", ")
+    authors <- paste(as.character(authors), collapse = " and ")
   } else {
     authors <- as.character(authors[[1]] %||% "")
   }

@@ -7,7 +7,7 @@ paper:
   title: Migration, Families, and Counterfactual Families
   journal: World Bank Policy Research Working Paper
   year: 2023
-  authors: Simone Bertoli, Elie Murard, David McKenzie
+  author: "Bertoli, Simone and Murard, Elie and McKenzie, David J."
   source_repository: https://reproducibility.worldbank.org/catalog/84
   materials: folder
   study_repo: replicate-anything/rep-10.1596-1813-9450-10626

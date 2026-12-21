@@ -7,23 +7,7 @@ paper:
   title: COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries
   journal: Nature Medicine
   year: 2021
-  authors: Julio S. Solís Arce, Shana S. Warren, Niccolò F. Meriggi, Alexandra Scacco,
-    Nina McMurry, Maarten Voors, Georgiy Syunyaev, Amyn Abdul Malik, Samya Aboutajdine,
-    Opeyemi Adeojo, Deborah Anigo, Alex Armand, Saher Asad, Martin Atyera, Britta
-    Augsburg, Manisha Awasthi, Gloria Eden Ayesiga, Antonella Bancalari, Martina Björkman
-    Nyqvist, Ekaterina Borisova, Constantin Manuel Bosancianu, Magarita Rosa Cabra
-    García, Ali Cheema, Elliott Collins, Filippo Cuccaro, Ahsan Zia Farooqi, Tatheer
-    Fatima, Mattia Fracchia, Mery Len Galindo Soria, Andrea Guariso, Ali Hasanain,
-    Sofía Jaramillo, Sellu Kallon, Anthony Kamwesigye, Arjun Kharel, Sarah Kreps,
-    Madison Levine, Rebecca Littman, Mohammad Malik, Gisele Manirabaruta, Jean Léodomir
-    Habarimana Mfura, Fatoma Momoh, Alberto Mucauque, Imamo Mussa, Jean Aime Nsabimana,
-    Isaac Obara, María Juliana Otálora, Béchir Wendemi Ouédraogo, Touba Bakary Pare,
-    Melina R. Platas, Laura Polanco, Javaeria Ashraf Qureshi, Mariam Raheem, Vasudha
-    Ramakrishna, Ismail Rendrá, Taimur Shah, Sarene Eyla Shaked, Jacob N. Shapiro,
-    Jakob Svensson, Ahsan Tariq, Achille Mignondo Tchibozo, Hamid Ali Tiwana, Bhartendu
-    Trivedi, Corey Vernot, Pedro C. Vicente, Laurin B. Weissinger, Basit Zafar, Baobao
-    Zhang, Dean Karlan, Michael Callen, Matthieu Teachout, Macartan Humphreys, Ahmed
-    Mushfiq Mobarak, Saad B. Omer
+  author: "Solís Arce, Julio S. and Warren, Shana S. and Meriggi, Niccolò F. and Scacco, Alexandra and McMurry, Nina and Voors, Maarten and Syunyaev, Georgiy and Malik, Amyn Abdul and Aboutajdine, Samya and Adeojo, Opeyemi and Anigo, Deborah and Armand, Alex and Asad, Saher and Atyera, Martin and Augsburg, Britta and Awasthi, Manisha and Ayesiga, Gloria Eden and Bancalari, Antonella and Björkman Nyqvist, Martina and Borisova, Ekaterina and Bosancianu, Constantin Manuel and Cabra García, Magarita Rosa and Cheema, Ali and Collins, Elliott and Cuccaro, Filippo and Farooqi, Ahsan Zia and Fatima, Tatheer and Fracchia, Mattia and Galindo Soria, Mery Len and Guariso, Andrea and Hasanain, Ali and Jaramillo, Sofía and Kallon, Sellu and Kamwesigye, Anthony and Kharel, Arjun and Kreps, Sarah and Levine, Madison and Littman, Rebecca and Malik, Mohammad and Manirabaruta, Gisele and Mfura, Jean Léodomir Habarimana and Momoh, Fatoma and Mucauque, Alberto and Mussa, Imamo and Nsabimana, Jean Aime and Obara, Isaac and Otálora, María Juliana and Ouédraogo, Béchir Wendemi and Pare, Touba Bakary and Platas, Melina R. and Polanco, Laura and Qureshi, Javaeria Ashraf and Raheem, Mariam and Ramakrishna, Vasudha and Rendrá, Ismail and Shah, Taimur and Shaked, Sarene Eyla and Shapiro, Jacob N. and Svensson, Jakob and Tariq, Ahsan and Tchibozo, Achille Mignondo and Tiwana, Hamid Ali and Trivedi, Bhartendu and Vernot, Corey and Vicente, Pedro C. and Weissinger, Laurin B. and Zafar, Basit and Zhang, Baobao and Karlan, Dean and Callen, Michael and Teachout, Matthieu and Humphreys, Macartan and Mobarak, Ahmed Mushfiq and Omer, Saad B."
   source_repository: https://github.com/wzb-ipi/covid_vaccines_nmed
   materials: folder
   study_repo: replicate-anything/rep-10.1038-s41591-021-01454-y

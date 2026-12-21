@@ -8,8 +8,7 @@ paper:
     from Germany'
   journal: PLOS ONE
   year: 2022
-  authors: Ferdinand Geissler, Felix Hartmann, Macartan Humphreys, Heike Klüver, Johannes
-    Giesecke
+  author: "Geissler, Ferdinand and Hartmann, Felix and Humphreys, Macartan and Klüver, Heike and Giesecke, Johannes"
   source_repository: https://github.com/wzb-ipi/vaccine_solidarity
   materials: folder
   study_repo: replicate-anything/rep-10.1371-journal.pone.0278337

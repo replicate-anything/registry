@@ -6,7 +6,7 @@ paper:
   study_handle: rep-template
   title: Minimal folder-backed template study
   year: "2026a"
-  authors: ReplicateEverything Team
+  author: "{ReplicateEverything Team}"
   abstract: |
     Unpublished template study for replicateEverything. Demonstrates a minimal folder-backed layout: CSV data, one estimatr table, HTML display output, and substantive tests. No journal article DOI.
   study_url: https://github.com/replicate-anything/rep-template

@@ -7,7 +7,7 @@ paper:
   title: A Welfare Analysis of Policies Impacting Climate Change
   journal: American Economic Review
   year: 2026
-  authors: Robert W. Hahn, Nathaniel Hendren, Robert D. Metcalfe, Ben Sprung-Keyser
+  author: "Hahn, Robert W. and Hendren, Nathaniel and Metcalfe, Robert D. and Sprung-Keyser, Ben"
   abstract: |
     Learning-by-doing (LBD) cost-curve kernel: original Mathematica scripts are retained under code/original/cost_curve/. Live replication defaults to an R reimplementation (code/cost_curve/) invoked from Stata via cost_curve_masterfile.ado. Original Mathematica appears only as the greyed [Stata / Mathematica] path on compute_mvpf_main (needs wolframscript). Numerical fidelity vs Mathematica is spot-check status only (see README).
   source_repository:

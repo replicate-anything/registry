@@ -7,8 +7,7 @@ paper:
   title: Ideological Alignment and Evidence-Based Policy Adoption
   journal: American Economic Review
   year: 2026
-  authors: Jorge García-Hombrados, Marcel Jansen, Ángel Martínez, Berkay Ozcan, Pedro
-    Rey-Biel, Antonio Roldán-Monés
+  author: "García-Hombrados, Jorge and Jansen, Marcel and Martínez, Ángel and Özcan, Berkay and Rey-Biel, Pedro and Roldán-Monés, Antonio"
   source_repository: https://www.openicpsr.org/openicpsr/project/236844/version/V1/view
   materials: folder
   study_repo: replicate-anything/rep-10.1257-aer.20240673

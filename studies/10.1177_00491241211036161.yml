@@ -7,7 +7,7 @@ paper:
   title: Bounding Causes of Effects With Mediators
   journal: Sociological Methods & Research
   year: 2022
-  authors: Philip Dawid, Macartan Humphreys, Monica Musio
+  author: "Dawid, Philip and Humphreys, Macartan and Musio, Monica"
   source_repository: https://macartan.github.io/code/2022_markov.html
   materials: folder
   study_repo: replicate-anything/rep-10.1177-00491241211036161

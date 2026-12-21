@@ -1,8 +1,8 @@
 # registry
 
-Study metadata lives in `studies/<folder>.yml` stub files. Rebuild derived registry files with `refresh_registry(".")` (or `Rscript scripts/build_index.R .`). Rendering `index.qmd` updates `index.html` and also writes a full `index.csv` (including `collections`, `maintainer_*`, `languages`) for `replicateEverything` and Shiny.
+Study metadata lives in `studies/<folder>.yml` stub files. Bibliography authors are stored once, in BibTeX form (`author`: `Family, Given and Family, Given`). The registry stub is the source of truth for author names after onboarding; study-repo `author` is onboarding metadata only. Display strings and the derived `index.csv` / `shiny_studies.json` catalog column are built from registry `author` at read time. Rebuild derived registry files with `refresh_registry(".")` (or `Rscript scripts/build_index.R .`). Rendering `index.qmd` also writes a full `index.csv` (including `collections`, `maintainer_*`, `languages`) for `replicateEverything` and Shiny.
 
-**GitHub Pages** for this repo publishes `docs/` at the site root `https://replicate-anything.github.io/registry/`. The cover file is `docs/index.html`; the audit report is `docs/audit_everything.html` and is served as `https://replicate-anything.github.io/registry/audit_everything.html`. Copy the rendered catalog to `docs/index.html` after `quarto render index.qmd`. Root `index.html` and `audit_everything.html` are build leftovers, not the live site. The catalog is a study bibliography: re-render it when stubs change. Audit runs update `docs/audit_everything.html`, not the cover table.
+**GitHub Pages** publishes only `docs/` at the site root `https://replicate-anything.github.io/registry/`. The public cover is `docs/index.html`. The public audit report is `docs/audit_everything.html`, served as `https://replicate-anything.github.io/registry/audit_everything.html`. Keep `index.qmd` and `audit_everything.qmd` as sources. After a safe render beside those sources, copy the HTML into `docs/` and delete any root leftover `index.html` or `audit_everything.html`. Do not use `quarto render ... --output-dir docs`; that recreates `docs/` and can wipe the other Pages file. The catalog is a study bibliography: re-render it when stubs change. Audit runs update `docs/audit_everything.html`, not the cover table.
 
 **Maintainer guide:** [guides/registry-management.md](guides/registry-management.md) — catalog updates, artifact checks, audit workflow, Shiny deploy.
 
@@ -14,6 +14,7 @@ Rscript scripts/run_audit.R
 # docs/index.html is not wiped by --output-dir docs.
 quarto render audit_everything.qmd -P refresh:false
 # then copy audit_everything.html to docs/audit_everything.html
+# and delete the root leftover audit_everything.html
 ```
 
 This upserts `audit_jobs.csv` (doi × object × engine) and rebuilds derived `audit_summary.json` (Shiny health bar), `audit_latest.rds` (full portfolio snapshot), generated `docs/audit_everything.html` (user-facing report), and per-study **`exhibit_toc/<folder>.json`** (Shiny Tables & figures ticks: build / verified / timing). The folder stem matches `studies/<folder>.yml`. Subset audits (`dois` / `collections`) no longer wipe other studies. The HTML is generated after each store write; do not hand-edit it.
