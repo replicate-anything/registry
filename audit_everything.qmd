@@ -17,7 +17,8 @@ execute:
 format:
   html:
     toc: true
-    toc-depth: 2
+    toc-depth: 3
+    toc-expand: true
     code-fold: true
     theme: flatly
 ---
@@ -160,6 +161,20 @@ tri_label <- function(x) {
   }
   if (isTRUE(x[[1]])) "TRUE" else "FALSE"
 }
+
+# Shared HTML kable look for every report table (Quarto display + asis chunks).
+report_kable <- function(x, align = NULL) {
+  html <- knitr::kable(
+    x,
+    format = "html",
+    align = align,
+    na = "",
+    row.names = FALSE,
+    escape = TRUE,
+    table.attr = 'class="caption-top table table-sm table-striped small"'
+  )
+  as.character(html)
+}
 ```
 
 This is the user-facing registry health report. It is **generated** from saved audit jobs after each registry audit write (full or partial). Do not hand-edit the HTML. A stale report date compared with job `last_checked_at` means the recompile hook did not run.
@@ -193,6 +208,7 @@ if (!is.null(collections) && length(collections) > 0L) {
 
 ```{r summary-table}
 #| echo: false
+#| results: asis
 n_runs <- as.integer(summary$runs %||% (if (exists("results") && is.data.frame(results)) nrow(results) else 0L))
 n_ok <- as.integer(summary$success %||% 0L)
 n_fail <- as.integer(summary$failed %||% 0L)
@@ -213,7 +229,7 @@ sm <- data.frame(
   Count = c(n_studies, n_runs, n_ok, n_fail, n_timeout, n_skip, n_sub),
   stringsAsFactors = FALSE
 )
-knitr::kable(sm, format = "html", align = c("l", "r"))
+cat(report_kable(sm, align = c("l", "r")), "\n", sep = "")
 ```
 
 ```{r summary-bar}
@@ -270,7 +286,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
       stringsAsFactors = FALSE
     )
   })
-  knitr::kable(do.call(rbind, rows), format = "html", na = "")
+  cat(report_kable(do.call(rbind, rows)), "\n", sep = "")
 }
 ```
 
@@ -325,7 +341,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
         "Seconds", "Note"
       )
     }
-    print(knitr::kable(show, format = "html", na = ""))
+    cat(report_kable(show), "\n", sep = "")
   }
 }
 ```
@@ -334,6 +350,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
 
 ```{r timeouts}
 #| echo: false
+#| results: asis
 if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
   cat("_No jobs recorded._\n")
 } else {
@@ -352,7 +369,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     names(show) <- c("Study", "Object", "ID", "Engine", "Seconds", "Cap (s)", "Note")[
       seq_len(ncol(show))
     ]
-    knitr::kable(show, format = "html", na = "")
+    cat(report_kable(show), "\n", sep = "")
   }
 }
 ```
@@ -361,6 +378,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
 
 ```{r failures}
 #| echo: false
+#| results: asis
 if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
   cat("_No jobs recorded._\n")
 } else {
@@ -398,7 +416,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     }
     show <- fails[, fail_cols, drop = FALSE]
     names(show) <- fail_names
-    knitr::kable(show, format = "html", na = "")
+    cat(report_kable(show), "\n", sep = "")
   }
 }
 ```
@@ -407,6 +425,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
 
 ```{r skips}
 #| echo: false
+#| results: asis
 if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
   cat("_No jobs recorded._\n")
 } else {
@@ -423,7 +442,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     names(show) <- c(
       "Study", "Object", "ID", "Engine", "Reason"
     )
-    knitr::kable(show, format = "html", na = "")
+    cat(report_kable(show), "\n", sep = "")
   }
 }
 ```
