@@ -1,0 +1,146 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:10Z",
+  "doi": "10.1038/s41591-021-01454-y",
+  "folder": "10.1038_s41591-021-01454-y",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "prep_micro",
+      "type": "transform",
+      "label": "Microdata prep",
+      "description": "Cluster IDs, survey weights, age/education bins, and All-LMIC rows from combined.csv",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/df.rds",
+        "outputs/df2.rds"
+      ],
+      "code": "code/prep_micro.R"
+    },
+    {
+      "id": "prep_trust",
+      "type": "transform",
+      "label": "Trust recodes",
+      "description": "Collapse trust items into paper recodes shared by Fig. 3 and Extended Data Fig. 1",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/df_trust.rds"
+      ],
+      "code": "code/prep_trust.R"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Vaccination beliefs and coverage for the countries studied",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "code/tab_2.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.11,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Fig. 1",
+      "description": "Acceptance rates, overall and by respondent characteristics",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png"
+      ],
+      "code": "code/fig_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 3.7,
+      "timed_out": false,
+      "runtime_label": "3.7s"
+    },
+    {
+      "id": "fig_2",
+      "type": "figure",
+      "label": "Fig. 2",
+      "description": "Reasons not to take the vaccine",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2.png"
+      ],
+      "code": "code/fig_2.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 3.12,
+      "timed_out": false,
+      "runtime_label": "3.1s"
+    },
+    {
+      "id": "fig_3",
+      "type": "figure",
+      "label": "Fig. 3",
+      "description": "Trusted sources respondents say they would trust most to help them decide whether to take the COVID-19 vaccine",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3.png"
+      ],
+      "code": "code/fig_3.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 5.97,
+      "timed_out": false,
+      "runtime_label": "6.0s"
+    },
+    {
+      "id": "ext_fig_1",
+      "type": "figure",
+      "label": "Extended Data Fig. 1",
+      "description": "Trusted sources and institutions, broken down by gender",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/ext_fig_1.png"
+      ],
+      "code": "code/ext_fig_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 6.31,
+      "timed_out": false,
+      "runtime_label": "6.3s"
+    },
+    {
+      "id": "ext_fig_2",
+      "type": "figure",
+      "label": "Extended Data Fig. 2",
+      "description": "Average vaccine acceptance across all LMIC countries leaving one or two study samples out",
+      "engine": "r",
+      "shiny_run": false,
+      "incomplete": false,
+      "blocked_reason": "Leave-one/two-out combinatorial LOO is too slow for interactive Shiny Live Run (typically well above the browser patience cap). Display shows the baked PNG; package run_replication() / bake still run it.",
+      "outputs": [
+        "outputs/ext_fig_2.png"
+      ],
+      "code": "code/ext_fig_2.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 27.6,
+      "timed_out": false,
+      "runtime_label": "28s"
+    }
+  ]
+}

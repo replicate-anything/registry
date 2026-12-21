@@ -1,4 +1,4 @@
-# Lightweight registry stub for a package-backed study.
+# Lightweight registry stub for a yaml-mapped study.
 # Generated from study replication.yml by sync_study_to_registry().
 # Registry folder: 10.1371_journal.pone.0278337
 
@@ -11,10 +11,10 @@ paper:
   authors: Ferdinand Geissler, Felix Hartmann, Macartan Humphreys, Heike Klüver, Johannes
     Giesecke
   source_repository: https://github.com/wzb-ipi/vaccine_solidarity
-  package: rep1371journalpone0278337
-  package_repo: replicate-anything/rep-10.1371-journal.pone.0278337
-  package_ref: main
-  package_folder: rep-10.1371-journal.pone.0278337
+  materials: folder
+  study_repo: replicate-anything/rep-10.1371-journal.pone.0278337
+  study_folder: rep-10.1371-journal.pone.0278337
+  study_ref: main
 repo: replicate-anything/rep-10.1371-journal.pone.0278337
 maintainer:
   name: Macartan Humphreys
@@ -23,4 +23,3 @@ collections:
 - IPI
 languages:
 - r
-

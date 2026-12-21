@@ -1,0 +1,124 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-21T09:07:46Z",
+  "doi": "10.1257/aer.20240673",
+  "folder": "10.1257_aer.20240673",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "tab_h1",
+      "type": "table",
+      "label": "Table H.1",
+      "description": "Effects on CaixaBank tourist card payments (Appendix H) — proprietary microdata not in the public deposit. Author estimation script is present under code/original/ for transparency; it cannot run without CaixaBank data.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": true,
+      "data_unavailable": "proprietary",
+      "blocked_reason": "Table H.1 uses Database tourist expenditure from CaixaBank, shared only with the journal team (contact jmestres@caixabank.com). Not replicable from OpenICPSR 236844 public files.",
+      "outputs": [
+        "outputs/tab_h1.html"
+      ],
+      "code": "code/original/Tables/estimations table AppH I.do",
+      "build_ok": null,
+      "verified": null,
+      "runtime_seconds": "NA",
+      "timed_out": false
+    },
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Balancing checks across groups (baseline characteristics)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html",
+        "outputs/staging/table I.tex"
+      ],
+      "code": "code/tab_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 228.89,
+      "timed_out": false,
+      "runtime_label": "229s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Treatment effects on recommended Wikipedia changes",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html",
+        "outputs/staging/table II.tex"
+      ],
+      "code": "code/tab_2.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 1200.09,
+      "timed_out": true,
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
+    },
+    {
+      "id": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Treatment effects on probability of at least one click",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html",
+        "outputs/staging/table III.tex"
+      ],
+      "code": "code/tab_3.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 67.06,
+      "timed_out": false,
+      "runtime_label": "67s"
+    },
+    {
+      "id": "tab_4",
+      "type": "table",
+      "label": "Table 4",
+      "description": "Treatment effects on belief updates (online survey experiment)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_4.html",
+        "outputs/staging/table IV.tex"
+      ],
+      "code": "code/tab_4.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 171.19,
+      "timed_out": false,
+      "runtime_label": "171s"
+    },
+    {
+      "id": "fig_2",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Effects of treatment arms on recommended Spanish Wikipedia changes",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2.png"
+      ],
+      "code": "code/fig_2.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 599.26,
+      "timed_out": false,
+      "runtime_label": "599s"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
-title: "Audit everything"
-subtitle: "Registry-wide replication health check"
+title: "Registry audit report"
+subtitle: "Replication health across the registry"
 author: "replicate-anything/registry"
 embed-resources: true
 date: last-modified
@@ -9,7 +9,7 @@ params:
   install_deps: false
   dois: !expr NULL
   collections: !expr NULL
-  refresh: true
+  refresh: false
 execute:
   echo: false
   warning: false
@@ -27,6 +27,12 @@ format:
 knitr::opts_chunk$set(comment = NA)
 
 registry_root <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
+if (!file.exists(file.path(registry_root, "index.csv"))) {
+  parent <- normalizePath(file.path(registry_root, ".."), winslash = "/", mustWork = FALSE)
+  if (file.exists(file.path(parent, "index.csv"))) {
+    registry_root <- parent
+  }
+}
 if (!file.exists(file.path(registry_root, "index.csv"))) {
   stop(
     "Render from the registry repository root (expected index.csv in working directory).",
@@ -60,17 +66,27 @@ if (!requireNamespace("replicateEverything", quietly = TRUE)) {
 library(replicateEverything)
 options(replicateEverything.registry_root = registry_root)
 
+`%||%` <- function(a, b) {
+  if (is.null(a) || (length(a) == 1L && is.na(a))) b else a
+}
+
 patience <- if (is.null(params$patience)) 20 else params$patience
 install_deps <- isTRUE(params$install_deps)
 dois <- params$dois
 collections <- params$collections
-refresh <- if (is.null(params$refresh)) TRUE else isTRUE(params$refresh)
+refresh <- isTRUE(params$refresh)
+
+safe_jobs <- tryCatch(
+  replicateEverything:::read_registry_audit_jobs(registry_root),
+  error = function(e) NULL
+)
+summary_json <- tryCatch(
+  load_registry_audit_summary(registry_root),
+  error = function(e) NULL
+)
 audit_rds <- file.path(registry_root, "audit_latest.rds")
 
-if (!refresh && file.exists(audit_rds)) {
-  audit <- readRDS(audit_rds)
-  message("Loaded audit from ", audit_rds)
-} else {
+if (isTRUE(refresh)) {
   audit <- audit_everything(
     patience = patience,
     dois = dois,
@@ -79,48 +95,182 @@ if (!refresh && file.exists(audit_rds)) {
     verbose = TRUE,
     registry_root = registry_root
   )
+  results <- tryCatch(
+    replicateEverything:::audit_jobs_to_results(
+      replicateEverything:::read_registry_audit_jobs(registry_root)
+    ),
+    error = function(e) audit$results
+  )
+  jobs <- tryCatch(
+    replicateEverything:::read_registry_audit_jobs(registry_root),
+    error = function(e) NULL
+  )
+  summary <- tryCatch(
+    load_registry_audit_summary(registry_root),
+    error = function(e) audit$summary
+  )
+  started_at <- audit$started_at
+  finished_at <- audit$finished_at
+} else {
+  jobs <- safe_jobs
+  if ((is.null(jobs) || !nrow(jobs)) && file.exists(audit_rds)) {
+    snap <- tryCatch(readRDS(audit_rds), error = function(e) NULL)
+    if (!is.null(snap)) {
+      jobs <- NULL
+      results <- snap$results
+      summary <- snap$summary
+      started_at <- snap$started_at
+      finished_at <- snap$finished_at
+      patience <- snap$patience %||% patience
+    }
+  }
+  if (!is.null(jobs) && nrow(jobs) > 0L) {
+    results <- replicateEverything:::audit_jobs_to_results(jobs)
+    summary <- summary_json %||% list()
+    started_at <- summary$started_at %||% NA
+    finished_at <- summary$finished_at %||% NA
+    if (!is.null(summary$patience)) {
+      patience <- summary$patience
+    }
+  } else if (!exists("results", inherits = FALSE)) {
+    results <- data.frame()
+    summary <- summary_json %||% list()
+    started_at <- summary$started_at %||% NA
+    finished_at <- summary$finished_at %||% NA
+  }
 }
 
-results <- audit$results
-summary <- audit$summary
+fmt_when <- function(x) {
+  if (is.null(x) || (length(x) == 1L && (is.na(x) || !nzchar(as.character(x))))) {
+    return("not recorded")
+  }
+  if (inherits(x, "POSIXt")) {
+    return(format(x, "%Y-%m-%d %H:%M %Z"))
+  }
+  as.character(x[[1]])
+}
+
+status_label <- function(success, timed_out, skipped) {
+  replicateEverything:::audit_result_status(success, timed_out, skipped)
+}
+
+tri_label <- function(x) {
+  if (length(x) < 1L || is.na(x[[1]])) {
+    return("NA")
+  }
+  if (isTRUE(x[[1]])) "TRUE" else "FALSE"
+}
 ```
 
-This report uses [`audit_everything()`](https://github.com/replicate-anything/replicateEverything) from the **replicateEverything** package. It walks this registry and attempts every table and figure in each listed engine (R and Stata where both exist). Incomplete / blocked steps (`incomplete: true`, missing `requires_engine:`, or `data_unavailable:`) are recorded as **Skipped** and are not executed. A runnable job is halted after **`r patience`** seconds (the audit cap); timeout rows say so explicitly (`timeout_seconds` in the results). Failures are recorded and the audit continues.
+This is the user-facing registry health report. It is **generated** from saved audit jobs after each registry audit write (full or partial). Do not hand-edit the HTML. A stale report date compared with job `last_checked_at` means the recompile hook did not run.
+
+Runnable jobs stop after **`r patience`** seconds (the audit cap). Incomplete or unavailable steps are **Skipped**. Failures are recorded and the audit continues.
+
+**Started:** `r fmt_when(started_at)`  
+**Finished:** `r fmt_when(finished_at)`  
+**Jobs last checked:** `r {
+  if (!is.null(jobs) && nrow(jobs) && "last_checked_at" %in% names(jobs)) {
+    stamps <- trimws(as.character(jobs$last_checked_at))
+    stamps <- stamps[nzchar(stamps) & stamps != "NA"]
+    if (length(stamps)) max(stamps) else "not recorded"
+  } else {
+    fmt_when(finished_at)
+  }
+}`
 
 ```{r collections-note}
 #| echo: false
 #| results: asis
 if (!is.null(collections) && length(collections) > 0L) {
   cat(sprintf(
-    "\n\n**Collections filter:** %s\n\n",
+    "\n\n**Collections filter on the live run that produced this snapshot:** %s\n\n",
     paste(collections, collapse = ", ")
   ))
 }
 ```
 
-**Started:** `r format(audit$started_at, "%Y-%m-%d %H:%M:%S %Z")`  
-**Finished:** `r format(audit$finished_at, "%Y-%m-%d %H:%M:%S %Z")`
+## Portfolio summary
 
-## Summary
-
-| Metric | Count |
-|:--|--:|
-| Studies audited | `r summary$studies` |
-| Replication runs | `r summary$runs` |
-| Successful | `r summary$success` |
-| Failed | `r summary$failed` |
-| Timed out | `r summary$timed_out` |
-| Skipped | `r summary$skipped %||% 0L` |
-| Substantive failed | `r summary$substantive_failed %||% 0L` |
-
-When a study defines `tests/substantive/<step_id>.R`, the audit compares replicated estimates to published benchmarks (Fearon & Laitin `tab_1` is the reference). Failures are counted separately and marked `[substantive]` in the console summary.
+```{r summary-table}
+#| echo: false
+n_runs <- as.integer(summary$runs %||% (if (exists("results") && is.data.frame(results)) nrow(results) else 0L))
+n_ok <- as.integer(summary$success %||% 0L)
+n_fail <- as.integer(summary$failed %||% 0L)
+n_timeout <- as.integer(summary$timed_out %||% 0L)
+n_skip <- as.integer(summary$skipped %||% 0L)
+n_sub <- as.integer(summary$substantive_failed %||% 0L)
+n_studies <- as.integer(summary$studies %||% NA_integer_)
+sm <- data.frame(
+  Metric = c(
+    "Studies",
+    "Jobs",
+    "Successful",
+    "Failed",
+    "Timed out",
+    "Skipped",
+    "Substantive failed"
+  ),
+  Count = c(n_studies, n_runs, n_ok, n_fail, n_timeout, n_skip, n_sub),
+  stringsAsFactors = FALSE
+)
+knitr::kable(sm, format = "html", align = c("l", "r"))
+```
 
 ```{r summary-bar}
 #| echo: false
-attempted <- summary$runs - (summary$skipped %||% 0L)
-if (attempted > 0) {
-  pct <- round(100 * summary$success / attempted, 1)
+attempted <- n_runs - n_skip
+if (is.finite(attempted) && attempted > 0) {
+  pct <- round(100 * n_ok / attempted, 1)
   cat(sprintf("**Pass rate (excluding skipped):** %s%%\n\n", pct))
+}
+```
+
+## Studies
+
+```{r by-study-summary}
+#| echo: false
+#| results: asis
+if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
+  cat("_No replication jobs were recorded._\n")
+} else {
+  if (!"skipped" %in% names(results)) {
+    results$skipped <- FALSE
+  }
+  if (!"timed_out" %in% names(results)) {
+    results$timed_out <- FALSE
+  }
+  titles <- unique(as.character(results$title %||% results$doi))
+  rows <- lapply(titles, function(study) {
+    sub <- results[as.character(results$title) == study, , drop = FALSE]
+    if (!nrow(sub) && "doi" %in% names(results)) {
+      sub <- results[as.character(results$doi) == study, , drop = FALSE]
+    }
+    checked <- ""
+    if (!is.null(jobs) && nrow(jobs) && "last_checked_at" %in% names(jobs)) {
+      jsub <- jobs[as.character(jobs$title) == study, , drop = FALSE]
+      if (!nrow(jsub) && "doi" %in% names(sub) && nrow(sub)) {
+        jsub <- jobs[as.character(jobs$doi) == as.character(sub$doi[[1]]), , drop = FALSE]
+      }
+      stamps <- trimws(as.character(jsub$last_checked_at %||% ""))
+      stamps <- stamps[nzchar(stamps) & stamps != "NA"]
+      if (length(stamps)) {
+        checked <- max(stamps)
+      }
+    }
+    skipped <- sub$skipped %in% TRUE
+    data.frame(
+      Study = study,
+      `Last checked` = if (nzchar(checked)) checked else "",
+      Jobs = nrow(sub),
+      OK = sum(sub$success %in% TRUE, na.rm = TRUE),
+      Failed = sum(sub$success %in% FALSE & !skipped, na.rm = TRUE),
+      `Timed out` = sum(sub$timed_out %in% TRUE, na.rm = TRUE),
+      Skipped = sum(skipped, na.rm = TRUE),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+  })
+  knitr::kable(do.call(rbind, rows), format = "html", na = "")
 }
 ```
 
@@ -128,7 +278,7 @@ if (attempted > 0) {
 
 ```{r by-study}
 #| results: asis
-if (nrow(results) == 0) {
+if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
   cat("_No replication runs were recorded._\n")
 } else {
   if (!"skipped" %in% names(results)) {
@@ -138,28 +288,41 @@ if (nrow(results) == 0) {
   for (study in studies) {
     cat("\n\n### ", study, "\n\n", sep = "")
     sub <- results[results$title == study, , drop = FALSE]
-    sub$status <- replicateEverything:::audit_result_status(sub$success, sub$timed_out, sub$skipped)
+    sub$status <- status_label(sub$success, sub$timed_out, sub$skipped)
     sub$seconds <- ifelse(is.na(sub$seconds), NA, round(sub$seconds, 2))
+    sub$run_ok_lab <- if ("run_ok" %in% names(sub)) {
+      vapply(sub$run_ok, tri_label, character(1))
+    } else {
+      rep("", nrow(sub))
+    }
+    sub$substantive_lab <- if ("substantive_ok" %in% names(sub)) {
+      vapply(sub$substantive_ok, tri_label, character(1))
+    } else {
+      rep("NA", nrow(sub))
+    }
     cols <- c(
       "object_label", "object", "type", "engine",
-      "status", "seconds", "error_snippet"
+      "status", "run_ok_lab", "substantive_lab", "seconds", "error_snippet"
     )
     if ("timeout_seconds" %in% names(sub)) {
       cols <- c(
         "object_label", "object", "type", "engine",
-        "status", "seconds", "timeout_seconds", "error_snippet"
+        "status", "run_ok_lab", "substantive_lab",
+        "seconds", "timeout_seconds", "error_snippet"
       )
     }
     show <- sub[, cols, drop = FALSE]
     names(show) <- if ("timeout_seconds" %in% cols) {
       c(
         "Object", "ID", "Type", "Engine",
-        "Status", "Seconds", "Cap (s)", "Error"
+        "Status", "Run OK", "Substantive",
+        "Seconds", "Cap (s)", "Note"
       )
     } else {
       c(
         "Object", "ID", "Type", "Engine",
-        "Status", "Seconds", "Error"
+        "Status", "Run OK", "Substantive",
+        "Seconds", "Note"
       )
     }
     print(knitr::kable(show, format = "html", na = ""))
@@ -167,111 +330,100 @@ if (nrow(results) == 0) {
 }
 ```
 
-## Failed runs (concise)
+## Timed-out jobs
+
+```{r timeouts}
+#| echo: false
+if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
+  cat("_No jobs recorded._\n")
+} else {
+  if (!"timed_out" %in% names(results)) {
+    results$timed_out <- FALSE
+  }
+  touts <- results[results$timed_out %in% TRUE, , drop = FALSE]
+  if (nrow(touts) == 0) {
+    cat("_No jobs hit the audit cap._\n")
+  } else {
+    touts$seconds <- ifelse(is.na(touts$seconds), NA, round(touts$seconds, 2))
+    show <- touts[, intersect(
+      c("title", "object_label", "object", "engine", "seconds", "timeout_seconds", "error_snippet"),
+      names(touts)
+    ), drop = FALSE]
+    names(show) <- c("Study", "Object", "ID", "Engine", "Seconds", "Cap (s)", "Note")[
+      seq_len(ncol(show))
+    ]
+    knitr::kable(show, format = "html", na = "")
+  }
+}
+```
+
+## Failed runs
 
 ```{r failures}
 #| echo: false
-if (!"skipped" %in% names(results)) {
-  results$skipped <- FALSE
-}
-fails <- results[results$success %in% FALSE & !results$skipped %in% TRUE, , drop = FALSE]
-if (nrow(fails) == 0) {
-  cat("_All recorded runnable jobs succeeded (or were skipped)._\n")
+if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
+  cat("_No jobs recorded._\n")
 } else {
-  fails$seconds <- ifelse(is.na(fails$seconds), NA, round(fails$seconds, 2))
-  fails$status <- replicateEverything:::audit_result_status(fails$success, fails$timed_out, fails$skipped)
-  fail_cols <- c(
-    "title", "object_label", "object", "engine",
-    "status", "seconds", "error_snippet"
-  )
-  fail_names <- c(
-    "Study", "Object", "ID", "Engine",
-    "Status", "Seconds", "Error"
-  )
-  if ("timeout_seconds" %in% names(fails)) {
+  if (!"skipped" %in% names(results)) {
+    results$skipped <- FALSE
+  }
+  fails <- results[results$success %in% FALSE & !results$skipped %in% TRUE, , drop = FALSE]
+  if (nrow(fails) == 0) {
+    cat("_All recorded runnable jobs succeeded (or were skipped)._\n")
+  } else {
+    fails$seconds <- ifelse(is.na(fails$seconds), NA, round(fails$seconds, 2))
+    fails$status <- status_label(fails$success, fails$timed_out, fails$skipped)
+    fails$substantive_lab <- if ("substantive_ok" %in% names(fails)) {
+      vapply(fails$substantive_ok, tri_label, character(1))
+    } else {
+      rep("NA", nrow(fails))
+    }
     fail_cols <- c(
       "title", "object_label", "object", "engine",
-      "status", "seconds", "timeout_seconds", "error_snippet"
+      "status", "substantive_lab", "seconds", "error_snippet"
     )
     fail_names <- c(
       "Study", "Object", "ID", "Engine",
-      "Status", "Seconds", "Cap (s)", "Error"
+      "Status", "Substantive", "Seconds", "Note"
     )
+    if ("timeout_seconds" %in% names(fails)) {
+      fail_cols <- c(
+        "title", "object_label", "object", "engine",
+        "status", "substantive_lab", "seconds", "timeout_seconds", "error_snippet"
+      )
+      fail_names <- c(
+        "Study", "Object", "ID", "Engine",
+        "Status", "Substantive", "Seconds", "Cap (s)", "Note"
+      )
+    }
+    show <- fails[, fail_cols, drop = FALSE]
+    names(show) <- fail_names
+    knitr::kable(show, format = "html", na = "")
   }
-  show <- fails[, fail_cols, drop = FALSE]
-  names(show) <- fail_names
-  knitr::kable(show, format = "html", na = "")
 }
 ```
 
-## Skipped runs (incomplete / unavailable)
+## Skipped runs
 
 ```{r skips}
 #| echo: false
-if (!"skipped" %in% names(results)) {
-  results$skipped <- FALSE
-}
-skips <- results[results$skipped %in% TRUE, , drop = FALSE]
-if (nrow(skips) == 0) {
-  cat("_No steps were skipped as incomplete / unavailable._\n")
+if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
+  cat("_No jobs recorded._\n")
 } else {
-  skips$status <- "Skipped"
-  show <- skips[, c(
-    "title", "object_label", "object", "engine",
-    "status", "error_snippet"
-  )]
-  names(show) <- c(
-    "Study", "Object", "ID", "Engine",
-    "Status", "Reason"
-  )
-  knitr::kable(show, format = "html", na = "")
+  if (!"skipped" %in% names(results)) {
+    results$skipped <- FALSE
+  }
+  skips <- results[results$skipped %in% TRUE, , drop = FALSE]
+  if (nrow(skips) == 0) {
+    cat("_No steps were skipped as incomplete / unavailable._\n")
+  } else {
+    show <- skips[, c(
+      "title", "object_label", "object", "engine", "error_snippet"
+    )]
+    names(show) <- c(
+      "Study", "Object", "ID", "Engine", "Reason"
+    )
+    knitr::kable(show, format = "html", na = "")
+  }
 }
 ```
-
-## Re-run
-
-From this registry checkout:
-
-```bash
-quarto render audit_everything.qmd -P patience:30
-```
-
-Re-render HTML from saved results (no live re-run):
-
-```bash
-Rscript scripts/run_audit.R
-quarto render audit_everything.qmd -P refresh:false
-```
-
-```{r, eval = FALSE}
-library(replicateEverything)
-options(replicateEverything.registry_root = normalizePath(getwd()))
-audit <- audit_everything(patience = 20)
-print(audit)
-```
-
-Subset of studies:
-
-```r
-quarto::quarto_render(
-  replicateEverything::audit_everything_qmd(),
-  execute_params = list(
-    patience = 20,
-    dois = c("10.1177/00491241211036161")
-  )
-)
-
-# One collection (e.g. APSR studies only)
-quarto::quarto_render(
-  replicateEverything::audit_everything_qmd(),
-  execute_params = list(patience = 20, collections = "APSR")
-)
-```
-
-Update the package vignette snapshot after a full audit:
-
-```r
-saveRDS(audit, "<path-to-replicateEverything>/inst/vignette-data/audit_latest.rds")
-```
-
-The audit **upserts** into `audit_jobs.csv` (doi × object × engine) and rebuilds derived `audit_summary.json` and `audit_latest.rds` from the **full** CSV (Shiny health bar uses the JSON `progress` counts). A one-DOI or one-collection run does not wipe other studies. With `refresh:true`, this HTML body shows the current run’s return value; disk artifacts always reflect the portfolio. Use `-P refresh:false` to render from the full RDS without re-running.

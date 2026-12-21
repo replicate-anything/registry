@@ -1,0 +1,44 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-21T09:07:46Z",
+  "doi": "10.1017/s0003055422000284",
+  "folder": "10.1017_s0003055422000284",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "access_data",
+      "type": "transform",
+      "label": "Access data from Dataverse",
+      "description": "Surgical download of analysis .dta (file 14058927, format=original) into outputs/data.dta — not a full deposit archive.",
+      "engine": "dataverse",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/data.dta"
+      ],
+      "code": "code/steps/access_data.R"
+    },
+    {
+      "id": "tab_1",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Prevalence of unresolved and violent disputes (ITT)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1/tab_1_stata.log",
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tables/tab_1.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 1200.08,
+      "timed_out": true,
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
+    }
+  ]
+}

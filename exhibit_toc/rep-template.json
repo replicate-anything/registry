@@ -1,0 +1,28 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:11Z",
+  "doi": "rep-template",
+  "folder": "rep-template",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Simple table",
+      "description": "OLS of Y on X with robust SEs (estimatr::lm_robust)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tab_1.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.04,
+      "timed_out": false,
+      "runtime_label": "0.0s"
+    }
+  ]
+}

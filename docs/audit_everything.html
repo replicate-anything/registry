@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="replicate-anything/registry">
-<meta name="dcterms.date" content="2026-07-29">
+<meta name="dcterms.date" content="2026-12-21">
 
-<title>Audit everything</title>
+<title>Registry audit report</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,41 +20,6 @@ ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
-}
-
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-{ counter-reset: source-line 0; }
-pre.numberSource code > span
-{ position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-{ content: counter(source-line);
-position: relative; left: -1em; text-align: right; vertical-align: baseline;
-border: none; display: inline-block;
--webkit-touch-callout: none; -webkit-user-select: none;
--khtml-user-select: none; -moz-user-select: none;
--ms-user-select: none; user-select: none;
-padding: 0 4px; width: 4em;
-}
-pre.numberSource { margin-left: 3em; padding-left: 4px; }
-div.sourceCode
-{ }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -2209,11 +2174,12 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#portfolio-summary" id="toc-portfolio-summary" class="nav-link active" data-scroll-target="#portfolio-summary">Portfolio summary</a></li>
+  <li><a href="#studies" id="toc-studies" class="nav-link" data-scroll-target="#studies">Studies</a></li>
   <li><a href="#results-by-study" id="toc-results-by-study" class="nav-link" data-scroll-target="#results-by-study">Results by study</a></li>
-  <li><a href="#failed-runs-concise" id="toc-failed-runs-concise" class="nav-link" data-scroll-target="#failed-runs-concise">Failed runs (concise)</a></li>
-  <li><a href="#skipped-runs-incomplete-unavailable" id="toc-skipped-runs-incomplete-unavailable" class="nav-link" data-scroll-target="#skipped-runs-incomplete-unavailable">Skipped runs (incomplete / unavailable)</a></li>
-  <li><a href="#re-run" id="toc-re-run" class="nav-link" data-scroll-target="#re-run">Re-run</a></li>
+  <li><a href="#timed-out-jobs" id="toc-timed-out-jobs" class="nav-link" data-scroll-target="#timed-out-jobs">Timed-out jobs</a></li>
+  <li><a href="#failed-runs" id="toc-failed-runs" class="nav-link" data-scroll-target="#failed-runs">Failed runs</a></li>
+  <li><a href="#skipped-runs" id="toc-skipped-runs" class="nav-link" data-scroll-target="#skipped-runs">Skipped runs</a></li>
   </ul>
 </nav>
 </div>
@@ -2221,8 +2187,8 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Audit everything</h1>
-<p class="subtitle lead">Registry-wide replication health check</p>
+<h1 class="title">Registry audit report</h1>
+<p class="subtitle lead">Replication health across the registry</p>
 </div>
 
 
@@ -2239,7 +2205,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">July 29, 2026</p>
+      <p class="date">December 21, 2026</p>
     </div>
   </div>
   
@@ -2251,42 +2217,46 @@ vertical-align: -.125em;
 </header>
 
 
-<p>This report uses <a href="https://github.com/replicate-anything/replicateEverything"><code>audit_everything()</code></a> from the <strong>replicateEverything</strong> package. It walks this registry and attempts every table and figure in each listed engine (R and Stata where both exist). Incomplete / blocked steps (<code>incomplete: true</code>, missing <code>requires_engine:</code>, or <code>data_unavailable:</code>) are recorded as <strong>Skipped</strong> and are not executed. A runnable job is halted after <strong>120</strong> seconds (the audit cap); timeout rows say so explicitly (<code>timeout_seconds</code> in the results). Failures are recorded and the audit continues.</p>
-<p><strong>Started:</strong> 2026-07-29 23:06:38 CEST<br>
-<strong>Finished:</strong> 2026-07-29 23:35:24 CEST</p>
-<section id="summary" class="level2">
-<h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<table class="caption-top table">
+<p>This is the user-facing registry health report. It is <strong>generated</strong> from saved audit jobs after each registry audit write (full or partial). Do not hand-edit the HTML. A stale report date compared with job <code>last_checked_at</code> means the recompile hook did not run.</p>
+<p>Runnable jobs stop after <strong>120</strong> seconds (the audit cap). Incomplete or unavailable steps are <strong>Skipped</strong>. Failures are recorded and the audit continues.</p>
+<p><strong>Started:</strong> not recorded<br>
+<strong>Finished:</strong> not recorded<br>
+<strong>Jobs last checked:</strong> 2026-12-21T09:07:45Z</p>
+<section id="portfolio-summary" class="level2">
+<h2 class="anchored" data-anchor-id="portfolio-summary">Portfolio summary</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Metric</th>
-<th style="text-align: right;">Count</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Metric</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Count</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Studies audited</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: left;">Studies</td>
+<td style="text-align: right;">NA</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Replication runs</td>
-<td style="text-align: right;">96</td>
+<td style="text-align: left;">Jobs</td>
+<td style="text-align: right;">176</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Successful</td>
-<td style="text-align: right;">85</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Failed</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Skipped</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Substantive failed</td>
@@ -2294,17 +2264,189 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p>When a study defines <code>tests/substantive/&lt;step_id&gt;.R</code>, the audit compares replicated estimates to published benchmarks (Fearon &amp; Laitin <code>tab_1</code> is the reference). Failures are counted separately and marked <code>[substantive]</code> in the console summary.</p>
+</div>
+</div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>**Pass rate (excluding skipped):** 89.5%</code></pre>
+<pre><code>**Pass rate (excluding skipped):** 0%</code></pre>
 </div>
 </div>
 </section>
+<section id="studies" class="level2">
+<h2 class="anchored" data-anchor-id="studies">Studies</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Study</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Last checked</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Jobs</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">OK</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Failed</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Timed out</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Skipped</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments</td>
+<td style="text-align: left;">2026-12-21T06:38:11Z</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ethnicity, Insurgency, and Civil War</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sovereignty, Substance, and Public Support for European Courts&#39; Human Rights Rulings</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia</td>
+<td style="text-align: left;">2026-12-20T22:28:55Z</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Digital literacy alters engagement with emotionally manipulative political content on social media</td>
+<td style="text-align: left;">2026-12-20T22:15:35Z</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bounding Causes of Effects With Mediators</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ideological Alignment and Evidence-Based Policy Adoption</td>
+<td style="text-align: left;">2026-12-20T23:05:36Z</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
+<td style="text-align: left;">2026-12-21T01:09:08Z</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">2026-12-21T08:55:41Z</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The Long-lasting Effects of Newspaper Op-Eds on Public Opinion</td>
+<td style="text-align: left;">2026-12-21T06:38:11Z</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Migration, Families, and Counterfactual Families</td>
+<td style="text-align: left;">2026-12-21T09:07:45Z</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Minimal reanalysis template repo</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minimal folder-backed template study</td>
+<td style="text-align: left;">2026-12-20T21:55:08Z</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="results-by-study" class="level2">
 <h2 class="anchored" data-anchor-id="results-by-study">Results by study</h2>
-<section id="a-welfare-analysis-of-policies-impacting-climate-change" class="level3">
-<h3 class="anchored" data-anchor-id="a-welfare-analysis-of-policies-impacting-climate-change">A Welfare Analysis of Policies Impacting Climate Change</h3>
+<section id="combining-double-sampling-and-bounds-to-address-nonignorable-missing-outcomes-in-randomized-experiments" class="level3">
+<h3 class="anchored" data-anchor-id="combining-double-sampling-and-bounds-to-address-nonignorable-missing-outcomes-in-randomized-experiments">Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments</h3>
 <table>
 <thead>
 <tr>
@@ -2323,6 +2465,12 @@ Engine
 <th style="text-align:left;">
 Status
 </th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
 <th style="text-align:right;">
 Seconds
 </th>
@@ -2330,7 +2478,7 @@ Seconds
 Cap (s)
 </th>
 <th style="text-align:left;">
-Error
+Note
 </th>
 </tr>
 </thead>
@@ -2346,19 +2494,24 @@ fig_1
 figure
 </td>
 <td style="text-align:left;">
-stata
+r
 </td>
 <td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.16
-</td>
-<td style="text-align:right;">
-120
+OK
 </td>
 <td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+5.56
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
 </td>
 </tr>
 <tr>
@@ -2372,270 +2525,58 @@ fig_2
 figure
 </td>
 <td style="text-align:left;">
-stata
+r
 </td>
 <td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.16
-</td>
-<td style="text-align:right;">
-120
+OK
 </td>
 <td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.17
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-Figure 3
+Figure A1
 </td>
 <td style="text-align:left;">
-fig_3
+fig_a1
 </td>
 <td style="text-align:left;">
 figure
 </td>
 <td style="text-align:left;">
-stata
+r
 </td>
 <td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.06
-</td>
-<td style="text-align:right;">
-120
+OK
 </td>
 <td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+5.34
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
 </td>
 </tr>
 <tr>
-<td style="text-align:left;">
-Figure 4
-</td>
-<td style="text-align:left;">
-fig_4
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.12
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Figure 5
-</td>
-<td style="text-align:left;">
-fig_5
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.20
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Figure 6
-</td>
-<td style="text-align:left;">
-fig_6
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.20
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Figure 7
-</td>
-<td style="text-align:left;">
-fig_7
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.29
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Figure 8
-</td>
-<td style="text-align:left;">
-fig_8
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.17
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.09
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Table 2
-</td>
-<td style="text-align:left;">
-tab_2
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Timed out
-</td>
-<td style="text-align:right;">
-120.17
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="beyond-belief-change-the-persuasive-returns-of-targeting-attitude-relevant-beliefs" class="level3">
-<h3 class="anchored" data-anchor-id="beyond-belief-change-the-persuasive-returns-of-targeting-attitude-relevant-beliefs">Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-11
-</td>
 <td style="text-align:left;">
 Table 1
 </td>
@@ -2651,19 +2592,53 @@ r
 <td style="text-align:left;">
 OK
 </td>
-<td style="text-align:right;">
-11.82
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
 </td>
 <td style="text-align:right;">
-120
+0.26
+</td>
+<td style="text-align:right;">
+1200
 </td>
 <td style="text-align:left;">
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-12
+Table 2
 </td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.27
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
 <td style="text-align:left;">
 Table 3
 </td>
@@ -2679,126 +2654,27 @@ r
 <td style="text-align:left;">
 OK
 </td>
-<td style="text-align:right;">
-3.68
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
 </td>
 <td style="text-align:right;">
-120
+0.26
+</td>
+<td style="text-align:right;">
+1200
 </td>
 <td style="text-align:left;">
 </td>
 </tr>
-</tbody>
-</table>
-</section>
-<section id="bounding-causes-of-effects-with-mediators" class="level3">
-<h3 class="anchored" data-anchor-id="bounding-causes-of-effects-with-mediators">Bounding Causes of Effects With Mediators</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td style="text-align:left;">
-13
+Table A1
 </td>
 <td style="text-align:left;">
-Figure 1
-</td>
-<td style="text-align:left;">
-fig_1
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-0.17
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="covid-19-vaccine-acceptance-and-hesitancy-in-low--and-middle-income-countries" class="level3">
-<h3 class="anchored" data-anchor-id="covid-19-vaccine-acceptance-and-hesitancy-in-low--and-middle-income-countries">COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-14
-</td>
-<td style="text-align:left;">
-Table 2
-</td>
-<td style="text-align:left;">
-tab_2
+tab_a1
 </td>
 <td style="text-align:left;">
 table
@@ -2809,27 +2685,30 @@ r
 <td style="text-align:left;">
 OK
 </td>
-<td style="text-align:right;">
-0.34
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
 </td>
 <td style="text-align:right;">
-120
+1.72
+</td>
+<td style="text-align:right;">
+1200
 </td>
 <td style="text-align:left;">
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-15
+Table A2
 </td>
 <td style="text-align:left;">
-Fig. 1
+tab_a2
 </td>
 <td style="text-align:left;">
-fig_1
-</td>
-<td style="text-align:left;">
-figure
+table
 </td>
 <td style="text-align:left;">
 r
@@ -2837,123 +2716,17 @@ r
 <td style="text-align:left;">
 OK
 </td>
-<td style="text-align:right;">
-5.02
-</td>
-<td style="text-align:right;">
-120
+<td style="text-align:left;">
+TRUE
 </td>
 <td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-16
-</td>
-<td style="text-align:left;">
-Fig. 2
-</td>
-<td style="text-align:left;">
-fig_2
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
+TRUE
 </td>
 <td style="text-align:right;">
-3.46
+0.21
 </td>
 <td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-17
-</td>
-<td style="text-align:left;">
-Fig. 3
-</td>
-<td style="text-align:left;">
-fig_3
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-7.14
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-18
-</td>
-<td style="text-align:left;">
-Extended Data Fig. 1
-</td>
-<td style="text-align:left;">
-ext_fig_1
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-7.69
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-19
-</td>
-<td style="text-align:left;">
-Extended Data Fig. 2
-</td>
-<td style="text-align:left;">
-ext_fig_2
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-35.25
-</td>
-<td style="text-align:right;">
-120
+1200
 </td>
 <td style="text-align:left;">
 </td>
@@ -2983,6 +2756,12 @@ Engine
 <th style="text-align:left;">
 Status
 </th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
 <th style="text-align:right;">
 Seconds
 </th>
@@ -2990,14 +2769,14 @@ Seconds
 Cap (s)
 </th>
 <th style="text-align:left;">
-Error
+Note
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-20
+9
 </td>
 <td style="text-align:left;">
 Table 1
@@ -3014,8 +2793,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
 <td style="text-align:right;">
-0.53
+0.66
 </td>
 <td style="text-align:right;">
 120
@@ -3025,7 +2810,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-21
+10
 </td>
 <td style="text-align:left;">
 Table 1
@@ -3042,1500 +2827,14 @@ stata
 <td style="text-align:left;">
 OK
 </td>
-<td style="text-align:right;">
-4.75
-</td>
-<td style="text-align:right;">
-120
+<td style="text-align:left;">
+TRUE
 </td>
 <td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="ideological-alignment-and-evidence-based-policy-adoption" class="level3">
-<h3 class="anchored" data-anchor-id="ideological-alignment-and-evidence-based-policy-adoption">Ideological Alignment and Evidence-Based Policy Adoption</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-22
-</td>
-<td style="text-align:left;">
-Table H.1
-</td>
-<td style="text-align:left;">
-tab_h1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-Skipped
-</td>
-<td style="text-align:right;">
 NA
 </td>
 <td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-Table H.1 not available because of proprietary data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-23
-</td>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-9.94
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-24
-</td>
-<td style="text-align:left;">
-Table 2
-</td>
-<td style="text-align:left;">
-tab_2
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.77
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-25
-</td>
-<td style="text-align:left;">
-Table 3
-</td>
-<td style="text-align:left;">
-tab_3
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.58
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-26
-</td>
-<td style="text-align:left;">
-Table 4
-</td>
-<td style="text-align:left;">
-tab_4
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.25
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-27
-</td>
-<td style="text-align:left;">
-Figure 2
-</td>
-<td style="text-align:left;">
-fig_2
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-18.50
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="migration-families-and-counterfactual-families" class="level3">
-<h3 class="anchored" data-anchor-id="migration-families-and-counterfactual-families">Migration, Families, and Counterfactual Families</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-28
-</td>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-20.66
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-29
-</td>
-<td style="text-align:left;">
-Table 2
-</td>
-<td style="text-align:left;">
-tab_2
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-12.55
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-30
-</td>
-<td style="text-align:left;">
-Table 3
-</td>
-<td style="text-align:left;">
-tab_3
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-11.16
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-31
-</td>
-<td style="text-align:left;">
-Table A.1
-</td>
-<td style="text-align:left;">
-tab_A_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-19.72
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-32
-</td>
-<td style="text-align:left;">
-Table A.2
-</td>
-<td style="text-align:left;">
-tab_A_2
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-19.09
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-33
-</td>
-<td style="text-align:left;">
-Table A.3
-</td>
-<td style="text-align:left;">
-tab_A_3
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-19.13
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-34
-</td>
-<td style="text-align:left;">
-Table A.4
-</td>
-<td style="text-align:left;">
-tab_A_4
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-19.14
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-35
-</td>
-<td style="text-align:left;">
-Table A.5
-</td>
-<td style="text-align:left;">
-tab_A_5
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-19.03
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-36
-</td>
-<td style="text-align:left;">
-Figure 1
-</td>
-<td style="text-align:left;">
-fig_1
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.56
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-37
-</td>
-<td style="text-align:left;">
-Figure 1
-</td>
-<td style="text-align:left;">
-fig_1_panel_b
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.46
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-38
-</td>
-<td style="text-align:left;">
-Figure A.2
-</td>
-<td style="text-align:left;">
-fig_A_2
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.47
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-39
-</td>
-<td style="text-align:left;">
-Figure 2
-</td>
-<td style="text-align:left;">
-fig_2_panel_a
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-6.06
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-40
-</td>
-<td style="text-align:left;">
-Figure 2
-</td>
-<td style="text-align:left;">
-fig_2_panel_b
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-6.50
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-41
-</td>
-<td style="text-align:left;">
-Figure A.1
-</td>
-<td style="text-align:left;">
-fig_A_1_panel_a
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-6.37
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-42
-</td>
-<td style="text-align:left;">
-Figure A.1
-</td>
-<td style="text-align:left;">
-fig_A_1_panel_b
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-6.71
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-43
-</td>
-<td style="text-align:left;">
-Figure 3
-</td>
-<td style="text-align:left;">
-fig_3_panel_a
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.17
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-44
-</td>
-<td style="text-align:left;">
-Figure 3
-</td>
-<td style="text-align:left;">
-fig_3_panel_b
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.18
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-45
-</td>
-<td style="text-align:left;">
-Figure 4
-</td>
-<td style="text-align:left;">
-fig_4_panel_a
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.14
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-46
-</td>
-<td style="text-align:left;">
-Figure 4
-</td>
-<td style="text-align:left;">
-fig_4_panel_b
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.22
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="minimal-folder-backed-template-study" class="level3">
-<h3 class="anchored" data-anchor-id="minimal-folder-backed-template-study">Minimal folder-backed template study</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-47
-</td>
-<td style="text-align:left;">
-Simple table
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-0.07
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="minimal-reanalysis-template-repo" class="level3">
-<h3 class="anchored" data-anchor-id="minimal-reanalysis-template-repo">Minimal reanalysis template repo</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-48
-</td>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-0.2
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="portraits-of-power-facial-appearance-and-the-tacit-domain-of-political-selection-in-china" class="level3">
-<h3 class="anchored" data-anchor-id="portraits-of-power-facial-appearance-and-the-tacit-domain-of-political-selection-in-china">Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-49
-</td>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-8.90
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-50
-</td>
-<td style="text-align:left;">
-Table 2
-</td>
-<td style="text-align:left;">
-tab_2
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-7.95
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-51
-</td>
-<td style="text-align:left;">
-Table 3
-</td>
-<td style="text-align:left;">
-tab_3
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-8.51
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-52
-</td>
-<td style="text-align:left;">
-Figure 2
-</td>
-<td style="text-align:left;">
-fig_2
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-python
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-27.80
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-53
-</td>
-<td style="text-align:left;">
-Figure 4
-</td>
-<td style="text-align:left;">
-fig_4
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-4.52
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-54
-</td>
-<td style="text-align:left;">
-Figure 5
-</td>
-<td style="text-align:left;">
-fig_5
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-3.54
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="preventing-rebel-resurgence-after-civil-war-a-field-experiment-in-security-and-justice-provision-in-rural-colombia" class="level3">
-<h3 class="anchored" data-anchor-id="preventing-rebel-resurgence-after-civil-war-a-field-experiment-in-security-and-justice-provision-in-rural-colombia">Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-55
-</td>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-stata
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-5.71
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="public-support-for-global-vaccine-sharing-in-the-covid-19-pandemic-evidence-from-germany" class="level3">
-<h3 class="anchored" data-anchor-id="public-support-for-global-vaccine-sharing-in-the-covid-19-pandemic-evidence-from-germany">Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany</h3>
-<table>
-<thead>
-<tr>
-<th style="text-align:left;">
-</th>
-<th style="text-align:left;">
-Object
-</th>
-<th style="text-align:left;">
-ID
-</th>
-<th style="text-align:left;">
-Type
-</th>
-<th style="text-align:left;">
-Engine
-</th>
-<th style="text-align:left;">
-Status
-</th>
-<th style="text-align:right;">
-Seconds
-</th>
-<th style="text-align:right;">
-Cap (s)
-</th>
-<th style="text-align:left;">
-Error
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-56
-</td>
-<td style="text-align:left;">
-Figure 1
-</td>
-<td style="text-align:left;">
-fig_1
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-3.76
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-57
-</td>
-<td style="text-align:left;">
-Figure 2
-</td>
-<td style="text-align:left;">
-fig_2
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-8.75
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-58
-</td>
-<td style="text-align:left;">
-Figure 3
-</td>
-<td style="text-align:left;">
-fig_3
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-1.25
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-59
-</td>
-<td style="text-align:left;">
-Figure 4
-</td>
-<td style="text-align:left;">
-fig_4
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-1.39
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-60
-</td>
-<td style="text-align:left;">
-Figure 5
-</td>
-<td style="text-align:left;">
-fig_5
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-1.66
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-61
-</td>
-<td style="text-align:left;">
-Figure 6
-</td>
-<td style="text-align:left;">
-fig_6
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-2.42
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-62
-</td>
-<td style="text-align:left;">
-Figure 7
-</td>
-<td style="text-align:left;">
-fig_7
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-4.20
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-63
-</td>
-<td style="text-align:left;">
-Figure 8
-</td>
-<td style="text-align:left;">
-fig_8
-</td>
-<td style="text-align:left;">
-figure
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-4.93
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-64
-</td>
-<td style="text-align:left;">
-Table 2
-</td>
-<td style="text-align:left;">
-tab_2
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-4.50
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-65
-</td>
-<td style="text-align:left;">
-Table 1
-</td>
-<td style="text-align:left;">
-tab_1
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-3.58
+77.91
 </td>
 <td style="text-align:right;">
 120
@@ -4568,6 +2867,12 @@ Engine
 <th style="text-align:left;">
 Status
 </th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
 <th style="text-align:right;">
 Seconds
 </th>
@@ -4575,70 +2880,14 @@ Seconds
 Cap (s)
 </th>
 <th style="text-align:left;">
-Error
+Note
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-66
-</td>
-<td style="text-align:left;">
-Table 3a — Summary statistics, Deportation vignette
-</td>
-<td style="text-align:left;">
-tab_3a
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-1.58
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-67
-</td>
-<td style="text-align:left;">
-Table 3b — Summary statistics, Quran burning and Eviction vignettes
-</td>
-<td style="text-align:left;">
-tab_3b
-</td>
-<td style="text-align:left;">
-table
-</td>
-<td style="text-align:left;">
-r
-</td>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-1.21
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:left;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-68
+11
 </td>
 <td style="text-align:left;">
 Figure 1 — Treatment summaries
@@ -4655,8 +2904,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-8.13
+4.72
 </td>
 <td style="text-align:right;">
 120
@@ -4666,7 +2921,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-69
+12
 </td>
 <td style="text-align:left;">
 Figure 2a — Effect of EC disagreeing with domestic court (H1)
@@ -4683,8 +2938,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.58
+1.76
 </td>
 <td style="text-align:right;">
 120
@@ -4694,7 +2955,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-70
+13
 </td>
 <td style="text-align:left;">
 Figure 2b — Effect of EC disagreeing with domestic court, by country
@@ -4711,8 +2972,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-3.12
+1.87
 </td>
 <td style="text-align:right;">
 120
@@ -4722,7 +2989,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-71
+14
 </td>
 <td style="text-align:left;">
 Figure 2c — Effect of EC disagreeing with domestic court, by country (averaged over vignettes)
@@ -4739,8 +3006,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.19
+1.44
 </td>
 <td style="text-align:right;">
 120
@@ -4750,7 +3023,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-72
+15
 </td>
 <td style="text-align:left;">
 Figure 3a — H1 heterogeneity by domestic rule-of-law satisfaction
@@ -4767,8 +3040,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-5.28
+2.81
 </td>
 <td style="text-align:right;">
 120
@@ -4778,7 +3057,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-73
+16
 </td>
 <td style="text-align:left;">
 Figure 3b — H1 heterogeneity by domestic rule-of-law satisfaction (UK/Denmark only)
@@ -4795,8 +3074,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-3.35
+1.95
 </td>
 <td style="text-align:right;">
 120
@@ -4806,7 +3091,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-74
+17
 </td>
 <td style="text-align:left;">
 Figure 3c — Difference in EC-disagreement effect by rule-of-law satisfaction (UK/Denmark only)
@@ -4823,8 +3108,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.39
+1.52
 </td>
 <td style="text-align:right;">
 120
@@ -4834,7 +3125,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-75
+18
 </td>
 <td style="text-align:left;">
 Figure 4a — Effect of case outcome (H2)
@@ -4851,8 +3142,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.57
+1.39
 </td>
 <td style="text-align:right;">
 120
@@ -4862,7 +3159,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-76
+19
 </td>
 <td style="text-align:left;">
 Figure 4b — Difference between case outcome effect and sovereignty effect
@@ -4879,8 +3176,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-1.78
+1.30
 </td>
 <td style="text-align:right;">
 120
@@ -4890,7 +3193,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-77
+20
 </td>
 <td style="text-align:left;">
 Figure 5a — H2 interactions by sympathy toward applicant
@@ -4907,8 +3210,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-4.60
+2.87
 </td>
 <td style="text-align:right;">
 120
@@ -4918,7 +3227,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-78
+21
 </td>
 <td style="text-align:left;">
 Figure 5b — Difference in outcome effect between sympathetic and unsympathetic respondents
@@ -4935,8 +3244,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.95
+1.80
 </td>
 <td style="text-align:right;">
 120
@@ -4946,7 +3261,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-79
+22
 </td>
 <td style="text-align:left;">
 Figure 6 — Heterogeneity by nationalism
@@ -4963,8 +3278,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-9.44
+5.61
 </td>
 <td style="text-align:right;">
 120
@@ -4974,7 +3295,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-80
+23
 </td>
 <td style="text-align:left;">
 Figure 7 — Heterogeneity by authoritarianism
@@ -4991,11 +3312,3564 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-9.46
+5.54
 </td>
 <td style="text-align:right;">
 120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+24
+</td>
+<td style="text-align:left;">
+Table 3a — Summary statistics, Deportation vignette
+</td>
+<td style="text-align:left;">
+tab_3a
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.83
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+25
+</td>
+<td style="text-align:left;">
+Table 3b — Summary statistics, Quran burning and Eviction vignettes
+</td>
+<td style="text-align:left;">
+tab_3b
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.88
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="preventing-rebel-resurgence-after-civil-war-a-field-experiment-in-security-and-justice-provision-in-rural-colombia" class="level3">
+<h3 class="anchored" data-anchor-id="preventing-rebel-resurgence-after-civil-war-a-field-experiment-in-security-and-justice-provision-in-rural-colombia">Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+26
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.08
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beyond-belief-change-the-persuasive-returns-of-targeting-attitude-relevant-beliefs" class="level3">
+<h3 class="anchored" data-anchor-id="beyond-belief-change-the-persuasive-returns-of-targeting-attitude-relevant-beliefs">Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+27
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+12.86
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+28
+</td>
+<td style="text-align:left;">
+Table 3
+</td>
+<td style="text-align:left;">
+tab_3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+3.63
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="portraits-of-power-facial-appearance-and-the-tacit-domain-of-political-selection-in-china" class="level3">
+<h3 class="anchored" data-anchor-id="portraits-of-power-facial-appearance-and-the-tacit-domain-of-political-selection-in-china">Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+29
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+python
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+9.95
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+30
+</td>
+<td style="text-align:left;">
+Figure 4
+</td>
+<td style="text-align:left;">
+fig_4
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+31
+</td>
+<td style="text-align:left;">
+Figure 5
+</td>
+<td style="text-align:left;">
+fig_5
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.28
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+32
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+116.84
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+33
+</td>
+<td style="text-align:left;">
+Table 2
+</td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+115.96
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+34
+</td>
+<td style="text-align:left;">
+Table 3
+</td>
+<td style="text-align:left;">
+tab_3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+106.95
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="covid-19-vaccine-acceptance-and-hesitancy-in-low--and-middle-income-countries" class="level3">
+<h3 class="anchored" data-anchor-id="covid-19-vaccine-acceptance-and-hesitancy-in-low--and-middle-income-countries">COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+35
+</td>
+<td style="text-align:left;">
+Extended Data Fig. 1
+</td>
+<td style="text-align:left;">
+ext_fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+6.31
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+36
+</td>
+<td style="text-align:left;">
+Extended Data Fig. 2
+</td>
+<td style="text-align:left;">
+ext_fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+27.60
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+37
+</td>
+<td style="text-align:left;">
+Fig. 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+3.70
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+38
+</td>
+<td style="text-align:left;">
+Fig. 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+3.12
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+39
+</td>
+<td style="text-align:left;">
+Fig. 3
+</td>
+<td style="text-align:left;">
+fig_3
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+5.97
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+40
+</td>
+<td style="text-align:left;">
+Table 2
+</td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.11
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="digital-literacy-alters-engagement-with-emotionally-manipulative-political-content-on-social-media" class="level3">
+<h3 class="anchored" data-anchor-id="digital-literacy-alters-engagement-with-emotionally-manipulative-political-content-on-social-media">Digital literacy alters engagement with emotionally manipulative political content on social media</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+41
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+12.84
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+42
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+11.55
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+43
+</td>
+<td style="text-align:left;">
+Figure S10
+</td>
+<td style="text-align:left;">
+fig_s10
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.33
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+44
+</td>
+<td style="text-align:left;">
+Figure S11
+</td>
+<td style="text-align:left;">
+fig_s11
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.39
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+45
+</td>
+<td style="text-align:left;">
+Figure S12
+</td>
+<td style="text-align:left;">
+fig_s12
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.34
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+46
+</td>
+<td style="text-align:left;">
+Figure S13
+</td>
+<td style="text-align:left;">
+fig_s13
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.33
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+47
+</td>
+<td style="text-align:left;">
+Figure S14
+</td>
+<td style="text-align:left;">
+fig_s14
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+5.35
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+48
+</td>
+<td style="text-align:left;">
+Figure S15
+</td>
+<td style="text-align:left;">
+fig_s15
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+7.60
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+49
+</td>
+<td style="text-align:left;">
+Figure S2
+</td>
+<td style="text-align:left;">
+fig_s2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.45
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+50
+</td>
+<td style="text-align:left;">
+Figure S3
+</td>
+<td style="text-align:left;">
+fig_s3
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+20.84
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+51
+</td>
+<td style="text-align:left;">
+Figure S4
+</td>
+<td style="text-align:left;">
+fig_s4
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+3.90
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+52
+</td>
+<td style="text-align:left;">
+Figure S5
+</td>
+<td style="text-align:left;">
+fig_s5
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+4.24
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+53
+</td>
+<td style="text-align:left;">
+Figure S6
+</td>
+<td style="text-align:left;">
+fig_s6
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+2.02
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+54
+</td>
+<td style="text-align:left;">
+Figure S7
+</td>
+<td style="text-align:left;">
+fig_s7
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+2.50
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+55
+</td>
+<td style="text-align:left;">
+Figure S8
+</td>
+<td style="text-align:left;">
+fig_s8
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+3.96
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+56
+</td>
+<td style="text-align:left;">
+Figure S9
+</td>
+<td style="text-align:left;">
+fig_s9
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+3.34
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+57
+</td>
+<td style="text-align:left;">
+Key numbers
+</td>
+<td style="text-align:left;">
+key_numbers
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.42
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+58
+</td>
+<td style="text-align:left;">
+Table S1
+</td>
+<td style="text-align:left;">
+tab_s1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+2.00
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+59
+</td>
+<td style="text-align:left;">
+Table S10
+</td>
+<td style="text-align:left;">
+tab_s10
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.34
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+60
+</td>
+<td style="text-align:left;">
+Table S11
+</td>
+<td style="text-align:left;">
+tab_s11
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.45
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+61
+</td>
+<td style="text-align:left;">
+Table S12
+</td>
+<td style="text-align:left;">
+tab_s12
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.66
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+62
+</td>
+<td style="text-align:left;">
+Table S13
+</td>
+<td style="text-align:left;">
+tab_s13
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.86
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+63
+</td>
+<td style="text-align:left;">
+Table S14
+</td>
+<td style="text-align:left;">
+tab_s14
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+4.56
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+64
+</td>
+<td style="text-align:left;">
+Table S3
+</td>
+<td style="text-align:left;">
+tab_s3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.22
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+65
+</td>
+<td style="text-align:left;">
+Table S4 experiment sample
+</td>
+<td style="text-align:left;">
+tab_s4_experiment
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.11
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+66
+</td>
+<td style="text-align:left;">
+Table S5
+</td>
+<td style="text-align:left;">
+tab_s5
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.30
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+67
+</td>
+<td style="text-align:left;">
+Table S6
+</td>
+<td style="text-align:left;">
+tab_s6
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.31
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+68
+</td>
+<td style="text-align:left;">
+Table S7
+</td>
+<td style="text-align:left;">
+tab_s7
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.29
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+69
+</td>
+<td style="text-align:left;">
+Table S8
+</td>
+<td style="text-align:left;">
+tab_s8
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.33
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+70
+</td>
+<td style="text-align:left;">
+Table S9
+</td>
+<td style="text-align:left;">
+tab_s9
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.63
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+146
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+147
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+148
+</td>
+<td style="text-align:left;">
+Figure S10
+</td>
+<td style="text-align:left;">
+fig_s10
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+149
+</td>
+<td style="text-align:left;">
+Figure S11
+</td>
+<td style="text-align:left;">
+fig_s11
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+150
+</td>
+<td style="text-align:left;">
+Figure S12
+</td>
+<td style="text-align:left;">
+fig_s12
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+151
+</td>
+<td style="text-align:left;">
+Figure S13
+</td>
+<td style="text-align:left;">
+fig_s13
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+152
+</td>
+<td style="text-align:left;">
+Figure S14
+</td>
+<td style="text-align:left;">
+fig_s14
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+153
+</td>
+<td style="text-align:left;">
+Figure S15
+</td>
+<td style="text-align:left;">
+fig_s15
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+154
+</td>
+<td style="text-align:left;">
+Figure S2
+</td>
+<td style="text-align:left;">
+fig_s2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+155
+</td>
+<td style="text-align:left;">
+Figure S3
+</td>
+<td style="text-align:left;">
+fig_s3
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+156
+</td>
+<td style="text-align:left;">
+Figure S4
+</td>
+<td style="text-align:left;">
+fig_s4
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+157
+</td>
+<td style="text-align:left;">
+Figure S5
+</td>
+<td style="text-align:left;">
+fig_s5
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+158
+</td>
+<td style="text-align:left;">
+Figure S6
+</td>
+<td style="text-align:left;">
+fig_s6
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+159
+</td>
+<td style="text-align:left;">
+Figure S7
+</td>
+<td style="text-align:left;">
+fig_s7
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+160
+</td>
+<td style="text-align:left;">
+Figure S8
+</td>
+<td style="text-align:left;">
+fig_s8
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+161
+</td>
+<td style="text-align:left;">
+Figure S9
+</td>
+<td style="text-align:left;">
+fig_s9
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+162
+</td>
+<td style="text-align:left;">
+Key numbers
+</td>
+<td style="text-align:left;">
+key_numbers
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+163
+</td>
+<td style="text-align:left;">
+Table S1
+</td>
+<td style="text-align:left;">
+tab_s1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+164
+</td>
+<td style="text-align:left;">
+Table S10
+</td>
+<td style="text-align:left;">
+tab_s10
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+165
+</td>
+<td style="text-align:left;">
+Table S11
+</td>
+<td style="text-align:left;">
+tab_s11
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+166
+</td>
+<td style="text-align:left;">
+Table S12
+</td>
+<td style="text-align:left;">
+tab_s12
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+167
+</td>
+<td style="text-align:left;">
+Table S13
+</td>
+<td style="text-align:left;">
+tab_s13
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+168
+</td>
+<td style="text-align:left;">
+Table S14
+</td>
+<td style="text-align:left;">
+tab_s14
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+169
+</td>
+<td style="text-align:left;">
+Table S3
+</td>
+<td style="text-align:left;">
+tab_s3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+170
+</td>
+<td style="text-align:left;">
+Table S4 experiment sample
+</td>
+<td style="text-align:left;">
+tab_s4_experiment
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+171
+</td>
+<td style="text-align:left;">
+Table S5
+</td>
+<td style="text-align:left;">
+tab_s5
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+172
+</td>
+<td style="text-align:left;">
+Table S6
+</td>
+<td style="text-align:left;">
+tab_s6
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+173
+</td>
+<td style="text-align:left;">
+Table S7
+</td>
+<td style="text-align:left;">
+tab_s7
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+174
+</td>
+<td style="text-align:left;">
+Table S8
+</td>
+<td style="text-align:left;">
+tab_s8
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+175
+</td>
+<td style="text-align:left;">
+Table S9
+</td>
+<td style="text-align:left;">
+tab_s9
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bounding-causes-of-effects-with-mediators" class="level3">
+<h3 class="anchored" data-anchor-id="bounding-causes-of-effects-with-mediators">Bounding Causes of Effects With Mediators</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+71
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.13
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ideological-alignment-and-evidence-based-policy-adoption" class="level3">
+<h3 class="anchored" data-anchor-id="ideological-alignment-and-evidence-based-policy-adoption">Ideological Alignment and Evidence-Based Policy Adoption</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+72
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+599.26
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+73
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+228.89
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+74
+</td>
+<td style="text-align:left;">
+Table 2
+</td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.09
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+75
+</td>
+<td style="text-align:left;">
+Table 3
+</td>
+<td style="text-align:left;">
+tab_3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+67.06
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+76
+</td>
+<td style="text-align:left;">
+Table 4
+</td>
+<td style="text-align:left;">
+tab_4
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+171.19
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+77
+</td>
+<td style="text-align:left;">
+Table H.1
+</td>
+<td style="text-align:left;">
+tab_h1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Skipped
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+Table H.1 not available because of proprietary data
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-welfare-analysis-of-policies-impacting-climate-change" class="level3">
+<h3 class="anchored" data-anchor-id="a-welfare-analysis-of-policies-impacting-climate-change">A Welfare Analysis of Policies Impacting Climate Change</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+78
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.05
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+79
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.09
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+80
+</td>
+<td style="text-align:left;">
+Figure 3
+</td>
+<td style="text-align:left;">
+fig_3
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.14
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+81
+</td>
+<td style="text-align:left;">
+Figure 4
+</td>
+<td style="text-align:left;">
+fig_4
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+496.41
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+82
+</td>
+<td style="text-align:left;">
+Figure 5
+</td>
+<td style="text-align:left;">
+fig_5
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+732.51
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+83
+</td>
+<td style="text-align:left;">
+Figure 6
+</td>
+<td style="text-align:left;">
+fig_6
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.12
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+84
+</td>
+<td style="text-align:left;">
+Figure 7
+</td>
+<td style="text-align:left;">
+fig_7
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+442.39
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+85
+</td>
+<td style="text-align:left;">
+Figure 8
+</td>
+<td style="text-align:left;">
+fig_8
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+414.42
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+86
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+258.12
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+87
+</td>
+<td style="text-align:left;">
+Table 2
+</td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+265.17
+</td>
+<td style="text-align:right;">
+1200
 </td>
 <td style="text-align:left;">
 </td>
@@ -5025,6 +6899,12 @@ Engine
 <th style="text-align:left;">
 Status
 </th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
 <th style="text-align:right;">
 Seconds
 </th>
@@ -5032,14 +6912,14 @@ Seconds
 Cap (s)
 </th>
 <th style="text-align:left;">
-Error
+Note
 </th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left;">
-81
+88
 </td>
 <td style="text-align:left;">
 Table 1
@@ -5056,8 +6936,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
 <td style="text-align:right;">
-0.65
+0.16
 </td>
 <td style="text-align:right;">
 120
@@ -5067,7 +6953,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-82
+89
 </td>
 <td style="text-align:left;">
 Table 1
@@ -5084,8 +6970,14 @@ stata
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-1.77
+21.69
 </td>
 <td style="text-align:right;">
 120
@@ -5095,7 +6987,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-83
+90
 </td>
 <td style="text-align:left;">
 Table 2
@@ -5112,8 +7004,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
 <td style="text-align:right;">
-0.14
+0.07
 </td>
 <td style="text-align:right;">
 120
@@ -5123,7 +7021,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-84
+91
 </td>
 <td style="text-align:left;">
 Table 2
@@ -5140,8 +7038,14 @@ stata
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.58
+39.31
 </td>
 <td style="text-align:right;">
 120
@@ -5151,7 +7055,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-85
+92
 </td>
 <td style="text-align:left;">
 Table 3
@@ -5168,8 +7072,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-0.14
+0.10
 </td>
 <td style="text-align:right;">
 120
@@ -5179,7 +7089,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-86
+93
 </td>
 <td style="text-align:left;">
 Table 3
@@ -5194,20 +7104,27 @@ table
 stata
 </td>
 <td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-2.72
-</td>
-<td style="text-align:right;">
-120
+Timed out
 </td>
 <td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.07
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-87
+94
 </td>
 <td style="text-align:left;">
 Table 4
@@ -5224,8 +7141,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
 <td style="text-align:right;">
-0.20
+0.11
 </td>
 <td style="text-align:right;">
 120
@@ -5235,7 +7158,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-88
+95
 </td>
 <td style="text-align:left;">
 Table 4
@@ -5252,8 +7175,14 @@ stata
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.81
+28.56
 </td>
 <td style="text-align:right;">
 120
@@ -5263,7 +7192,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-89
+96
 </td>
 <td style="text-align:left;">
 Table 5
@@ -5280,8 +7209,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-0.19
+0.17
 </td>
 <td style="text-align:right;">
 120
@@ -5291,7 +7226,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-90
+97
 </td>
 <td style="text-align:left;">
 Table 5
@@ -5306,20 +7241,27 @@ table
 stata
 </td>
 <td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-2.95
-</td>
-<td style="text-align:right;">
-120
+Timed out
 </td>
 <td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+3525.38
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-91
+98
 </td>
 <td style="text-align:left;">
 Table 6
@@ -5336,8 +7278,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-0.22
+0.11
 </td>
 <td style="text-align:right;">
 120
@@ -5347,7 +7295,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-92
+99
 </td>
 <td style="text-align:left;">
 Table 6
@@ -5362,20 +7310,27 @@ table
 stata
 </td>
 <td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-2.96
-</td>
-<td style="text-align:right;">
-120
+Timed out
 </td>
 <td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1200.31
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-93
+100
 </td>
 <td style="text-align:left;">
 Table 7
@@ -5392,8 +7347,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-0.18
+0.27
 </td>
 <td style="text-align:right;">
 120
@@ -5403,7 +7364,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-94
+101
 </td>
 <td style="text-align:left;">
 Table 7
@@ -5420,8 +7381,14 @@ stata
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-2.91
+58.28
 </td>
 <td style="text-align:right;">
 120
@@ -5431,7 +7398,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-95
+102
 </td>
 <td style="text-align:left;">
 Table 8
@@ -5448,8 +7415,14 @@ r
 <td style="text-align:left;">
 OK
 </td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
 <td style="text-align:right;">
-0.33
+0.72
 </td>
 <td style="text-align:right;">
 120
@@ -5459,7 +7432,7 @@ OK
 </tr>
 <tr>
 <td style="text-align:left;">
-96
+103
 </td>
 <td style="text-align:left;">
 Table 8
@@ -5474,10 +7447,1695 @@ table
 stata
 </td>
 <td style="text-align:left;">
-OK
+Timed out
+</td>
+<td style="text-align:left;">
+FALSE
+</td>
+<td style="text-align:left;">
+NA
 </td>
 <td style="text-align:right;">
-3.46
+1200.38
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to <code>processx_wait</code> failed | Caused by error in <code>chain_clean_call(...)</code>: | ! reached elapsed time limit
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="public-support-for-global-vaccine-sharing-in-the-covid-19-pandemic-evidence-from-germany" class="level3">
+<h3 class="anchored" data-anchor-id="public-support-for-global-vaccine-sharing-in-the-covid-19-pandemic-evidence-from-germany">Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+104
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1.62
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+105
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.40
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+106
+</td>
+<td style="text-align:left;">
+Figure 3
+</td>
+<td style="text-align:left;">
+fig_3
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.14
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+107
+</td>
+<td style="text-align:left;">
+Figure 4
+</td>
+<td style="text-align:left;">
+fig_4
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.16
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+108
+</td>
+<td style="text-align:left;">
+Figure 5
+</td>
+<td style="text-align:left;">
+fig_5
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.16
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+109
+</td>
+<td style="text-align:left;">
+Figure 6
+</td>
+<td style="text-align:left;">
+fig_6
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.46
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+110
+</td>
+<td style="text-align:left;">
+Figure 7
+</td>
+<td style="text-align:left;">
+fig_7
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.43
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+111
+</td>
+<td style="text-align:left;">
+Figure 8
+</td>
+<td style="text-align:left;">
+fig_8
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.42
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+112
+</td>
+<td style="text-align:left;">
+Build wave 4 conjoint and wave 2 survey data
+</td>
+<td style="text-align:left;">
+prep_data
+</td>
+<td style="text-align:left;">
+transform
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+Skipped
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+Build wave 4 conjoint and wave 2 survey data not available because of missing data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+113
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1.64
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+114
+</td>
+<td style="text-align:left;">
+Table 2
+</td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1.39
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-long-lasting-effects-of-newspaper-op-eds-on-public-opinion" class="level3">
+<h3 class="anchored" data-anchor-id="the-long-lasting-effects-of-newspaper-op-eds-on-public-opinion">The Long-lasting Effects of Newspaper Op-Eds on Public Opinion</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+115
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+1.98
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+116
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+2.59
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+117
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.37
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+118
+</td>
+<td style="text-align:left;">
+Table 11
+</td>
+<td style="text-align:left;">
+tab_11
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.53
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+119
+</td>
+<td style="text-align:left;">
+Table 3
+</td>
+<td style="text-align:left;">
+tab_3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.20
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+120
+</td>
+<td style="text-align:left;">
+Table 4
+</td>
+<td style="text-align:left;">
+tab_4
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.34
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+121
+</td>
+<td style="text-align:left;">
+Table 5
+</td>
+<td style="text-align:left;">
+tab_5
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.45
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+122
+</td>
+<td style="text-align:left;">
+Table 6
+</td>
+<td style="text-align:left;">
+tab_6
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.04
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+123
+</td>
+<td style="text-align:left;">
+Table 7
+</td>
+<td style="text-align:left;">
+tab_7
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+1.19
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+124
+</td>
+<td style="text-align:left;">
+Table 8
+</td>
+<td style="text-align:left;">
+tab_8
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.61
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+125
+</td>
+<td style="text-align:left;">
+Table 9
+</td>
+<td style="text-align:left;">
+tab_9
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.53
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="migration-families-and-counterfactual-families" class="level3">
+<h3 class="anchored" data-anchor-id="migration-families-and-counterfactual-families">Migration, Families, and Counterfactual Families</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+126
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+722.84
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+127
+</td>
+<td style="text-align:left;">
+Figure 1
+</td>
+<td style="text-align:left;">
+fig_1_panel_b
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+417.48
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+128
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2_panel_a
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+564.72
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+129
+</td>
+<td style="text-align:left;">
+Figure 2
+</td>
+<td style="text-align:left;">
+fig_2_panel_b
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+580.53
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+130
+</td>
+<td style="text-align:left;">
+Figure 3
+</td>
+<td style="text-align:left;">
+fig_3_panel_a
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+528.56
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+131
+</td>
+<td style="text-align:left;">
+Figure 3
+</td>
+<td style="text-align:left;">
+fig_3_panel_b
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+599.14
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+132
+</td>
+<td style="text-align:left;">
+Figure 4
+</td>
+<td style="text-align:left;">
+fig_4_panel_a
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+633.07
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+133
+</td>
+<td style="text-align:left;">
+Figure 4
+</td>
+<td style="text-align:left;">
+fig_4_panel_b
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+768.47
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+134
+</td>
+<td style="text-align:left;">
+Figure A.1
+</td>
+<td style="text-align:left;">
+fig_A_1_panel_a
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+633.33
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+135
+</td>
+<td style="text-align:left;">
+Figure A.1
+</td>
+<td style="text-align:left;">
+fig_A_1_panel_b
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+606.64
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+136
+</td>
+<td style="text-align:left;">
+Figure A.2
+</td>
+<td style="text-align:left;">
+fig_A_2
+</td>
+<td style="text-align:left;">
+figure
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+611.88
+</td>
+<td style="text-align:right;">
+1200
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+137
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+76.78
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+138
+</td>
+<td style="text-align:left;">
+Table 2
+</td>
+<td style="text-align:left;">
+tab_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+62.44
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+139
+</td>
+<td style="text-align:left;">
+Table 3
+</td>
+<td style="text-align:left;">
+tab_3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+74.83
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+140
+</td>
+<td style="text-align:left;">
+Table A.1
+</td>
+<td style="text-align:left;">
+tab_A_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+78.20
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+141
+</td>
+<td style="text-align:left;">
+Table A.2
+</td>
+<td style="text-align:left;">
+tab_A_2
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+55.30
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+142
+</td>
+<td style="text-align:left;">
+Table A.3
+</td>
+<td style="text-align:left;">
+tab_A_3
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+50.93
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+143
+</td>
+<td style="text-align:left;">
+Table A.4
+</td>
+<td style="text-align:left;">
+tab_A_4
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+49.97
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+144
+</td>
+<td style="text-align:left;">
+Table A.5
+</td>
+<td style="text-align:left;">
+tab_A_5
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+stata
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+51.19
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="minimal-reanalysis-template-repo" class="level3">
+<h3 class="anchored" data-anchor-id="minimal-reanalysis-template-repo">Minimal reanalysis template repo</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+145
+</td>
+<td style="text-align:left;">
+Table 1
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:right;">
+0.11
+</td>
+<td style="text-align:right;">
+120
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="minimal-folder-backed-template-study" class="level3">
+<h3 class="anchored" data-anchor-id="minimal-folder-backed-template-study">Minimal folder-backed template study</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+<th style="text-align:left;">
+Object
+</th>
+<th style="text-align:left;">
+ID
+</th>
+<th style="text-align:left;">
+Type
+</th>
+<th style="text-align:left;">
+Engine
+</th>
+<th style="text-align:left;">
+Status
+</th>
+<th style="text-align:left;">
+Run OK
+</th>
+<th style="text-align:left;">
+Substantive
+</th>
+<th style="text-align:right;">
+Seconds
+</th>
+<th style="text-align:right;">
+Cap (s)
+</th>
+<th style="text-align:left;">
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+176
+</td>
+<td style="text-align:left;">
+Simple table
+</td>
+<td style="text-align:left;">
+tab_1
+</td>
+<td style="text-align:left;">
+table
+</td>
+<td style="text-align:left;">
+r
+</td>
+<td style="text-align:left;">
+OK
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:left;">
+TRUE
+</td>
+<td style="text-align:right;">
+0.04
 </td>
 <td style="text-align:right;">
 120
@@ -5489,131 +9147,131 @@ OK
 </table>
 </section>
 </section>
-<section id="failed-runs-concise" class="level2">
-<h2 class="anchored" data-anchor-id="failed-runs-concise">Failed runs (concise)</h2>
+<section id="timed-out-jobs" class="level2">
+<h2 class="anchored" data-anchor-id="timed-out-jobs">Timed-out jobs</h2>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Study</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Object</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">ID</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Engine</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Status</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Seconds</th>
 <th style="text-align: right;" data-quarto-table-cell-role="th">Cap (s)</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Error</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Note</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia</td>
+<td style="text-align: left;">Table 1</td>
+<td style="text-align: left;">tab_1</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: right;">1200.08</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">74</td>
+<td style="text-align: left;">Ideological Alignment and Evidence-Based Policy Adoption</td>
+<td style="text-align: left;">Table 2</td>
+<td style="text-align: left;">tab_2</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: right;">1200.09</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">78</td>
 <td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
 <td style="text-align: left;">Figure 1</td>
 <td style="text-align: left;">fig_1</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.16</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.05</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">79</td>
 <td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
 <td style="text-align: left;">Figure 2</td>
 <td style="text-align: left;">fig_2</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.16</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.09</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">80</td>
 <td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
 <td style="text-align: left;">Figure 3</td>
 <td style="text-align: left;">fig_3</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.06</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.14</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
-<td style="text-align: left;">Figure 4</td>
-<td style="text-align: left;">fig_4</td>
-<td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.12</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
-<td style="text-align: left;">Figure 5</td>
-<td style="text-align: left;">fig_5</td>
-<td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.20</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
-</tr>
-<tr class="even">
+<td style="text-align: left;">83</td>
 <td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
 <td style="text-align: left;">Figure 6</td>
 <td style="text-align: left;">fig_6</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.20</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.12</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
-<td style="text-align: left;">Figure 7</td>
-<td style="text-align: left;">fig_7</td>
+<td style="text-align: left;">93</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 3</td>
+<td style="text-align: left;">tab_3_stata</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.29</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.07</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
-<td style="text-align: left;">Figure 8</td>
-<td style="text-align: left;">fig_8</td>
+<td style="text-align: left;">97</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 5</td>
+<td style="text-align: left;">tab_5_stata</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.17</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">3525.38</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
-<td style="text-align: left;">Table 1</td>
-<td style="text-align: left;">tab_1</td>
+<td style="text-align: left;">99</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 6</td>
+<td style="text-align: left;">tab_6_stata</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.09</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.31</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
-<td style="text-align: left;">Table 2</td>
-<td style="text-align: left;">tab_2</td>
+<td style="text-align: left;">103</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 8</td>
+<td style="text-align: left;">tab_8_stata</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Timed out</td>
-<td style="text-align: right;">120.17</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: left;">Timed out after 120 seconds (audit cap; timeout_seconds: 120) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+<td style="text-align: right;">1200.38</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<section id="skipped-runs-incomplete-unavailable" class="level2">
-<h2 class="anchored" data-anchor-id="skipped-runs-incomplete-unavailable">Skipped runs (incomplete / unavailable)</h2>
+<section id="failed-runs" class="level2">
+<h2 class="anchored" data-anchor-id="failed-runs">Failed runs</h2>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -5625,48 +9283,174 @@ OK
 <th style="text-align: left;" data-quarto-table-cell-role="th">ID</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Engine</th>
 <th style="text-align: left;" data-quarto-table-cell-role="th">Status</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Reason</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Substantive</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Seconds</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Cap (s)</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Note</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">22</td>
-<td style="text-align: left;">Ideological Alignment and Evidence-Based Policy Adoption</td>
-<td style="text-align: left;">Table H.1</td>
-<td style="text-align: left;">tab_h1</td>
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia</td>
+<td style="text-align: left;">Table 1</td>
+<td style="text-align: left;">tab_1</td>
 <td style="text-align: left;">stata</td>
-<td style="text-align: left;">Skipped</td>
-<td style="text-align: left;">Table H.1 not available because of proprietary data</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.08</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">74</td>
+<td style="text-align: left;">Ideological Alignment and Evidence-Based Policy Adoption</td>
+<td style="text-align: left;">Table 2</td>
+<td style="text-align: left;">tab_2</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.09</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">78</td>
+<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
+<td style="text-align: left;">Figure 1</td>
+<td style="text-align: left;">fig_1</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.05</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
+<td style="text-align: left;">Figure 2</td>
+<td style="text-align: left;">fig_2</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.09</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
+<td style="text-align: left;">Figure 3</td>
+<td style="text-align: left;">fig_3</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.14</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">83</td>
+<td style="text-align: left;">A Welfare Analysis of Policies Impacting Climate Change</td>
+<td style="text-align: left;">Figure 6</td>
+<td style="text-align: left;">fig_6</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.12</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">93</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 3</td>
+<td style="text-align: left;">tab_3_stata</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.07</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">97</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 5</td>
+<td style="text-align: left;">tab_5_stata</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">3525.38</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">99</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 6</td>
+<td style="text-align: left;">tab_6_stata</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.31</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">103</td>
+<td style="text-align: left;">The Colonial Origins of Comparative Development</td>
+<td style="text-align: left;">Table 8</td>
+<td style="text-align: left;">tab_8_stata</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Timed out</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1200.38</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: left;">Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call to `processx_wait` failed | Caused by error in `chain_clean_call(...)`: | ! reached elapsed time limit</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </section>
-<section id="re-run" class="level2">
-<h2 class="anchored" data-anchor-id="re-run">Re-run</h2>
-<p>From this registry checkout:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render audit_everything.qmd <span class="at">-P</span> patience:30</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Re-render HTML from saved results (no live re-run):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_audit.R</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render audit_everything.qmd <span class="at">-P</span> refresh:false</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Subset of studies:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  replicateEverything<span class="sc">::</span><span class="fu">audit_everything_qmd</span>(),</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">execute_params =</span> <span class="fu">list</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">patience =</span> <span class="dv">20</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">dois =</span> <span class="fu">c</span>(<span class="st">&quot;10.1177/00491241211036161&quot;</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># One collection (e.g. APSR studies only)</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>quarto<span class="sc">::</span><span class="fu">quarto_render</span>(</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  replicateEverything<span class="sc">::</span><span class="fu">audit_everything_qmd</span>(),</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">execute_params =</span> <span class="fu">list</span>(<span class="at">patience =</span> <span class="dv">20</span>, <span class="at">collections =</span> <span class="st">&quot;APSR&quot;</span>)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Update the package vignette snapshot after a full audit:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(audit, <span class="st">&quot;&lt;path-to-replicateEverything&gt;/inst/vignette-data/audit_latest.rds&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The audit also writes <code>audit_summary.json</code> and <code>audit_latest.rds</code> in this registry repo (used by the Shiny health bar).</p>
+<section id="skipped-runs" class="level2">
+<h2 class="anchored" data-anchor-id="skipped-runs">Skipped runs</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Study</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Object</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">ID</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Engine</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">77</td>
+<td style="text-align: left;">Ideological Alignment and Evidence-Based Policy Adoption</td>
+<td style="text-align: left;">Table H.1</td>
+<td style="text-align: left;">tab_h1</td>
+<td style="text-align: left;">stata</td>
+<td style="text-align: left;">Table H.1 not available because of proprietary data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">112</td>
+<td style="text-align: left;">Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany</td>
+<td style="text-align: left;">Build wave 4 conjoint and wave 2 survey data</td>
+<td style="text-align: left;">prep_data</td>
+<td style="text-align: left;">r</td>
+<td style="text-align: left;">Build wave 4 conjoint and wave 2 survey data not available because of missing data</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 
 </main>

@@ -3,7 +3,7 @@
 # Verify precomputed artifact files exist for every replication in the registry.
 # Usage:
 #   Rscript scripts/validate_outputs.R
-#   Rscript scripts/validate_outputs.R 10.5555_cahw
+#   Rscript scripts/validate_outputs.R 10.1177_00491241211036161
 
 args <- commandArgs(trailingOnly = TRUE)
 

@@ -1,0 +1,222 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:11Z",
+  "doi": "10.1371/journal.pone.0278337",
+  "folder": "10.1371_journal.pone.0278337",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "prep_data",
+      "type": "transform",
+      "label": "Build wave 4 conjoint and wave 2 survey data",
+      "description": "Rebuild analysis datasets from raw survey export (requires combined.csv from vaccine_solidarity). The study ships prepared wave4_conjoint / wave2_survey; raw rebuild is not offered in Shiny.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": true,
+      "data_unavailable": "missing",
+      "blocked_reason": "Raw combined.csv is not shipped with this study. Analysis figures and tables use prepared data (data/wave4_conjoint.rda, data/wave2_survey.rda). Place combined.csv and call prep_data() locally to rebuild.",
+      "outputs": [
+        "outputs/wave4_conjoint.rds"
+      ],
+      "code": "R/prep_data.R",
+      "build_ok": null,
+      "verified": null,
+      "runtime_seconds": "NA",
+      "timed_out": false
+    },
+    {
+      "id": "prep_data_tab_2",
+      "type": "transform",
+      "label": "Reshape wave 2 conjoint tasks",
+      "description": "Long-format conjoint data for Table 2.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/prep_data_tab_2.rds"
+      ],
+      "code": "R/prep_data_tab_2.R"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "Distribution of support for contributions of different sizes",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png"
+      ],
+      "code": "R/make_figure_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.62,
+      "timed_out": false,
+      "runtime_label": "1.6s"
+    },
+    {
+      "id": "fig_2",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Marginal effects of conditions",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2.png"
+      ],
+      "code": "R/make_figure_2.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.4,
+      "timed_out": false,
+      "runtime_label": "0.4s"
+    },
+    {
+      "id": "fig_3",
+      "type": "figure",
+      "label": "Figure 3",
+      "description": "Effect of video treatment on individual solidarity",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3.png"
+      ],
+      "code": "R/make_figure_3.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.14,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    },
+    {
+      "id": "fig_4",
+      "type": "figure",
+      "label": "Figure 4",
+      "description": "Levels of support by party",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_4.png"
+      ],
+      "code": "R/make_figure_4.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.16,
+      "timed_out": false,
+      "runtime_label": "0.2s"
+    },
+    {
+      "id": "fig_5",
+      "type": "figure",
+      "label": "Figure 5",
+      "description": "Levels of support by migration background",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_5.png"
+      ],
+      "code": "R/make_figure_5.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.16,
+      "timed_out": false,
+      "runtime_label": "0.2s"
+    },
+    {
+      "id": "fig_6",
+      "type": "figure",
+      "label": "Figure 6",
+      "description": "Marginal effects of conditions by party",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_6.png"
+      ],
+      "code": "R/make_figure_6.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.46,
+      "timed_out": false,
+      "runtime_label": "0.5s"
+    },
+    {
+      "id": "fig_7",
+      "type": "figure",
+      "label": "Figure 7",
+      "description": "Marginal effects of conditions by migration background",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_7.png"
+      ],
+      "code": "R/make_figure_7.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.43,
+      "timed_out": false,
+      "runtime_label": "0.4s"
+    },
+    {
+      "id": "fig_8",
+      "type": "figure",
+      "label": "Figure 8",
+      "description": "Results refreshment sample",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_8.png"
+      ],
+      "code": "R/make_figure_8.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.42,
+      "timed_out": false,
+      "runtime_label": "0.4s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Additional analyses: Wave 2 conjoint",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "R/make_table_2.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.39,
+      "timed_out": false,
+      "runtime_label": "1.4s"
+    },
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Structural parameter estimates",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "R/make_table_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.64,
+      "timed_out": false,
+      "runtime_label": "1.6s"
+    }
+  ]
+}

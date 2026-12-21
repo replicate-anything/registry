@@ -1,0 +1,63 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:10Z",
+  "doi": "10.1017/s0003055403000534",
+  "folder": "10.1017_s0003055403000534",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "analysis_data",
+      "type": "transform",
+      "label": "Analysis data",
+      "description": "Rename lpopl1 and recode onset indicators for analysis",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/analysis_data.rds",
+        "outputs/analysis_data.dta"
+      ],
+      "code": "code/steps/analysis_data.R"
+    },
+    {
+      "id": "tab_1",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Logit analyses of determinants of civil war onset, 1945–99",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tab_1.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.66,
+      "timed_out": false,
+      "runtime_label": "0.7s"
+    },
+    {
+      "id": "tab_1_stata",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Logit analyses of determinants of civil war onset, 1945–99 (original Stata)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/staging/tab_1_stata.log",
+        "outputs/tab_1_stata.html"
+      ],
+      "code": "code/tab_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 77.91,
+      "timed_out": false,
+      "runtime_label": "78s"
+    }
+  ]
+}

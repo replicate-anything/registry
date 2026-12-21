@@ -1,0 +1,75 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:10Z",
+  "doi": "10.1017/s0003055426101622",
+  "folder": "10.1017_s0003055426101622",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "access_deposit",
+      "type": "transform",
+      "label": "Access deposit from Dataverse",
+      "description": "Download the full Dataverse deposit as format=original, unzip into outputs/deposit/, verify manifest paths, then prune unlisted files.",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/deposit/.manifest_applied"
+      ],
+      "code": "code/steps/access_deposit.R"
+    },
+    {
+      "id": "prep_studies",
+      "type": "transform",
+      "label": "Prepare study data",
+      "description": "Source unedited outputs/deposit/scripts/recodes_s1.R and recodes_s2.R with working directory on the deposit root (data/*.csv layout).",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/prep_studies/studies.rds"
+      ],
+      "code": "code/steps/prep_studies.R"
+    },
+    {
+      "id": "tab_1",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Summary statistics for variables across Studies 1 and 2",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tables/tab_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 12.86,
+      "timed_out": false,
+      "runtime_label": "13s"
+    },
+    {
+      "id": "tab_3",
+      "group": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Effects of interventions on belief relevance (Studies 1 and 2)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html",
+        "outputs/tab_3/tab_3_benchmarks.csv"
+      ],
+      "code": "code/tables/tab_3.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 3.63,
+      "timed_out": false,
+      "runtime_label": "3.6s"
+    }
+  ]
+}

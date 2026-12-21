@@ -1,0 +1,290 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:11Z",
+  "doi": "10.1017/s0003055421001143",
+  "folder": "10.1017_s0003055421001143",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "access_data",
+      "type": "transform",
+      "label": "Access analysis data from Dataverse",
+      "description": "Surgical download of final_data.csv (file 14008582, format=original) into outputs/ — not a full DVN zip.",
+      "engine": "dataverse",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/final_data.csv"
+      ],
+      "code": "code/steps/access_data.R"
+    },
+    {
+      "id": "prep_analysis_data",
+      "type": "transform",
+      "label": "Load and prepare analysis dataset",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/prep_analysis_data/analysis_data.rds"
+      ],
+      "code": "code/steps/prep_analysis_data.R"
+    },
+    {
+      "id": "tab_3a",
+      "type": "table",
+      "label": "Table 3a — Summary statistics, Deportation vignette",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3a.html"
+      ],
+      "code": "code/tables/tab_3a.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.83,
+      "timed_out": false,
+      "runtime_label": "0.8s"
+    },
+    {
+      "id": "tab_3b",
+      "type": "table",
+      "label": "Table 3b — Summary statistics, Quran burning and Eviction vignettes",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3b.html"
+      ],
+      "code": "code/tables/tab_3b.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.88,
+      "timed_out": false,
+      "runtime_label": "0.9s"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1 — Treatment summaries",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png"
+      ],
+      "code": "code/figures/fig_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 4.72,
+      "timed_out": false,
+      "runtime_label": "4.7s"
+    },
+    {
+      "id": "fig_2a",
+      "type": "figure",
+      "label": "Figure 2a — Effect of EC disagreeing with domestic court (H1)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2a.png"
+      ],
+      "code": "code/figures/fig_2a.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.76,
+      "timed_out": false,
+      "runtime_label": "1.8s"
+    },
+    {
+      "id": "fig_2b",
+      "type": "figure",
+      "label": "Figure 2b — Effect of EC disagreeing with domestic court, by country",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2b.png"
+      ],
+      "code": "code/figures/fig_2b.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.87,
+      "timed_out": false,
+      "runtime_label": "1.9s"
+    },
+    {
+      "id": "fig_2c",
+      "type": "figure",
+      "label": "Figure 2c — Effect of EC disagreeing with domestic court, by country (averaged over vignettes)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2c.png"
+      ],
+      "code": "code/figures/fig_2c.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.44,
+      "timed_out": false,
+      "runtime_label": "1.4s"
+    },
+    {
+      "id": "fig_3a",
+      "type": "figure",
+      "label": "Figure 3a — H1 heterogeneity by domestic rule-of-law satisfaction",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3a.png"
+      ],
+      "code": "code/figures/fig_3a.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 2.81,
+      "timed_out": false,
+      "runtime_label": "2.8s"
+    },
+    {
+      "id": "fig_3b",
+      "type": "figure",
+      "label": "Figure 3b — H1 heterogeneity by domestic rule-of-law satisfaction (UK/Denmark only)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3b.png"
+      ],
+      "code": "code/figures/fig_3b.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.95,
+      "timed_out": false,
+      "runtime_label": "1.9s"
+    },
+    {
+      "id": "fig_3c",
+      "type": "figure",
+      "label": "Figure 3c — Difference in EC-disagreement effect by rule-of-law satisfaction (UK/Denmark only)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3c.png"
+      ],
+      "code": "code/figures/fig_3c.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.52,
+      "timed_out": false,
+      "runtime_label": "1.5s"
+    },
+    {
+      "id": "fig_4a",
+      "type": "figure",
+      "label": "Figure 4a — Effect of case outcome (H2)",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_4a.png"
+      ],
+      "code": "code/figures/fig_4a.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.39,
+      "timed_out": false,
+      "runtime_label": "1.4s"
+    },
+    {
+      "id": "fig_4b",
+      "type": "figure",
+      "label": "Figure 4b — Difference between case outcome effect and sovereignty effect",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_4b.png"
+      ],
+      "code": "code/figures/fig_4b.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.3,
+      "timed_out": false,
+      "runtime_label": "1.3s"
+    },
+    {
+      "id": "fig_5a",
+      "type": "figure",
+      "label": "Figure 5a — H2 interactions by sympathy toward applicant",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_5a.png"
+      ],
+      "code": "code/figures/fig_5a.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 2.87,
+      "timed_out": false,
+      "runtime_label": "2.9s"
+    },
+    {
+      "id": "fig_5b",
+      "type": "figure",
+      "label": "Figure 5b — Difference in outcome effect between sympathetic and unsympathetic respondents",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_5b.png"
+      ],
+      "code": "code/figures/fig_5b.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 1.8,
+      "timed_out": false,
+      "runtime_label": "1.8s"
+    },
+    {
+      "id": "fig_6",
+      "type": "figure",
+      "label": "Figure 6 — Heterogeneity by nationalism",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_6.png"
+      ],
+      "code": "code/figures/fig_6.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 5.61,
+      "timed_out": false,
+      "runtime_label": "5.6s"
+    },
+    {
+      "id": "fig_7",
+      "type": "figure",
+      "label": "Figure 7 — Heterogeneity by authoritarianism",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_7.png"
+      ],
+      "code": "code/figures/fig_7.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 5.54,
+      "timed_out": false,
+      "runtime_label": "5.5s"
+    }
+  ]
+}

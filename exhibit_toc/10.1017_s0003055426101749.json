@@ -1,0 +1,183 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:11Z",
+  "doi": "10.1017/s0003055426101749",
+  "folder": "10.1017_s0003055426101749",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "analysis_data",
+      "type": "transform",
+      "label": "Analysis dataset",
+      "description": "Merged person-rank panel with CPED bios and proper-sample flag",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/analysis_data.dta"
+      ],
+      "code": "code/steps/analysis_data.do"
+    },
+    {
+      "id": "run_random_forest",
+      "type": "transform",
+      "label": "Feature importance scores",
+      "description": "Random-forest promotion and purge results (CSV)",
+      "engine": "python",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/run_random_forest_promotion.csv",
+        "outputs/run_random_forest_purge.csv"
+      ],
+      "code": "code/steps/run_random_forest.ipynb"
+    },
+    {
+      "id": "access_fig_2_data",
+      "type": "transform",
+      "label": "10-fold training results",
+      "description": "Author-precomputed human vs machine rating scores (Dataverse file 13684074). No local retrain — image-level CV is upstream of the archive. Baked under outputs/ so Shiny Live Run with given=parents works offline.",
+      "engine": "dataverse",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/10fold_training_results.csv"
+      ],
+      "code": "code/steps/access_fig_2_data.R"
+    },
+    {
+      "id": "tab_1",
+      "group": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Baseline results — promotion and purge",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1/tab_1_stata.log",
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tables/tab_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 116.84,
+      "timed_out": false,
+      "runtime_label": "117s"
+    },
+    {
+      "id": "tab_2",
+      "group": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Influence of facial features by promotion steps",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2/tab_2_stata.log",
+        "outputs/tab_2.html"
+      ],
+      "code": "code/tables/tab_2.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 115.96,
+      "timed_out": false,
+      "runtime_label": "116s"
+    },
+    {
+      "id": "tab_3",
+      "group": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Gender-specific marginal effects (pooled interaction model)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3/tab_3_stata.log",
+        "outputs/tab_3.html"
+      ],
+      "code": "code/tables/tab_3.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 106.95,
+      "timed_out": false,
+      "runtime_label": "107s"
+    },
+    {
+      "id": "fig_2",
+      "group": "fig_2",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Human versus machine ratings from 10-fold cross-validation",
+      "engine": "python",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2.png"
+      ],
+      "code": "code/figures/fig_2.py",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 9.95,
+      "timed_out": false,
+      "runtime_label": "9.9s"
+    },
+    {
+      "id": "fig_4",
+      "group": "fig_4",
+      "type": "figure",
+      "label": "Figure 4",
+      "description": "Relative importance of facial appearances in predicting promotion and purge",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_4.png"
+      ],
+      "code": "code/figures/fig_4.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.2,
+      "timed_out": false,
+      "runtime_label": "0.2s"
+    },
+    {
+      "id": "access_fig_5_data",
+      "type": "transform",
+      "label": "Conjoint AMCE estimate CSVs",
+      "description": "Author-precomputed conjoint AMCE tables (Dataverse files 13684105, 13684086, 13684076, 13684101). Baked under outputs/ so Shiny Live Run with given=parents works offline.",
+      "engine": "dataverse",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/attractiveness.csv",
+        "outputs/trustworthiness.csv",
+        "outputs/competence.csv",
+        "outputs/aggressiveness.csv"
+      ],
+      "code": "code/steps/access_fig_5_data.R"
+    },
+    {
+      "id": "fig_5",
+      "group": "fig_5",
+      "type": "figure",
+      "label": "Figure 5",
+      "description": "Conjoint experiment results on individual selection preferences",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_5.png"
+      ],
+      "code": "code/figures/fig_5.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.28,
+      "timed_out": false,
+      "runtime_label": "0.3s"
+    }
+  ]
+}

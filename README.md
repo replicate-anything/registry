@@ -4,13 +4,13 @@ Study metadata lives in `studies/<folder>.yml` stub files. Rebuild derived regis
 
 **Maintainer guide:** [guides/registry-management.md](guides/registry-management.md) — catalog updates, artifact checks, audit workflow, Shiny deploy.
 
-**Registry audit:** `audit_everything.qmd` runs [`audit_everything()`](https://github.com/replicate-anything/replicateEverything) against every table and figure in the index. From this repo root:
+**Registry audit:** [`audit_everything()`](https://github.com/replicate-anything/replicateEverything) walks every table and figure in the index. From this repo root:
 
 ```bash
-quarto render audit_everything.qmd
-# or: Rscript scripts/run_audit.R && quarto render audit_everything.qmd
+Rscript scripts/run_audit.R
+# HTML only (no live run): quarto render audit_everything.qmd --output-dir docs -P refresh:false
 ```
 
-This upserts `audit_jobs.csv` (doi × object × engine) and rebuilds derived `audit_summary.json` (Shiny health bar), `audit_latest.rds` (full portfolio snapshot), `audit_everything.html`, and per-study **`exhibit_toc/<folder>.json`** (Shiny Tables & figures ticks: build / verified / timing). The folder stem matches `studies/<folder>.yml`. Subset audits (`dois` / `collections`) no longer wipe other studies.
+This upserts `audit_jobs.csv` (doi × object × engine) and rebuilds derived `audit_summary.json` (Shiny health bar), `audit_latest.rds` (full portfolio snapshot), generated `docs/audit_everything.html` (user-facing report), and per-study **`exhibit_toc/<folder>.json`** (Shiny Tables & figures ticks: build / verified / timing). The folder stem matches `studies/<folder>.yml`. Subset audits (`dois` / `collections`) no longer wipe other studies. The HTML is generated after each store write; do not hand-edit it.
 
-**Folder-backed** and **package-backed** studies keep only a lightweight stub in `studies/`. Materials live in the linked study repository or R package. See [guides/folder-replication.md](guides/folder-replication.md), [guides/package-replication.md](guides/package-replication.md). Contributors run `replicateEverything::check_and_bake_study()` against the study; maintainers write the stub with `register_study()` and refresh with `refresh_registry()`.
+Studies keep only a lightweight stub in `studies/`. Materials live in the linked study repository. Root `replication.yml` is the contract: canonical folders `code/`, `data/`, `outputs/`; yaml names any remapped path. See [guides/folder-replication.md](guides/folder-replication.md). Contributors run `replicateEverything::check_and_bake_study()` against the study; maintainers write the stub with `register_study()` and refresh with `refresh_registry()`.

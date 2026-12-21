@@ -1,0 +1,283 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-21T09:07:46Z",
+  "doi": "10.1257/aer.20250166",
+  "folder": "10.1257_aer.20250166",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "clean_data",
+      "type": "transform",
+      "label": "Clean input data",
+      "description": "Builds battery/EV/CPI/population inputs from data/1_assumptions (wrapper/clean_data.do + data_cleaning/*.do, unmodified author code).",
+      "engine": "stata",
+      "shiny_run": false,
+      "incomplete": false,
+      "blocked_reason": "Live Run temporarily disabled in Shiny for this heavy Stata prep step (shell/Rscript and long-run issues on server and local). Display shows baked outputs; package run_replication() / bake still run it.",
+      "outputs": [
+        "outputs/clean_data/.done"
+      ],
+      "code": "code/clean_data.do"
+    },
+    {
+      "id": "macros",
+      "type": "transform",
+      "label": "Build externality macros",
+      "description": "Warms shared electricity/gas/vehicle externality globals and cached datasets every policy do-file reads (wrapper/macros.do via a cheap throwaway metafile.do call).",
+      "engine": "stata",
+      "shiny_run": false,
+      "incomplete": false,
+      "blocked_reason": "Live Run temporarily disabled in Shiny for this heavy Stata prep step (shell/Rscript and long-run issues on server and local). Display shows baked outputs; package run_replication() / bake still run it.",
+      "outputs": [
+        "outputs/macros/.done"
+      ],
+      "code": "code/macros.do"
+    },
+    {
+      "id": "cost_curve_data_r",
+      "type": "transform",
+      "label": "LBD cost-curve data (R translation)",
+      "description": "R step added by replicateEverything (original deposit has no R). Builds/validates the shared LBD cost-curve kernel that Stata shells to for live MVPF and LBD figures; original Mathematica remains optional.",
+      "engine": "r",
+      "shiny_run": false,
+      "incomplete": false,
+      "blocked_reason": "Live Run temporarily disabled in Shiny for this LBD cost-curve data prep step (upstream of heavy MVPF batches). Display shows baked outputs; package run_replication() / bake still run it.",
+      "outputs": [
+        "outputs/cost_curve_data_r/lbd_cost_curve.csv"
+      ],
+      "code": "code/cost_curve/build_cost_curve_data.R"
+    },
+    {
+      "id": "compute_mvpf_main",
+      "group": "compute_mvpf_main",
+      "type": "transform",
+      "label": "Compute MVPF (main)",
+      "description": "Headline MVPF batch (Stata orchestrator). R path uses the LBD cost-curve translation of the original Mathematica kernel (validated by cost_curve_data_r). Long full-sample run.",
+      "engine": "stata",
+      "shiny_run": false,
+      "incomplete": false,
+      "blocked_reason": "Live Run temporarily disabled in Shiny for this heavy full-sample MVPF batch (Stata shell/Rscript, brace/timeout issues on server and local). Display shows baked outputs; package run_replication() / bake still run it.",
+      "outputs": [
+        "outputs/compute_mvpf_main/compiled_results_all_uncorrected_vJK.dta"
+      ],
+      "code": "code/compute_mvpf_main.do"
+    },
+    {
+      "id": "compute_mvpf_main_mathematica",
+      "group": "compute_mvpf_main",
+      "type": "transform",
+      "label": "Compute MVPF (main; original Mathematica LBD)",
+      "description": "Same headline MVPF batch with the original Mathematica LBD kernel. Incomplete here when wolframscript is missing.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": true,
+      "requires_engine": "mathematica",
+      "blocked_reason": "Original Mathematica LBD path for compute_mvpf_main. Operable default is Stata + R (translation). Needs wolframscript on PATH.",
+      "outputs": [
+        "outputs/compute_mvpf_main_mathematica/compiled_results_all_uncorrected_vJK.dta"
+      ],
+      "code": "code/compute_mvpf_main_mathematica.do"
+    },
+    {
+      "id": "compute_mvpf_no_lbd",
+      "type": "transform",
+      "label": "Compute MVPF (no learning-by-doing)",
+      "description": "Same full-sample run with learning-by-doing off - Stata-only, no Mathematica needed. Exists only because tab_2 compares MVPF/cost-per-ton with vs. without learning-by-doing.",
+      "engine": "stata",
+      "shiny_run": false,
+      "incomplete": false,
+      "blocked_reason": "Live Run temporarily disabled in Shiny for this heavy full-sample MVPF batch (long-run / timeout issues on server and local). Display shows baked outputs; package run_replication() / bake still run it.",
+      "outputs": [
+        "outputs/compute_mvpf_no_lbd/compiled_results_all_uncorrected_vJK.dta"
+      ],
+      "code": "code/compute_mvpf_no_lbd.do"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "EV subsidy waterfall (Muehlegger & Rapson EV FMP); LBD via R cost-curve",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/waterfall_muehl_efmp_current.png"
+      ],
+      "code": "code/fig_1.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 1200.05,
+      "timed_out": true,
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
+    },
+    {
+      "id": "fig_2",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Wind PTC waterfall (2a) + wind/solar elasticities (2b). wind_solar_paper.do produces both the 2b and 3b panels in one pass - fig_3 reuses the 3b output rather than re-running it. LBD via R cost-curve default.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/waterfall_hitaj_ptc_current.png",
+        "outputs/Fig_2b_wind_elasticities.png"
+      ],
+      "code": "code/fig_2.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 1200.09,
+      "timed_out": true,
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
+    },
+    {
+      "id": "fig_3",
+      "type": "figure",
+      "label": "Figure 3",
+      "description": "Solar waterfall (3a, Pless & Van Benthem) + solar elasticities (3b, produced by fig_2's wind_solar_paper.do run). LBD via R cost-curve.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/waterfall_pless_ho_current.png",
+        "outputs/Fig_3b_solar_elasticities.png"
+      ],
+      "code": "code/fig_3.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 1200.14,
+      "timed_out": true,
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
+    },
+    {
+      "id": "fig_4",
+      "type": "figure",
+      "label": "Figure 4",
+      "description": "Baseline MVPFs for subsidies.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/mvpf_subsidies_Fig4_scc193.png"
+      ],
+      "code": "code/fig_4.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 496.41,
+      "timed_out": false,
+      "runtime_label": "496s"
+    },
+    {
+      "id": "fig_5",
+      "type": "figure",
+      "label": "Figure 5",
+      "description": "Home Energy Report (nudges) MVPF correlation plot. Does not depend on compute_mvpf_main - reads data/5_graphs/figures_data/Nudge Estimates.xlsx (manually compiled HER RCT metadata) directly. Stata-only (no LBD kernel). Live Run is slow (~8–12 min): warm_session reloads macros caches, then mvpf_plots_nudges loops dynamic_split_grid over each HER estimate. Not waiting for input (set more off / pause off /e /i). Default stata_timeout 900s is enough; Display uses the baked PNG.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/corr_plot_nudges.png"
+      ],
+      "code": "code/fig_5.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 732.51,
+      "timed_out": false,
+      "runtime_label": "733s"
+    },
+    {
+      "id": "fig_6",
+      "type": "figure",
+      "label": "Figure 6",
+      "description": "Long-run gas tax waterfall (small_gas_lr); LBD via R cost-curve",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/waterfall_small_gas_lr_current.png"
+      ],
+      "code": "code/fig_6.do",
+      "build_ok": false,
+      "verified": null,
+      "runtime_seconds": 1200.12,
+      "timed_out": true,
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
+    },
+    {
+      "id": "fig_7",
+      "type": "figure",
+      "label": "Figure 7",
+      "description": "MVPF plot of revenue raisers.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/mvpf_taxes_Fig7_scc193_with_CIs.png"
+      ],
+      "code": "code/fig_7.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 442.39,
+      "timed_out": false,
+      "runtime_label": "442s"
+    },
+    {
+      "id": "fig_8",
+      "type": "figure",
+      "label": "Figure 8",
+      "description": "MVPF plot of international policies.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/mvpf_intl_Fig8_scc193_with_CIs.png"
+      ],
+      "code": "code/fig_8.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 414.42,
+      "timed_out": false,
+      "runtime_label": "414s"
+    },
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Baseline MVPF components (main text). Author template xlsx staged to outputs/; Shiny Display previews via readxl when available.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/Table1_scc193_main.xlsx"
+      ],
+      "code": "code/tab_1.do",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 258.12,
+      "timed_out": false,
+      "runtime_label": "258s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "MVPF vs. cost-per-ton, with and without learning-by-doing. Needs compute_mvpf_main and compute_mvpf_no_lbd. Author template xlsx staged to outputs/; Shiny Display previews via readxl when available.",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/Table2_CE_Table_Avg_scc193.xlsx"
+      ],
+      "code": "code/tab_2.do",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 265.17,
+      "timed_out": false,
+      "runtime_label": "265s"
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-21T09:07:47Z",
+  "doi": "10.1596/1813-9450-10626",
+  "folder": "10.1596_1813-9450-10626",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Descriptive statistics by gender and age group",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html",
+        "outputs/staging/Table1.html",
+        "outputs/staging/Table1.smcl"
+      ],
+      "code": "code/tab_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 76.78,
+      "timed_out": false,
+      "runtime_label": "77s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Immigrants from selected developing countries (origin x gender)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html",
+        "outputs/staging/Table2_Panel_A.html",
+        "outputs/staging/Table2_Panel_B.html",
+        "outputs/staging/Table2_Panel_A.smcl",
+        "outputs/staging/Table2_Panel_B.smcl"
+      ],
+      "code": "code/tab_2.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 62.44,
+      "timed_out": false,
+      "runtime_label": "62s"
+    },
+    {
+      "id": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Marital status and selection into migration (Mexico; ENOE)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html",
+        "outputs/staging/Table3.txt"
+      ],
+      "code": "code/tab_3.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 74.83,
+      "timed_out": false,
+      "runtime_label": "75s"
+    },
+    {
+      "id": "tab_A_1",
+      "type": "table",
+      "label": "Table A.1",
+      "description": "Immigrants from Mexico (replicates Table 1 by origin)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_A_1.html",
+        "outputs/staging/TableA1.html",
+        "outputs/staging/TableA1.smcl"
+      ],
+      "code": "code/tab_A_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 78.2,
+      "timed_out": false,
+      "runtime_label": "78s"
+    },
+    {
+      "id": "tab_A_2",
+      "type": "table",
+      "label": "Table A.2",
+      "description": "Immigrants from India (replicates Table 1 by origin)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_A_2.html",
+        "outputs/staging/TableA2.html",
+        "outputs/staging/TableA2.smcl"
+      ],
+      "code": "code/tab_A_2.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 55.3,
+      "timed_out": false,
+      "runtime_label": "55s"
+    },
+    {
+      "id": "tab_A_3",
+      "type": "table",
+      "label": "Table A.3",
+      "description": "Immigrants from China (replicates Table 1 by origin)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_A_3.html",
+        "outputs/staging/TableA3.html",
+        "outputs/staging/TableA3.smcl"
+      ],
+      "code": "code/tab_A_3.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 50.93,
+      "timed_out": false,
+      "runtime_label": "51s"
+    },
+    {
+      "id": "tab_A_4",
+      "type": "table",
+      "label": "Table A.4",
+      "description": "Immigrants from the Philippines (replicates Table 1 by origin)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_A_4.html",
+        "outputs/staging/TableA4.html",
+        "outputs/staging/TableA4.smcl"
+      ],
+      "code": "code/tab_A_4.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 49.97,
+      "timed_out": false,
+      "runtime_label": "50s"
+    },
+    {
+      "id": "tab_A_5",
+      "type": "table",
+      "label": "Table A.5",
+      "description": "Immigrants from the MENA region (replicates Table 1 by origin)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_A_5.html",
+        "outputs/staging/TableA5.html",
+        "outputs/staging/TableA5.smcl"
+      ],
+      "code": "code/tab_A_5.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 51.19,
+      "timed_out": false,
+      "runtime_label": "51s"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "Panel (a): spouse absent and separated/divorced shares by years in the US (men)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png",
+        "outputs/staging/Fig1_panelA.png"
+      ],
+      "code": "code/fig_1.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 722.84,
+      "timed_out": false,
+      "runtime_label": "723s"
+    },
+    {
+      "id": "fig_1_panel_b",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "Panel (b): spouse absent and separated/divorced shares by years in the US (women)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1_panel_b.png",
+        "outputs/staging/Fig1_panelB.png"
+      ],
+      "code": "code/fig_1_panel_b.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 417.48,
+      "timed_out": false,
+      "runtime_label": "417s"
+    },
+    {
+      "id": "fig_A_2",
+      "type": "figure",
+      "label": "Figure A.2",
+      "description": "Mexican male migrants married before migration (spouse absence + separated/divorced)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_A_2.png",
+        "outputs/staging/FigA2.png"
+      ],
+      "code": "code/fig_A_2.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 611.88,
+      "timed_out": false,
+      "runtime_label": "612s"
+    },
+    {
+      "id": "fig_2_panel_a",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Panel (a): change in marital status since years of migration (men)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2_panel_a.png",
+        "outputs/staging/Fig2_panelA.png"
+      ],
+      "code": "code/fig_2_panel_a.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 564.72,
+      "timed_out": false,
+      "runtime_label": "565s"
+    },
+    {
+      "id": "fig_2_panel_b",
+      "type": "figure",
+      "label": "Figure 2",
+      "description": "Panel (b): change in marital status since years of migration (women)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_2_panel_b.png",
+        "outputs/staging/Fig2_panelB.png"
+      ],
+      "code": "code/fig_2_panel_b.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 580.53,
+      "timed_out": false,
+      "runtime_label": "581s"
+    },
+    {
+      "id": "fig_A_1_panel_a",
+      "type": "figure",
+      "label": "Figure A.1",
+      "description": "Panel (a): robustness change in marital status since years of migration (men)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_A_1_panel_a.png",
+        "outputs/staging/FigA1_panelA.png"
+      ],
+      "code": "code/fig_A_1_panel_a.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 633.33,
+      "timed_out": false,
+      "runtime_label": "633s"
+    },
+    {
+      "id": "fig_A_1_panel_b",
+      "type": "figure",
+      "label": "Figure A.1",
+      "description": "Panel (b): robustness change in marital status since years of migration (women)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_A_1_panel_b.png",
+        "outputs/staging/FigA1_panelB.png"
+      ],
+      "code": "code/fig_A_1_panel_b.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 606.64,
+      "timed_out": false,
+      "runtime_label": "607s"
+    },
+    {
+      "id": "fig_3_panel_a",
+      "type": "figure",
+      "label": "Figure 3",
+      "description": "Return migration since years of entry in the U.S. (overall)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3_panel_a.png",
+        "outputs/staging/Fig3_panelA.png"
+      ],
+      "code": "code/fig_3_panel_a.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 528.56,
+      "timed_out": false,
+      "runtime_label": "529s"
+    },
+    {
+      "id": "fig_3_panel_b",
+      "type": "figure",
+      "label": "Figure 3",
+      "description": "Return migration since years of entry in the U.S. (by gender)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_3_panel_b.png",
+        "outputs/staging/Fig3_panelB.png"
+      ],
+      "code": "code/fig_3_panel_b.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 599.14,
+      "timed_out": false,
+      "runtime_label": "599s"
+    },
+    {
+      "id": "fig_4_panel_a",
+      "type": "figure",
+      "label": "Figure 4",
+      "description": "Change in marital status adjusted for return migration (men)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_4_panel_a.png",
+        "outputs/staging/Fig4_panelA.png"
+      ],
+      "code": "code/fig_4_panel_a.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 633.07,
+      "timed_out": false,
+      "runtime_label": "633s"
+    },
+    {
+      "id": "fig_4_panel_b",
+      "type": "figure",
+      "label": "Figure 4",
+      "description": "Change in marital status adjusted for return migration (women)",
+      "engine": "stata",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_4_panel_b.png",
+        "outputs/staging/Fig4_panelB.png"
+      ],
+      "code": "code/fig_4_panel_b.do",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 768.47,
+      "timed_out": false,
+      "runtime_label": "768s"
+    }
+  ]
+}

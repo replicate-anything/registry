@@ -1,7 +1,7 @@
 {
   "schema": "study_exhibit_toc",
   "schema_version": 2,
-  "generated_at": "2026-12-12T08:15:28Z",
+  "generated_at": "2026-12-21T09:07:46Z",
   "doi": "10.1257/aer.91.5.1369",
   "folder": "10.1257_aer.91.5.1369",
   "sidebar": [],
@@ -21,9 +21,9 @@
       "code": "code/tab_1.R",
       "build_ok": true,
       "verified": true,
-      "runtime_seconds": 1.5,
+      "runtime_seconds": 0.16,
       "timed_out": false,
-      "runtime_label": "1.5s"
+      "runtime_label": "0.2s"
     },
     {
       "id": "tab_1_stata",
@@ -41,9 +41,9 @@
       "code": "code/tab_1.do",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 27.97,
+      "runtime_seconds": 21.69,
       "timed_out": false,
-      "runtime_label": "28s"
+      "runtime_label": "22s"
     },
     {
       "id": "tab_2",
@@ -60,9 +60,9 @@
       "code": "code/tab_2.R",
       "build_ok": true,
       "verified": true,
-      "runtime_seconds": 0.39,
+      "runtime_seconds": 0.07,
       "timed_out": false,
-      "runtime_label": "0.4s"
+      "runtime_label": "0.1s"
     },
     {
       "id": "tab_2_stata",
@@ -78,12 +78,11 @@
         "outputs/tab_2_stata.html"
       ],
       "code": "code/tab_2.do",
-      "build_ok": false,
+      "build_ok": true,
       "verified": null,
-      "runtime_seconds": 120.19,
-      "timed_out": true,
-      "timeout_seconds": 120,
-      "runtime_label": "timeout (120s)"
+      "runtime_seconds": 39.31,
+      "timed_out": false,
+      "runtime_label": "39s"
     },
     {
       "id": "tab_3",
@@ -100,9 +99,9 @@
       "code": "code/tab_3.R",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 0.5,
+      "runtime_seconds": 0.1,
       "timed_out": false,
-      "runtime_label": "0.5s"
+      "runtime_label": "0.1s"
     },
     {
       "id": "tab_3_stata",
@@ -120,10 +119,10 @@
       "code": "code/tab_3.do",
       "build_ok": false,
       "verified": null,
-      "runtime_seconds": 120.31,
+      "runtime_seconds": 1200.07,
       "timed_out": true,
-      "timeout_seconds": 120,
-      "runtime_label": "timeout (120s)"
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
     },
     {
       "id": "tab_4",
@@ -140,9 +139,9 @@
       "code": "code/tab_4.R",
       "build_ok": true,
       "verified": true,
-      "runtime_seconds": 0.46,
+      "runtime_seconds": 0.11,
       "timed_out": false,
-      "runtime_label": "0.5s"
+      "runtime_label": "0.1s"
     },
     {
       "id": "tab_4_stata",
@@ -158,12 +157,11 @@
         "outputs/tab_4_stata.html"
       ],
       "code": "code/tab_4.do",
-      "build_ok": false,
+      "build_ok": true,
       "verified": null,
-      "runtime_seconds": 120.07,
-      "timed_out": true,
-      "timeout_seconds": 120,
-      "runtime_label": "timeout (120s)"
+      "runtime_seconds": 28.56,
+      "timed_out": false,
+      "runtime_label": "29s"
     },
     {
       "id": "tab_5",
@@ -180,9 +178,9 @@
       "code": "code/tab_5.R",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 0.11,
+      "runtime_seconds": 0.17,
       "timed_out": false,
-      "runtime_label": "0.1s"
+      "runtime_label": "0.2s"
     },
     {
       "id": "tab_5_stata",
@@ -200,10 +198,10 @@
       "code": "code/tab_5.do",
       "build_ok": false,
       "verified": null,
-      "runtime_seconds": 120.05,
+      "runtime_seconds": 3525.38,
       "timed_out": true,
-      "timeout_seconds": 120,
-      "runtime_label": "timeout (120s)"
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
     },
     {
       "id": "tab_6",
@@ -220,7 +218,7 @@
       "code": "code/tab_6.R",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 0.14,
+      "runtime_seconds": 0.11,
       "timed_out": false,
       "runtime_label": "0.1s"
     },
@@ -240,10 +238,10 @@
       "code": "code/tab_6.do",
       "build_ok": false,
       "verified": null,
-      "runtime_seconds": 120.23,
+      "runtime_seconds": 1200.31,
       "timed_out": true,
-      "timeout_seconds": 120,
-      "runtime_label": "timeout (120s)"
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
     },
     {
       "id": "tab_7",
@@ -260,9 +258,9 @@
       "code": "code/tab_7.R",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 0.17,
+      "runtime_seconds": 0.27,
       "timed_out": false,
-      "runtime_label": "0.2s"
+      "runtime_label": "0.3s"
     },
     {
       "id": "tab_7_stata",
@@ -280,9 +278,9 @@
       "code": "code/tab_7.do",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 37.72,
+      "runtime_seconds": 58.28,
       "timed_out": false,
-      "runtime_label": "38s"
+      "runtime_label": "58s"
     },
     {
       "id": "tab_8",
@@ -299,9 +297,9 @@
       "code": "code/tab_8.R",
       "build_ok": true,
       "verified": null,
-      "runtime_seconds": 0.21,
+      "runtime_seconds": 0.72,
       "timed_out": false,
-      "runtime_label": "0.2s"
+      "runtime_label": "0.7s"
     },
     {
       "id": "tab_8_stata",
@@ -319,10 +317,10 @@
       "code": "code/tab_8.do",
       "build_ok": false,
       "verified": null,
-      "runtime_seconds": 120.2,
+      "runtime_seconds": 1200.38,
       "timed_out": true,
-      "timeout_seconds": 120,
-      "runtime_label": "timeout (120s)"
+      "timeout_seconds": 1200,
+      "runtime_label": "timeout (1200s)"
     }
   ]
 }

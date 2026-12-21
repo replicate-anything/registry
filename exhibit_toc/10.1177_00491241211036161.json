@@ -1,0 +1,28 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-20T21:55:10Z",
+  "doi": "10.1177/00491241211036161",
+  "folder": "10.1177_00491241211036161",
+  "sidebar": [],
+  "steps": [
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "Bounds on probability of causation across rho and tau",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png"
+      ],
+      "code": "code/fig_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.13,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    }
+  ]
+}

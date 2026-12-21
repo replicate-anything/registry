@@ -3,7 +3,7 @@
 # Build precomputed artifact files for every replication in the registry.
 # Usage:
 #   Rscript scripts/build_outputs.R
-#   Rscript scripts/build_outputs.R 10.5555_cahw
+#   Rscript scripts/build_outputs.R 10.1177_00491241211036161
 #   ONLY_MISSING=1 Rscript scripts/build_outputs.R
 
 args <- commandArgs(trailingOnly = TRUE)
