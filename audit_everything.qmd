@@ -17,7 +17,7 @@ execute:
 format:
   html:
     toc: true
-    toc-depth: 3
+    toc-depth: 2
     toc-expand: 1
     code-fold: true
     theme: flatly
@@ -293,6 +293,385 @@ report_kable <- function(x, align = NULL) {
   )
   as.character(html)
 }
+
+html_escape <- function(x) {
+  x <- as.character(x %||% "")
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  x <- gsub(">", "&gt;", x, fixed = TRUE)
+  x <- gsub("\"", "&quot;", x, fixed = TRUE)
+  x
+}
+
+parse_bib_authors <- function(authors) {
+  if (is.null(authors)) {
+    return(character())
+  }
+  if (length(authors) > 1L) {
+    authors <- paste(as.character(authors), collapse = " and ")
+  }
+  raw <- trimws(as.character(authors[[1]] %||% ""))
+  raw <- sub("^\\{(.*)\\}$", "\\1", raw)
+  if (!nzchar(raw) || identical(raw, "NA")) {
+    return(character())
+  }
+  if (grepl("\\sand\\s", raw, ignore.case = TRUE)) {
+    parts <- trimws(unlist(strsplit(raw, "(?i)\\s+and\\s+", perl = TRUE)))
+    parts <- sub("^\\{(.*)\\}$", "\\1", parts)
+    return(parts[nzchar(parts)])
+  }
+  raw
+}
+
+first_author_family_local <- function(authors) {
+  fam <- tryCatch(
+    replicateEverything:::first_author_family(authors),
+    error = function(e) ""
+  )
+  if (nzchar(fam %||% "")) {
+    return(fam)
+  }
+  parts <- parse_bib_authors(authors)
+  if (length(parts) == 0L) {
+    return("")
+  }
+  lead <- parts[[1]]
+  if (grepl(",", lead, fixed = TRUE)) {
+    return(trimws(sub(",.*$", "", lead)))
+  }
+  lead
+}
+
+readable_authors <- function(authors) {
+  parts <- parse_bib_authors(authors)
+  if (length(parts) == 0L) {
+    return(character())
+  }
+  vapply(parts, function(name) {
+    name <- trimws(name)
+    if (!grepl(",", name, fixed = TRUE)) {
+      return(name)
+    }
+    family <- trimws(sub(",.*$", "", name))
+    given <- trimws(sub("^[^,]+,\\s*", "", name))
+    if (!nzchar(given)) family else paste(given, family)
+  }, character(1))
+}
+
+short_author_label <- function(authors) {
+  parts <- parse_bib_authors(authors)
+  readable <- readable_authors(authors)
+  if (length(readable) == 0L) {
+    return("")
+  }
+  full <- paste(readable, collapse = ", ")
+  if (length(parts) > 3L || nchar(full) > 40L) {
+    family <- first_author_family_local(authors)
+    if (!nzchar(family)) {
+      family <- readable[[1]]
+    }
+    return(paste0(family, " et al."))
+  }
+  if (length(readable) == 1L) {
+    family <- first_author_family_local(authors)
+    if (nzchar(family)) {
+      return(family)
+    }
+  }
+  full
+}
+
+study_pill_label <- function(authors, year, title) {
+  short <- short_author_label(authors)
+  year_txt <- trimws(as.character(year %||% ""))
+  if (identical(year_txt, "NA")) {
+    year_txt <- ""
+  }
+  if (nzchar(short) && nzchar(year_txt)) {
+    return(paste0(short, " (", year_txt, ")"))
+  }
+  if (nzchar(short)) {
+    return(short)
+  }
+  title <- trimws(as.character(title %||% ""))
+  if (nchar(title) > 42L) {
+    return(paste0(substr(title, 1L, 39L), "..."))
+  }
+  if (nzchar(title)) title else "Study"
+}
+
+study_dom_id <- function(doi, folder, title) {
+  raw <- trimws(as.character(folder %||% ""))
+  if (!nzchar(raw) || identical(raw, "NA")) {
+    raw <- trimws(as.character(doi %||% ""))
+  }
+  if (!nzchar(raw) || identical(raw, "NA")) {
+    raw <- trimws(as.character(title %||% "study"))
+  }
+  slug <- tolower(raw)
+  slug <- gsub("[^a-z0-9]+", "-", slug)
+  slug <- gsub("^-+|-+$", "", slug)
+  if (!nzchar(slug)) {
+    slug <- "study"
+  }
+  paste0("study-", slug)
+}
+
+blank_to_empty <- function(x) {
+  x <- trimws(as.character(x %||% ""))
+  x[is.na(x) | x == "NA"] <- ""
+  x
+}
+
+lookup_index_row <- function(index_df, doi, folder, title) {
+  empty <- list(authors = "", year = "", folder = folder %||% "", title = title %||% "")
+  if (is.null(index_df) || !is.data.frame(index_df) || nrow(index_df) < 1L) {
+    return(empty)
+  }
+  doi <- blank_to_empty(doi)
+  folder <- blank_to_empty(folder)
+  title <- blank_to_empty(title)
+  hit <- integer()
+  if (nzchar(doi) && "doi" %in% names(index_df)) {
+    hit <- which(tolower(blank_to_empty(index_df$doi)) == tolower(doi))
+  }
+  if (!length(hit) && nzchar(folder) && "folder" %in% names(index_df)) {
+    hit <- which(blank_to_empty(index_df$folder) == folder)
+  }
+  if (!length(hit) && nzchar(title) && "title" %in% names(index_df)) {
+    hit <- which(blank_to_empty(index_df$title) == title)
+  }
+  if (!length(hit)) {
+    return(empty)
+  }
+  row <- index_df[hit[[1]], , drop = FALSE]
+  list(
+    authors = if ("authors" %in% names(row)) blank_to_empty(row$authors[[1]]) else "",
+    year = if ("year" %in% names(row)) blank_to_empty(row$year[[1]]) else "",
+    folder = if ("folder" %in% names(row)) blank_to_empty(row$folder[[1]]) else folder,
+    title = if ("title" %in% names(row) && nzchar(blank_to_empty(row$title[[1]]))) {
+      blank_to_empty(row$title[[1]])
+    } else {
+      title
+    }
+  )
+}
+
+study_status_class <- function(sub) {
+  if (is.null(sub) || !nrow(sub)) {
+    return("")
+  }
+  skipped <- if ("skipped" %in% names(sub)) sub$skipped %in% TRUE else rep(FALSE, nrow(sub))
+  timed_out <- if ("timed_out" %in% names(sub)) sub$timed_out %in% TRUE else rep(FALSE, nrow(sub))
+  failed <- sub$success %in% FALSE & !skipped
+  if (any(failed, na.rm = TRUE) || any(timed_out, na.rm = TRUE)) {
+    return(" study-pill-issue")
+  }
+  if (any(skipped, na.rm = TRUE)) {
+    return(" study-pill-skip")
+  }
+  ""
+}
+
+build_study_catalog <- function(results, jobs, registry_root) {
+  empty <- data.frame(
+    key = character(),
+    id = character(),
+    doi = character(),
+    folder = character(),
+    title = character(),
+    authors = character(),
+    year = character(),
+    family = character(),
+    pill_label = character(),
+    status_class = character(),
+    stringsAsFactors = FALSE
+  )
+  if (is.null(results) || !is.data.frame(results) || nrow(results) < 1L) {
+    return(empty)
+  }
+  if (!"skipped" %in% names(results)) {
+    results$skipped <- FALSE
+  }
+  if (!"timed_out" %in% names(results)) {
+    results$timed_out <- FALSE
+  }
+  index_df <- tryCatch(
+    utils::read.csv(
+      file.path(registry_root, "index.csv"),
+      stringsAsFactors = FALSE,
+      check.names = FALSE
+    ),
+    error = function(e) NULL
+  )
+  n <- nrow(results)
+  doi <- if ("doi" %in% names(results)) blank_to_empty(results$doi) else rep("", n)
+  title <- if ("title" %in% names(results)) blank_to_empty(results$title) else rep("", n)
+  folder <- rep("", n)
+  if (!is.null(jobs) && is.data.frame(jobs) && nrow(jobs) > 0L && "folder" %in% names(jobs)) {
+    job_doi <- if ("doi" %in% names(jobs)) blank_to_empty(jobs$doi) else rep("", nrow(jobs))
+    job_title <- if ("title" %in% names(jobs)) blank_to_empty(jobs$title) else rep("", nrow(jobs))
+    job_folder <- blank_to_empty(jobs$folder)
+    for (i in seq_len(n)) {
+      hit <- integer()
+      if (nzchar(doi[[i]])) {
+        hit <- which(job_doi == doi[[i]])
+      }
+      if (!length(hit) && nzchar(title[[i]])) {
+        hit <- which(job_title == title[[i]])
+      }
+      if (length(hit)) {
+        folder[[i]] <- job_folder[[hit[[1]]]]
+      }
+    }
+  }
+  key <- ifelse(
+    nzchar(title),
+    paste0("title:", title),
+    ifelse(nzchar(doi), paste0("doi:", tolower(doi)), paste0("folder:", folder))
+  )
+  keys <- unique(key)
+  rows <- lapply(keys, function(k) {
+    idx <- which(key == k)
+    sub <- results[idx, , drop = FALSE]
+    group_doi <- doi[idx]
+    group_doi <- group_doi[nzchar(group_doi)]
+    group_folder <- folder[idx]
+    group_folder <- group_folder[nzchar(group_folder)]
+    pick_doi <- if (length(group_doi)) group_doi[[1]] else ""
+    pick_folder <- if (length(group_folder)) group_folder[[1]] else ""
+    if (!is.null(index_df) && is.data.frame(index_df) && "doi" %in% names(index_df) && length(group_doi)) {
+      index_dois <- tolower(blank_to_empty(index_df$doi))
+      matched <- group_doi[tolower(group_doi) %in% index_dois]
+      if (length(matched)) {
+        pick_doi <- matched[[1]]
+      }
+    }
+    meta <- lookup_index_row(index_df, pick_doi, pick_folder, title[[idx[[1]]]])
+    study_title <- if (nzchar(meta$title)) meta$title else title[[idx[[1]]]]
+    study_folder <- if (nzchar(meta$folder)) meta$folder else pick_folder
+    family <- first_author_family_local(meta$authors)
+    data.frame(
+      key = k,
+      id = study_dom_id(pick_doi, study_folder, study_title),
+      doi = pick_doi,
+      folder = study_folder,
+      title = study_title,
+      authors = meta$authors,
+      year = meta$year,
+      family = family,
+      pill_label = study_pill_label(meta$authors, meta$year, study_title),
+      status_class = study_status_class(sub),
+      stringsAsFactors = FALSE
+    )
+  })
+  catalog <- do.call(rbind, rows)
+  catalog <- catalog[order(tolower(catalog$family), catalog$year, catalog$title), , drop = FALSE]
+  if (anyDuplicated(catalog$id)) {
+    dup <- duplicated(catalog$id) | duplicated(catalog$id, fromLast = TRUE)
+    catalog$id[dup] <- paste0(catalog$id[dup], "-", seq_len(sum(dup)))
+  }
+  rownames(catalog) <- NULL
+  catalog
+}
+
+results_for_study <- function(results, study_row) {
+  if (is.null(results) || !is.data.frame(results) || nrow(results) < 1L) {
+    return(results[0, , drop = FALSE])
+  }
+  n <- nrow(results)
+  title <- if ("title" %in% names(results)) blank_to_empty(results$title) else rep("", n)
+  doi <- if ("doi" %in% names(results)) blank_to_empty(results$doi) else rep("", n)
+  if (nzchar(study_row$title)) {
+    return(results[title == study_row$title, , drop = FALSE])
+  }
+  if (nzchar(study_row$doi)) {
+    return(results[tolower(doi) == tolower(study_row$doi), , drop = FALSE])
+  }
+  results[0, , drop = FALSE]
+}
+
+emit_study_pills <- function(catalog) {
+  if (is.null(catalog) || !nrow(catalog)) {
+    return(invisible(NULL))
+  }
+  cat('<div class="study-pills-wrap">\n')
+  cat('<div class="study-pills" role="tablist" aria-label="Studies">\n')
+  for (i in seq_len(nrow(catalog))) {
+    cat(sprintf(
+      paste0(
+        '<button type="button" class="study-pill%s" role="tab" ',
+        'data-study-target="%s" title="%s" aria-controls="%s" aria-selected="false">%s</button>\n'
+      ),
+      catalog$status_class[[i]],
+      html_escape(catalog$id[[i]]),
+      html_escape(catalog$title[[i]]),
+      html_escape(catalog$id[[i]]),
+      html_escape(catalog$pill_label[[i]])
+    ))
+  }
+  cat("</div>\n</div>\n")
+  invisible(NULL)
+}
+
+study_catalog <- build_study_catalog(
+  if (exists("results", inherits = FALSE)) results else NULL,
+  if (exists("jobs", inherits = FALSE)) jobs else NULL,
+  registry_root
+)
+```
+
+```{css}
+/*| echo: false */
+.study-pills-wrap {
+  margin: 0.75rem 0 1rem;
+}
+.study-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+button.study-pill {
+  appearance: none;
+  border: 1px solid #2c3e50;
+  background: #fff;
+  color: #2c3e50;
+  border-radius: 999px;
+  padding: 0.22rem 0.72rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+button.study-pill:hover {
+  background: #ecf0f1;
+}
+button.study-pill.is-active {
+  background: #2c3e50;
+  color: #fff;
+}
+button.study-pill.study-pill-issue {
+  border-color: #a93226;
+}
+button.study-pill.study-pill-skip {
+  border-color: #b9770e;
+}
+button.study-pill.study-pill-issue.is-active,
+button.study-pill.study-pill-skip.is-active {
+  color: #fff;
+}
+.study-nav-note {
+  margin-bottom: 0.75rem;
+}
+.study-detail-empty {
+  color: #555;
+}
+body.study-nav-ready .study-detail {
+  display: none;
+}
+body.study-nav-ready .study-detail.is-open {
+  display: block;
+}
 ```
 
 This is the user-facing registry health report. It is **generated** from saved audit jobs after each registry audit write (full or partial). Do not hand-edit the HTML. A stale report date compared with job `last_checked_at` means the recompile hook did not run.
@@ -362,10 +741,12 @@ if (is.finite(attempted) && attempted > 0) {
 
 ## Studies
 
+The pills list studies in the same order as the registry cover, by first-author last name. Select a study to open its audit detail. Other studies stay hidden until selected. A red outline marks a study with a failed or timed-out job. An amber outline marks a study whose remaining jobs succeeded but that also has skipped steps.
+
 ```{r by-study-summary}
 #| echo: false
 #| results: asis
-if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
+if (!exists("study_catalog") || !is.data.frame(study_catalog) || nrow(study_catalog) == 0) {
   cat("_No replication jobs were recorded._\n")
 } else {
   if (!"skipped" %in% names(results)) {
@@ -374,17 +755,18 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
   if (!"timed_out" %in% names(results)) {
     results$timed_out <- FALSE
   }
-  titles <- unique(as.character(results$title %||% results$doi))
-  rows <- lapply(titles, function(study) {
-    sub <- results[as.character(results$title) == study, , drop = FALSE]
-    if (!nrow(sub) && "doi" %in% names(results)) {
-      sub <- results[as.character(results$doi) == study, , drop = FALSE]
-    }
+  emit_study_pills(study_catalog)
+  rows <- lapply(seq_len(nrow(study_catalog)), function(i) {
+    study_row <- study_catalog[i, , drop = FALSE]
+    sub <- results_for_study(results, study_row)
     checked <- ""
     if (!is.null(jobs) && nrow(jobs) && "last_checked_at" %in% names(jobs)) {
-      jsub <- jobs[as.character(jobs$title) == study, , drop = FALSE]
-      if (!nrow(jsub) && "doi" %in% names(sub) && nrow(sub)) {
-        jsub <- jobs[as.character(jobs$doi) == as.character(sub$doi[[1]]), , drop = FALSE]
+      jsub <- jobs[0, , drop = FALSE]
+      if (nzchar(study_row$doi) && "doi" %in% names(jobs)) {
+        jsub <- jobs[tolower(blank_to_empty(jobs$doi)) == tolower(study_row$doi), , drop = FALSE]
+      }
+      if (!nrow(jsub) && "title" %in% names(jobs)) {
+        jsub <- jobs[as.character(jobs$title) == study_row$title, , drop = FALSE]
       }
       stamps <- trimws(as.character(jsub$last_checked_at %||% ""))
       stamps <- stamps[nzchar(stamps) & stamps != "NA"]
@@ -394,7 +776,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     }
     skipped <- sub$skipped %in% TRUE
     data.frame(
-      Study = study,
+      Study = study_row$title,
       `Last checked` = if (nzchar(checked)) checked else "",
       Jobs = nrow(sub),
       OK = sum(sub$success %in% TRUE, na.rm = TRUE),
@@ -411,18 +793,25 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
 
 ## Results by study
 
+Select a study from the pills above to open its job table. The default view keeps the portfolio summary and the study list in place.
+
 ```{r by-study}
 #| results: asis
-if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
+if (!exists("study_catalog") || !is.data.frame(study_catalog) || nrow(study_catalog) == 0) {
   cat("_No replication runs were recorded._\n")
 } else {
   if (!"skipped" %in% names(results)) {
     results$skipped <- FALSE
   }
-  studies <- unique(results$title)
-  for (study in studies) {
-    cat("\n\n### ", study, "\n\n", sep = "")
-    sub <- results[results$title == study, , drop = FALSE]
+  cat('<p id="study-detail-empty" class="study-detail-empty">No study is selected. Choose a pill to open one study at a time.</p>\n')
+  for (i in seq_len(nrow(study_catalog))) {
+    study_row <- study_catalog[i, , drop = FALSE]
+    cat(sprintf(
+      '<div class="study-detail" id="%s" role="tabpanel">\n',
+      html_escape(study_row$id)
+    ))
+    cat(sprintf("<h3>%s</h3>\n", html_escape(study_row$title)))
+    sub <- results_for_study(results, study_row)
     sub$status <- status_label(sub$success, sub$timed_out, sub$skipped)
     sub$seconds <- ifelse(is.na(sub$seconds), NA, round(sub$seconds, 2))
     sub$run_ok_lab <- if ("run_ok" %in% names(sub)) {
@@ -461,6 +850,7 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
       )
     }
     cat(report_kable(show), "\n", sep = "")
+    cat("</div>\n")
   }
 }
 ```
@@ -564,4 +954,84 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     cat(report_kable(show), "\n", sep = "")
   }
 }
+```
+
+```{=html}
+<script>
+(function () {
+  var details = Array.prototype.slice.call(document.querySelectorAll(".study-detail"));
+  if (!details.length) {
+    return;
+  }
+  document.body.classList.add("study-nav-ready");
+
+  function setEmptyVisible(visible) {
+    var empty = document.getElementById("study-detail-empty");
+    if (empty) {
+      empty.hidden = !visible;
+    }
+  }
+
+  function hideAll() {
+    details.forEach(function (el) {
+      el.classList.remove("is-open");
+      el.hidden = true;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".study-pill"), function (btn) {
+      btn.classList.remove("is-active");
+      btn.setAttribute("aria-selected", "false");
+    });
+    setEmptyVisible(true);
+  }
+
+  function showStudy(id, opts) {
+    opts = opts || {};
+    var target = document.getElementById(id);
+    if (!target || !target.classList.contains("study-detail")) {
+      return;
+    }
+    hideAll();
+    target.hidden = false;
+    target.classList.add("is-open");
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.study-pill[data-study-target="' + id + '"]'),
+      function (btn) {
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+      }
+    );
+    setEmptyVisible(false);
+    if (opts.scroll) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (opts.hash) {
+      if (history.replaceState) {
+        history.replaceState(null, "", "#" + id);
+      } else {
+        location.hash = id;
+      }
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".study-pill"), function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-study-target");
+      if (btn.classList.contains("is-active")) {
+        hideAll();
+        if (history.replaceState) {
+          history.replaceState(null, "", "#studies");
+        }
+        return;
+      }
+      showStudy(id, { scroll: true, hash: true });
+    });
+  });
+
+  hideAll();
+  var hash = (location.hash || "").replace(/^#/, "");
+  if (hash) {
+    showStudy(hash, { scroll: true, hash: false });
+  }
+})();
+</script>
 ```

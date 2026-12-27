@@ -4,7 +4,7 @@ Contributor checklist: `vignette("folder-replication-checklist", package = "repl
 
 Order of work: `vignette("contributing-principles", package = "replicateEverything")`.
 
-Remapped layouts (yaml names any path that is not the default): `vignette("package-replication-checklist", package = "replicateEverything")`.
+A remapped layout names any path that is not the default in `replication.yml` and uses that same checklist.
 
 The registry holds only a stub in `studies/<folder>.yml`. Study repos keep root `replication.yml`, code, data, and baked `outputs/`. From a study folder:
 
