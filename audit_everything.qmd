@@ -632,7 +632,8 @@ study_catalog <- build_study_catalog(
   gap: 0.4rem;
   align-items: center;
 }
-button.study-pill {
+button.study-pill,
+button.unsuccessful-pill {
   appearance: none;
   border: 1px solid #2c3e50;
   background: #fff;
@@ -643,10 +644,12 @@ button.study-pill {
   line-height: 1.35;
   cursor: pointer;
 }
-button.study-pill:hover {
+button.study-pill:hover,
+button.unsuccessful-pill:hover {
   background: #ecf0f1;
 }
-button.study-pill.is-active {
+button.study-pill.is-active,
+button.unsuccessful-pill.is-active {
   background: #2c3e50;
   color: #fff;
 }
@@ -663,13 +666,29 @@ button.study-pill.study-pill-skip.is-active {
 .study-nav-note {
   margin-bottom: 0.75rem;
 }
-.study-detail-empty {
+.study-detail-empty,
+.unsuccessful-detail-empty {
   color: #555;
 }
 body.study-nav-ready .study-detail {
   display: none;
 }
 body.study-nav-ready .study-detail.is-open {
+  display: block;
+}
+.unsuccessful-pills-wrap {
+  margin: 0.75rem 0 1rem;
+}
+.unsuccessful-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+body.unsuccessful-nav-ready .unsuccessful-detail {
+  display: none;
+}
+body.unsuccessful-nav-ready .unsuccessful-detail.is-open {
   display: block;
 }
 ```
@@ -739,9 +758,7 @@ if (is.finite(attempted) && attempted > 0) {
 }
 ```
 
-## Studies
-
-The pills list studies in the same order as the registry cover, by first-author last name. Select a study to open its audit detail. Other studies stay hidden until selected. A red outline marks a study with a failed or timed-out job. An amber outline marks a study whose remaining jobs succeeded but that also has skipped steps.
+The table below lists each study. Rows follow the registry cover, by first-author last name. Columns record the last check, the number of jobs, and the counts that succeeded, failed, timed out, or were skipped.
 
 ```{r by-study-summary}
 #| echo: false
@@ -755,7 +772,6 @@ if (!exists("study_catalog") || !is.data.frame(study_catalog) || nrow(study_cata
   if (!"timed_out" %in% names(results)) {
     results$timed_out <- FALSE
   }
-  emit_study_pills(study_catalog)
   rows <- lapply(seq_len(nrow(study_catalog)), function(i) {
     study_row <- study_catalog[i, , drop = FALSE]
     sub <- results_for_study(results, study_row)
@@ -793,7 +809,7 @@ if (!exists("study_catalog") || !is.data.frame(study_catalog) || nrow(study_cata
 
 ## Results by study
 
-Select a study from the pills above to open its job table. The default view keeps the portfolio summary and the study list in place.
+The pills list studies in the same order as the registry cover, by first-author last name. Select a pill to open that study's job table. Other studies stay hidden. A red outline marks a study with a failed or timed-out job. An amber outline marks a study whose remaining jobs succeeded and that also has skipped steps.
 
 ```{r by-study}
 #| results: asis
@@ -803,6 +819,7 @@ if (!exists("study_catalog") || !is.data.frame(study_catalog) || nrow(study_cata
   if (!"skipped" %in% names(results)) {
     results$skipped <- FALSE
   }
+  emit_study_pills(study_catalog)
   cat('<p id="study-detail-empty" class="study-detail-empty">No study is selected. Choose a pill to open one study at a time.</p>\n')
   for (i in seq_len(nrow(study_catalog))) {
     study_row <- study_catalog[i, , drop = FALSE]
@@ -855,20 +872,35 @@ if (!exists("study_catalog") || !is.data.frame(study_catalog) || nrow(study_cata
 }
 ```
 
-## Timed-out jobs
+## Unsuccessful audits
 
-```{r timeouts}
+The pills list unsuccessful jobs by kind: timed out, failed, and skipped. Select a pill to open that table. Other unsuccessful tables stay hidden.
+
+```{r unsuccessful}
 #| echo: false
 #| results: asis
 if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
   cat("_No jobs recorded._\n")
 } else {
+  if (!"skipped" %in% names(results)) {
+    results$skipped <- FALSE
+  }
   if (!"timed_out" %in% names(results)) {
     results$timed_out <- FALSE
   }
+
+  cat('<div class="unsuccessful-pills-wrap">\n')
+  cat('<div class="unsuccessful-pills" role="tablist" aria-label="Unsuccessful audits">\n')
+  cat('<button type="button" class="unsuccessful-pill" role="tab" data-unsuccessful-target="unsuccessful-timed-out" aria-controls="unsuccessful-timed-out" aria-selected="false">Timed out</button>\n')
+  cat('<button type="button" class="unsuccessful-pill" role="tab" data-unsuccessful-target="unsuccessful-failed" aria-controls="unsuccessful-failed" aria-selected="false">Failed</button>\n')
+  cat('<button type="button" class="unsuccessful-pill" role="tab" data-unsuccessful-target="unsuccessful-skipped" aria-controls="unsuccessful-skipped" aria-selected="false">Skipped</button>\n')
+  cat("</div>\n</div>\n")
+  cat('<p id="unsuccessful-detail-empty" class="unsuccessful-detail-empty">No unsuccessful table is selected. Choose a pill to open one table at a time.</p>\n')
+
+  cat('<div class="unsuccessful-detail" id="unsuccessful-timed-out" role="tabpanel">\n')
   touts <- results[results$timed_out %in% TRUE, , drop = FALSE]
   if (nrow(touts) == 0) {
-    cat("_No jobs hit the audit cap._\n")
+    cat("<p>No jobs hit the audit cap.</p>\n")
   } else {
     touts$seconds <- ifelse(is.na(touts$seconds), NA, round(touts$seconds, 2))
     show <- touts[, intersect(
@@ -880,23 +912,12 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     ]
     cat(report_kable(show), "\n", sep = "")
   }
-}
-```
+  cat("</div>\n")
 
-## Failed runs
-
-```{r failures}
-#| echo: false
-#| results: asis
-if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
-  cat("_No jobs recorded._\n")
-} else {
-  if (!"skipped" %in% names(results)) {
-    results$skipped <- FALSE
-  }
+  cat('<div class="unsuccessful-detail" id="unsuccessful-failed" role="tabpanel">\n')
   fails <- results[results$success %in% FALSE & !results$skipped %in% TRUE, , drop = FALSE]
   if (nrow(fails) == 0) {
-    cat("_All recorded runnable jobs succeeded (or were skipped)._\n")
+    cat("<p>All recorded runnable jobs succeeded, or they were skipped.</p>\n")
   } else {
     fails$seconds <- ifelse(is.na(fails$seconds), NA, round(fails$seconds, 2))
     fails$status <- status_label(fails$success, fails$timed_out, fails$skipped)
@@ -927,23 +948,12 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     names(show) <- fail_names
     cat(report_kable(show), "\n", sep = "")
   }
-}
-```
+  cat("</div>\n")
 
-## Skipped runs
-
-```{r skips}
-#| echo: false
-#| results: asis
-if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
-  cat("_No jobs recorded._\n")
-} else {
-  if (!"skipped" %in% names(results)) {
-    results$skipped <- FALSE
-  }
+  cat('<div class="unsuccessful-detail" id="unsuccessful-skipped" role="tabpanel">\n')
   skips <- results[results$skipped %in% TRUE, , drop = FALSE]
   if (nrow(skips) == 0) {
-    cat("_No steps were skipped as incomplete / unavailable._\n")
+    cat("<p>No steps were skipped as incomplete or unavailable.</p>\n")
   } else {
     show <- skips[, c(
       "title", "object_label", "object", "engine", "error_snippet"
@@ -953,84 +963,116 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
     )
     cat(report_kable(show), "\n", sep = "")
   }
+  cat("</div>\n")
 }
 ```
 
 ```{=html}
 <script>
 (function () {
-  var details = Array.prototype.slice.call(document.querySelectorAll(".study-detail"));
-  if (!details.length) {
-    return;
-  }
-  document.body.classList.add("study-nav-ready");
-
-  function setEmptyVisible(visible) {
-    var empty = document.getElementById("study-detail-empty");
-    if (empty) {
-      empty.hidden = !visible;
+  function setHash(id) {
+    if (history.replaceState) {
+      history.replaceState(null, "", "#" + id);
+    } else {
+      location.hash = id;
     }
   }
 
-  function hideAll() {
-    details.forEach(function (el) {
-      el.classList.remove("is-open");
-      el.hidden = true;
-    });
-    Array.prototype.forEach.call(document.querySelectorAll(".study-pill"), function (btn) {
-      btn.classList.remove("is-active");
-      btn.setAttribute("aria-selected", "false");
-    });
-    setEmptyVisible(true);
-  }
+  function bindPills(opts) {
+    var details = Array.prototype.slice.call(document.querySelectorAll(opts.detailSelector));
+    if (!details.length) {
+      return null;
+    }
+    document.body.classList.add(opts.readyClass);
 
-  function showStudy(id, opts) {
-    opts = opts || {};
-    var target = document.getElementById(id);
-    if (!target || !target.classList.contains("study-detail")) {
-      return;
-    }
-    hideAll();
-    target.hidden = false;
-    target.classList.add("is-open");
-    Array.prototype.forEach.call(
-      document.querySelectorAll('.study-pill[data-study-target="' + id + '"]'),
-      function (btn) {
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-      }
-    );
-    setEmptyVisible(false);
-    if (opts.scroll) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    if (opts.hash) {
-      if (history.replaceState) {
-        history.replaceState(null, "", "#" + id);
-      } else {
-        location.hash = id;
+    function setEmptyVisible(visible) {
+      var empty = document.getElementById(opts.emptyId);
+      if (empty) {
+        empty.hidden = !visible;
       }
     }
-  }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".study-pill"), function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-study-target");
-      if (btn.classList.contains("is-active")) {
-        hideAll();
-        if (history.replaceState) {
-          history.replaceState(null, "", "#studies");
+    function hideAll() {
+      details.forEach(function (el) {
+        el.classList.remove("is-open");
+        el.hidden = true;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(opts.pillSelector), function (btn) {
+        btn.classList.remove("is-active");
+        btn.setAttribute("aria-selected", "false");
+      });
+      setEmptyVisible(true);
+    }
+
+    function show(id, showOpts) {
+      showOpts = showOpts || {};
+      var target = document.getElementById(id);
+      if (!target || !target.classList.contains(opts.detailClass)) {
+        return false;
+      }
+      hideAll();
+      target.hidden = false;
+      target.classList.add("is-open");
+      Array.prototype.forEach.call(
+        document.querySelectorAll(opts.pillSelector + "[" + opts.targetAttr + '="' + id + '"]'),
+        function (btn) {
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
         }
-        return;
+      );
+      setEmptyVisible(false);
+      if (showOpts.scroll) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      showStudy(id, { scroll: true, hash: true });
+      if (showOpts.hash) {
+        setHash(id);
+      }
+      return true;
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(opts.pillSelector), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute(opts.targetAttr);
+        if (btn.classList.contains("is-active")) {
+          hideAll();
+          setHash(opts.sectionHash);
+          return;
+        }
+        show(id, { scroll: true, hash: true });
+      });
     });
+
+    hideAll();
+    return { show: show, hideAll: hideAll };
+  }
+
+  var studyNav = bindPills({
+    detailSelector: ".study-detail",
+    detailClass: "study-detail",
+    pillSelector: ".study-pill",
+    targetAttr: "data-study-target",
+    emptyId: "study-detail-empty",
+    readyClass: "study-nav-ready",
+    sectionHash: "results-by-study"
   });
 
-  hideAll();
+  var unsuccessfulNav = bindPills({
+    detailSelector: ".unsuccessful-detail",
+    detailClass: "unsuccessful-detail",
+    pillSelector: ".unsuccessful-pill",
+    targetAttr: "data-unsuccessful-target",
+    emptyId: "unsuccessful-detail-empty",
+    readyClass: "unsuccessful-nav-ready",
+    sectionHash: "unsuccessful-audits"
+  });
+
   var hash = (location.hash || "").replace(/^#/, "");
   if (hash) {
-    showStudy(hash, { scroll: true, hash: false });
+    if (!(studyNav && studyNav.show(hash, { scroll: true, hash: false }))) {
+      if (unsuccessfulNav) {
+        unsuccessfulNav.show(hash, { scroll: true, hash: false });
+      }
+    }
   }
 })();
 </script>

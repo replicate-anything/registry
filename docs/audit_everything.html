@@ -2175,11 +2175,8 @@ vertical-align: -.125em;
    
   <ul class="collapse">
   <li><a href="#portfolio-summary" id="toc-portfolio-summary" class="nav-link active" data-scroll-target="#portfolio-summary">Portfolio summary</a></li>
-  <li><a href="#studies" id="toc-studies" class="nav-link" data-scroll-target="#studies">Studies</a></li>
   <li><a href="#results-by-study" id="toc-results-by-study" class="nav-link" data-scroll-target="#results-by-study">Results by study</a></li>
-  <li><a href="#timed-out-jobs" id="toc-timed-out-jobs" class="nav-link" data-scroll-target="#timed-out-jobs">Timed-out jobs</a></li>
-  <li><a href="#failed-runs" id="toc-failed-runs" class="nav-link" data-scroll-target="#failed-runs">Failed runs</a></li>
-  <li><a href="#skipped-runs" id="toc-skipped-runs" class="nav-link" data-scroll-target="#skipped-runs">Skipped runs</a></li>
+  <li><a href="#unsuccessful-audits" id="toc-unsuccessful-audits" class="nav-link" data-scroll-target="#unsuccessful-audits">Unsuccessful audits</a></li>
   </ul>
 </nav>
 </div>
@@ -2228,7 +2225,8 @@ flex-wrap: wrap;
 gap: 0.4rem;
 align-items: center;
 }
-button.study-pill {
+button.study-pill,
+button.unsuccessful-pill {
 appearance: none;
 border: 1px solid #2c3e50;
 background: #fff;
@@ -2239,10 +2237,12 @@ font-size: 0.82rem;
 line-height: 1.35;
 cursor: pointer;
 }
-button.study-pill:hover {
+button.study-pill:hover,
+button.unsuccessful-pill:hover {
 background: #ecf0f1;
 }
-button.study-pill.is-active {
+button.study-pill.is-active,
+button.unsuccessful-pill.is-active {
 background: #2c3e50;
 color: #fff;
 }
@@ -2259,13 +2259,29 @@ color: #fff;
 .study-nav-note {
 margin-bottom: 0.75rem;
 }
-.study-detail-empty {
+.study-detail-empty,
+.unsuccessful-detail-empty {
 color: #555;
 }
 body.study-nav-ready .study-detail {
 display: none;
 }
 body.study-nav-ready .study-detail.is-open {
+display: block;
+}
+.unsuccessful-pills-wrap {
+margin: 0.75rem 0 1rem;
+}
+.unsuccessful-pills {
+display: flex;
+flex-wrap: wrap;
+gap: 0.4rem;
+align-items: center;
+}
+body.unsuccessful-nav-ready .unsuccessful-detail {
+display: none;
+}
+body.unsuccessful-nav-ready .unsuccessful-detail.is-open {
 display: block;
 }
 </style>
@@ -2348,65 +2364,7 @@ Substantive failed
 </tbody>
 </table>
 <p><strong>Pass rate (excluding skipped):</strong> 94.3%</p>
-</section>
-<section id="studies" class="level2">
-<h2 class="anchored" data-anchor-id="studies">Studies</h2>
-<p>The pills list studies in the same order as the registry cover, by first-author last name. Select a study to open its audit detail. Other studies stay hidden until selected. A red outline marks a study with a failed or timed-out job. An amber outline marks a study whose remaining jobs succeeded but that also has skipped steps.</p>
-<div class="study-pills-wrap">
-<div class="study-pills" role="tablist" aria-label="Studies">
-<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-91-5-1369" title="The Colonial Origins of Comparative Development" aria-controls="study-10-1257-aer-91-5-1369" aria-selected="false">
-Acemoglu et al. (2001)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1596-1813-9450-10626" title="Migration, Families, and Counterfactual Families" aria-controls="study-10-1596-1813-9450-10626" aria-selected="false">
-Bertoli et al. (2023)
-</button>
-<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1017-s0003055422000284" title="Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia" aria-controls="study-10-1017-s0003055422000284" aria-selected="false">
-Blair et al. (2022)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-pan-2016-6" title="Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments" aria-controls="study-10-1017-pan-2016-6" aria-selected="false">
-Coppock et al. (2017)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1561-100-00016112" title="The Long-lasting Effects of Newspaper Op-Eds on Public Opinion" aria-controls="study-10-1561-100-00016112" aria-selected="false">
-Coppock et al. (2018)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1177-00491241211036161" title="Bounding Causes of Effects With Mediators" aria-controls="study-10-1177-00491241211036161" aria-selected="false">
-Dawid et al. (2022)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055403000534" title="Ethnicity, Insurgency, and Civil War" aria-controls="study-10-1017-s0003055403000534" aria-selected="false">
-James D. Fearon, David D. Laitin (2003)
-</button>
-<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-20240673" title="Ideological Alignment and Evidence-Based Policy Adoption" aria-controls="study-10-1257-aer-20240673" aria-selected="false">
-García-Hombrados et al. (2026)
-</button>
-<button type="button" class="study-pill study-pill-skip" role="tab" data-study-target="study-10-1371-journal-pone-0278337" title="Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany" aria-controls="study-10-1371-journal-pone-0278337" aria-selected="false">
-Geissler et al. (2022)
-</button>
-<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-20250166" title="A Welfare Analysis of Policies Impacting Climate Change" aria-controls="study-10-1257-aer-20250166" aria-selected="false">
-Hahn et al. (2026)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055426101749" title="Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China" aria-controls="study-10-1017-s0003055426101749" aria-selected="false">
-Junyan Jiang, Songpo Yang (2026)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055421001143" title="Sovereignty, Substance, and Public Support for European Courts&#39; Human Rights Rulings" aria-controls="study-10-1017-s0003055421001143" aria-selected="false">
-Madsen et al. (2021)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1073-pnas-2618942123" title="Digital literacy alters engagement with emotionally manipulative political content on social media" aria-controls="study-10-1073-pnas-2618942123" aria-selected="false">
-Pedersen et al. (2026)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-rep-template" title="Minimal folder-backed template study" aria-controls="study-rep-template" aria-selected="false">
-ReplicateEverything Team (2026a)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-rep-10-1017-s0003055403000534-alt-1" title="Minimal reanalysis template repo" aria-controls="study-rep-10-1017-s0003055403000534-alt-1" aria-selected="false">
-ReplicateEverything Team (2026b)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1038-s41591-021-01454-y" title="COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries" aria-controls="study-10-1038-s41591-021-01454-y" aria-selected="false">
-Solís Arce et al. (2021)
-</button>
-<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055426101622" title="Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs" aria-controls="study-10-1017-s0003055426101622" aria-selected="false">
-Velez et al. (2026)
-</button>
-</div>
-</div>
+<p>The table below lists each study. Rows follow the registry cover, by first-author last name. Columns record the last check, the number of jobs, and the counts that succeeded, failed, timed out, or were skipped.</p>
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr>
@@ -2830,7 +2788,62 @@ Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beli
 </section>
 <section id="results-by-study" class="level2">
 <h2 class="anchored" data-anchor-id="results-by-study">Results by study</h2>
-<p>Select a study from the pills above to open its job table. The default view keeps the portfolio summary and the study list in place.</p>
+<p>The pills list studies in the same order as the registry cover, by first-author last name. Select a pill to open that study’s job table. Other studies stay hidden. A red outline marks a study with a failed or timed-out job. An amber outline marks a study whose remaining jobs succeeded and that also has skipped steps.</p>
+<div class="study-pills-wrap">
+<div class="study-pills" role="tablist" aria-label="Studies">
+<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-91-5-1369" title="The Colonial Origins of Comparative Development" aria-controls="study-10-1257-aer-91-5-1369" aria-selected="false">
+Acemoglu et al. (2001)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1596-1813-9450-10626" title="Migration, Families, and Counterfactual Families" aria-controls="study-10-1596-1813-9450-10626" aria-selected="false">
+Bertoli et al. (2023)
+</button>
+<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1017-s0003055422000284" title="Preventing Rebel Resurgence after Civil War: A Field Experiment in Security and Justice Provision in Rural Colombia" aria-controls="study-10-1017-s0003055422000284" aria-selected="false">
+Blair et al. (2022)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-pan-2016-6" title="Combining Double Sampling and Bounds to Address Nonignorable Missing Outcomes in Randomized Experiments" aria-controls="study-10-1017-pan-2016-6" aria-selected="false">
+Coppock et al. (2017)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1561-100-00016112" title="The Long-lasting Effects of Newspaper Op-Eds on Public Opinion" aria-controls="study-10-1561-100-00016112" aria-selected="false">
+Coppock et al. (2018)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1177-00491241211036161" title="Bounding Causes of Effects With Mediators" aria-controls="study-10-1177-00491241211036161" aria-selected="false">
+Dawid et al. (2022)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055403000534" title="Ethnicity, Insurgency, and Civil War" aria-controls="study-10-1017-s0003055403000534" aria-selected="false">
+James D. Fearon, David D. Laitin (2003)
+</button>
+<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-20240673" title="Ideological Alignment and Evidence-Based Policy Adoption" aria-controls="study-10-1257-aer-20240673" aria-selected="false">
+García-Hombrados et al. (2026)
+</button>
+<button type="button" class="study-pill study-pill-skip" role="tab" data-study-target="study-10-1371-journal-pone-0278337" title="Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany" aria-controls="study-10-1371-journal-pone-0278337" aria-selected="false">
+Geissler et al. (2022)
+</button>
+<button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-20250166" title="A Welfare Analysis of Policies Impacting Climate Change" aria-controls="study-10-1257-aer-20250166" aria-selected="false">
+Hahn et al. (2026)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055426101749" title="Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China" aria-controls="study-10-1017-s0003055426101749" aria-selected="false">
+Junyan Jiang, Songpo Yang (2026)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055421001143" title="Sovereignty, Substance, and Public Support for European Courts&#39; Human Rights Rulings" aria-controls="study-10-1017-s0003055421001143" aria-selected="false">
+Madsen et al. (2021)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1073-pnas-2618942123" title="Digital literacy alters engagement with emotionally manipulative political content on social media" aria-controls="study-10-1073-pnas-2618942123" aria-selected="false">
+Pedersen et al. (2026)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-rep-template" title="Minimal folder-backed template study" aria-controls="study-rep-template" aria-selected="false">
+ReplicateEverything Team (2026a)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-rep-10-1017-s0003055403000534-alt-1" title="Minimal reanalysis template repo" aria-controls="study-rep-10-1017-s0003055403000534-alt-1" aria-selected="false">
+ReplicateEverything Team (2026b)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1038-s41591-021-01454-y" title="COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries" aria-controls="study-10-1038-s41591-021-01454-y" aria-selected="false">
+Solís Arce et al. (2021)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055426101622" title="Beyond Belief Change: The Persuasive Returns of Targeting Attitude-Relevant Beliefs" aria-controls="study-10-1017-s0003055426101622" aria-selected="false">
+Velez et al. (2026)
+</button>
+</div>
+</div>
 <p id="study-detail-empty" class="study-detail-empty">
 No study is selected. Choose a pill to open one study at a time.
 </p>
@@ -9034,8 +9047,26 @@ TRUE
 </table>
 </div>
 </section>
-<section id="timed-out-jobs" class="level2">
-<h2 class="anchored" data-anchor-id="timed-out-jobs">Timed-out jobs</h2>
+<section id="unsuccessful-audits" class="level2">
+<h2 class="anchored" data-anchor-id="unsuccessful-audits">Unsuccessful audits</h2>
+<p>The pills list unsuccessful jobs by kind: timed out, failed, and skipped. Select a pill to open that table. Other unsuccessful tables stay hidden.</p>
+<div class="unsuccessful-pills-wrap">
+<div class="unsuccessful-pills" role="tablist" aria-label="Unsuccessful audits">
+<button type="button" class="unsuccessful-pill" role="tab" data-unsuccessful-target="unsuccessful-timed-out" aria-controls="unsuccessful-timed-out" aria-selected="false">
+Timed out
+</button>
+<button type="button" class="unsuccessful-pill" role="tab" data-unsuccessful-target="unsuccessful-failed" aria-controls="unsuccessful-failed" aria-selected="false">
+Failed
+</button>
+<button type="button" class="unsuccessful-pill" role="tab" data-unsuccessful-target="unsuccessful-skipped" aria-controls="unsuccessful-skipped" aria-selected="false">
+Skipped
+</button>
+</div>
+</div>
+<p id="unsuccessful-detail-empty" class="unsuccessful-detail-empty">
+No unsuccessful table is selected. Choose a pill to open one table at a time.
+</p>
+<div id="unsuccessful-timed-out" class="unsuccessful-detail" role="tabpanel">
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr>
@@ -9295,9 +9326,8 @@ Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call 
 </tr>
 </tbody>
 </table>
-</section>
-<section id="failed-runs" class="level2">
-<h2 class="anchored" data-anchor-id="failed-runs">Failed runs</h2>
+</div>
+<div id="unsuccessful-failed" class="unsuccessful-detail" role="tabpanel">
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr>
@@ -9623,9 +9653,8 @@ Timed out after 1200 seconds (audit cap; timeout_seconds: 1200) | ! Native call 
 </tr>
 </tbody>
 </table>
-</section>
-<section id="skipped-runs" class="level2">
-<h2 class="anchored" data-anchor-id="skipped-runs">Skipped runs</h2>
+</div>
+<div id="unsuccessful-skipped" class="unsuccessful-detail" role="tabpanel">
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr>
@@ -9683,80 +9712,112 @@ Build wave 4 conjoint and wave 2 survey data not available because of missing da
 </tr>
 </tbody>
 </table>
+</div>
 <script>
 (function () {
-  var details = Array.prototype.slice.call(document.querySelectorAll(".study-detail"));
-  if (!details.length) {
-    return;
-  }
-  document.body.classList.add("study-nav-ready");
-
-  function setEmptyVisible(visible) {
-    var empty = document.getElementById("study-detail-empty");
-    if (empty) {
-      empty.hidden = !visible;
+  function setHash(id) {
+    if (history.replaceState) {
+      history.replaceState(null, "", "#" + id);
+    } else {
+      location.hash = id;
     }
   }
 
-  function hideAll() {
-    details.forEach(function (el) {
-      el.classList.remove("is-open");
-      el.hidden = true;
-    });
-    Array.prototype.forEach.call(document.querySelectorAll(".study-pill"), function (btn) {
-      btn.classList.remove("is-active");
-      btn.setAttribute("aria-selected", "false");
-    });
-    setEmptyVisible(true);
-  }
+  function bindPills(opts) {
+    var details = Array.prototype.slice.call(document.querySelectorAll(opts.detailSelector));
+    if (!details.length) {
+      return null;
+    }
+    document.body.classList.add(opts.readyClass);
 
-  function showStudy(id, opts) {
-    opts = opts || {};
-    var target = document.getElementById(id);
-    if (!target || !target.classList.contains("study-detail")) {
-      return;
-    }
-    hideAll();
-    target.hidden = false;
-    target.classList.add("is-open");
-    Array.prototype.forEach.call(
-      document.querySelectorAll('.study-pill[data-study-target="' + id + '"]'),
-      function (btn) {
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-      }
-    );
-    setEmptyVisible(false);
-    if (opts.scroll) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    if (opts.hash) {
-      if (history.replaceState) {
-        history.replaceState(null, "", "#" + id);
-      } else {
-        location.hash = id;
+    function setEmptyVisible(visible) {
+      var empty = document.getElementById(opts.emptyId);
+      if (empty) {
+        empty.hidden = !visible;
       }
     }
-  }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".study-pill"), function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-study-target");
-      if (btn.classList.contains("is-active")) {
-        hideAll();
-        if (history.replaceState) {
-          history.replaceState(null, "", "#studies");
+    function hideAll() {
+      details.forEach(function (el) {
+        el.classList.remove("is-open");
+        el.hidden = true;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(opts.pillSelector), function (btn) {
+        btn.classList.remove("is-active");
+        btn.setAttribute("aria-selected", "false");
+      });
+      setEmptyVisible(true);
+    }
+
+    function show(id, showOpts) {
+      showOpts = showOpts || {};
+      var target = document.getElementById(id);
+      if (!target || !target.classList.contains(opts.detailClass)) {
+        return false;
+      }
+      hideAll();
+      target.hidden = false;
+      target.classList.add("is-open");
+      Array.prototype.forEach.call(
+        document.querySelectorAll(opts.pillSelector + "[" + opts.targetAttr + '="' + id + '"]'),
+        function (btn) {
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-selected", "true");
         }
-        return;
+      );
+      setEmptyVisible(false);
+      if (showOpts.scroll) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      showStudy(id, { scroll: true, hash: true });
+      if (showOpts.hash) {
+        setHash(id);
+      }
+      return true;
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(opts.pillSelector), function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute(opts.targetAttr);
+        if (btn.classList.contains("is-active")) {
+          hideAll();
+          setHash(opts.sectionHash);
+          return;
+        }
+        show(id, { scroll: true, hash: true });
+      });
     });
+
+    hideAll();
+    return { show: show, hideAll: hideAll };
+  }
+
+  var studyNav = bindPills({
+    detailSelector: ".study-detail",
+    detailClass: "study-detail",
+    pillSelector: ".study-pill",
+    targetAttr: "data-study-target",
+    emptyId: "study-detail-empty",
+    readyClass: "study-nav-ready",
+    sectionHash: "results-by-study"
   });
 
-  hideAll();
+  var unsuccessfulNav = bindPills({
+    detailSelector: ".unsuccessful-detail",
+    detailClass: "unsuccessful-detail",
+    pillSelector: ".unsuccessful-pill",
+    targetAttr: "data-unsuccessful-target",
+    emptyId: "unsuccessful-detail-empty",
+    readyClass: "unsuccessful-nav-ready",
+    sectionHash: "unsuccessful-audits"
+  });
+
   var hash = (location.hash || "").replace(/^#/, "");
   if (hash) {
-    showStudy(hash, { scroll: true, hash: false });
+    if (!(studyNav && studyNav.show(hash, { scroll: true, hash: false }))) {
+      if (unsuccessfulNav) {
+        unsuccessfulNav.show(hash, { scroll: true, hash: false });
+      }
+    }
   }
 })();
 </script>
