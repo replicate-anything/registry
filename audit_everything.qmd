@@ -300,78 +300,12 @@ html_escape <- function(x) {
   x
 }
 
-parse_bib_authors <- function(authors) {
-  if (is.null(authors)) {
-    return(character())
-  }
-  if (length(authors) > 1L) {
-    authors <- paste(as.character(authors), collapse = " and ")
-  }
-  raw <- trimws(as.character(authors[[1]] %||% ""))
-  raw <- sub("^\\{(.*)\\}$", "\\1", raw)
-  if (!nzchar(raw) || identical(raw, "NA")) {
-    return(character())
-  }
-  if (grepl("\\sand\\s", raw, ignore.case = TRUE)) {
-    parts <- trimws(unlist(strsplit(raw, "(?i)\\s+and\\s+", perl = TRUE)))
-    parts <- sub("^\\{(.*)\\}$", "\\1", parts)
-    return(parts[nzchar(parts)])
-  }
-  raw
-}
-
 first_author_family_local <- function(authors) {
   fam <- tryCatch(
     replicateEverything:::first_author_family(authors),
     error = function(e) ""
   )
-  if (nzchar(fam %||% "")) {
-    return(fam)
-  }
-  parts <- parse_bib_authors(authors)
-  if (length(parts) == 0L) {
-    return("")
-  }
-  lead <- parts[[1]]
-  if (grepl(",", lead, fixed = TRUE)) {
-    return(trimws(sub(",.*$", "", lead)))
-  }
-  lead
-}
-
-readable_authors <- function(authors) {
-  parts <- parse_bib_authors(authors)
-  if (length(parts) == 0L) {
-    return(character())
-  }
-  vapply(parts, function(name) {
-    name <- trimws(name)
-    if (!grepl(",", name, fixed = TRUE)) {
-      return(name)
-    }
-    family <- trimws(sub(",.*$", "", name))
-    given <- trimws(sub("^[^,]+,\\s*", "", name))
-    if (!nzchar(given)) family else paste(given, family)
-  }, character(1))
-}
-
-author_family_local <- function(name) {
-  name <- trimws(as.character(name %||% ""))
-  name <- sub("^\\{(.*)\\}$", "\\1", name)
-  if (!nzchar(name)) {
-    return("")
-  }
-  fam <- tryCatch(
-    replicateEverything:::first_author_surname(name),
-    error = function(e) ""
-  )
-  if (nzchar(fam %||% "") && !identical(fam, "Unknown")) {
-    return(fam)
-  }
-  if (grepl(",", name, fixed = TRUE)) {
-    return(trimws(sub(",.*$", "", name)))
-  }
-  name
+  fam %||% ""
 }
 
 short_author_label <- function(authors) {
@@ -380,27 +314,9 @@ short_author_label <- function(authors) {
     error = function(e) ""
   )
   if (nzchar(pkg_label %||% "") && !identical(pkg_label, "Unknown")) {
-    return(sub(" et al$", " et al.", pkg_label))
+    return(pkg_label)
   }
-  parts <- parse_bib_authors(authors)
-  if (length(parts) == 0L) {
-    return("")
-  }
-  if (length(parts) == 1L && !grepl(",", parts[[1]], fixed = TRUE)) {
-    return(parts[[1]])
-  }
-  families <- vapply(parts, author_family_local, character(1))
-  families <- families[nzchar(families)]
-  if (length(families) == 0L) {
-    return("")
-  }
-  if (length(families) == 1L) {
-    return(families[[1]])
-  }
-  if (length(families) == 2L) {
-    return(paste(families, collapse = " and "))
-  }
-  paste0(families[[1]], " et al.")
+  ""
 }
 
 study_pill_label <- function(authors, year, title) {

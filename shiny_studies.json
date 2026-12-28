@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T10:42:50Z",
+  "generated_at": "2026-12-28T11:09:08Z",
   "schema_version": 3,
-  "n": 18,
+  "n": 19,
   "studies": [
     {
       "folder": "10.1257_aer.91.5.1369",
@@ -524,6 +524,59 @@
       "maintainer_email": "macartan.humphreys@wzb.eu"
     },
     {
+      "folder": "10.1017_s0003055406062289",
+      "handle": "10.1017_s0003055406062289",
+      "doi": "10.1017/s0003055406062289",
+      "key": "10.1017/s0003055406062289",
+      "title": "Handling and Manhandling Civilians in Civil War",
+      "authors": "Humphreys, Macartan and Weinstein, Jeremy M.",
+      "year": "2006",
+      "journal": "American Political Science Review",
+      "citation_label": "Humphreys and Weinstein (2006) \"Handling and Manhandling Civilians in Civil War\"",
+      "collections": [
+        "APSR"
+      ],
+      "languages": [
+        "stata",
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": true,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 1.51,
+        "timed_out": false,
+        "runtime_label": "1.5s"
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/handling-and-manhandling-civilians-in-civil-war/4981647EDFE411635EB2086C4A851BFA",
+      "repo": "replicate-anything/rep-10.1017-S0003055406062289",
+      "study_url": "https://github.com/replicate-anything/rep-10.1017-S0003055406062289",
+      "source_repository": "https://macartan.github.io/code/apsr2006/",
+      "source_repository_kind": "personal",
+      "source_repositories": [
+        "https://macartan.github.io/code/apsr2006/",
+        "https://macartan.github.io/projects/sierra-leone-excombatants/"
+      ],
+      "source_repository_kinds": {
+        "https://macartan.github.io/code/apsr2006/": "personal",
+        "https://macartan.github.io/projects/sierra-leone-excombatants/": "personal"
+      },
+      "maintainer_name": "Macartan Humphreys",
+      "maintainer_email": "macartan.humphreys@wzb.eu"
+    },
+    {
       "folder": "10.1177_0022002707302790",
       "handle": "10.1177_0022002707302790",
       "doi": "10.1177/0022002707302790",
@@ -553,9 +606,9 @@
         "audited": true,
         "passed": true,
         "ground_truth": true,
-        "seconds": 6.17,
+        "seconds": 2.23,
         "timed_out": false,
-        "runtime_label": "6.2s"
+        "runtime_label": "2.2s"
       },
       "related_upstream": [],
       "related_downstream": [],
@@ -980,6 +1033,10 @@
         "label": "Hahn et al (2026) A Welfare..."
       },
       {
+        "value": "10.1017/s0003055406062289",
+        "label": "Humphreys and Weinstein (2006) Handling and..."
+      },
+      {
         "value": "10.1177/0022002707302790",
         "label": "Humphreys and Weinstein (2007) Demobilization..."
       },
@@ -1035,7 +1092,7 @@
       },
       {
         "value": "M",
-        "label": "M"
+        "label": "Macartan Humphreys papers"
       },
       {
         "value": "PED",

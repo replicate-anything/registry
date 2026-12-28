@@ -1,0 +1,30 @@
+# Lightweight registry stub for a folder-backed study.
+# Generated from study replication.yml by sync_study_to_registry().
+# Registry folder: 10.1017_s0003055406062289
+
+paper:
+  doi: https://doi.org/10.1017/S0003055406062289
+  title: Handling and Manhandling Civilians in Civil War
+  journal: American Political Science Review
+  year: 2006
+  author: Humphreys, Macartan and Weinstein, Jeremy M.
+  abstract: |
+    Quasi-unit analysis of civilian abuse by fighting factions in Sierra Leone. Stata prep of the posted runrun.do materials, with R estimation of the published tables and figures.
+  article_url: https://www.cambridge.org/core/journals/american-political-science-review/article/abs/handling-and-manhandling-civilians-in-civil-war/4981647EDFE411635EB2086C4A851BFA
+  source_repository:
+  - https://macartan.github.io/code/apsr2006/
+  - https://macartan.github.io/projects/sierra-leone-excombatants/
+  materials: folder
+  study_repo: replicate-anything/rep-10.1017-S0003055406062289
+  study_ref: main
+  study_folder: rep-10.1017-S0003055406062289
+repo: replicate-anything/rep-10.1017-S0003055406062289
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+collections:
+- APSR
+languages:
+- stata
+- r
+
