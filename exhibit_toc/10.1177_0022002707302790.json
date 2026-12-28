@@ -1,0 +1,179 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-28T00:47:57Z",
+  "doi": "10.1177/0022002707302790",
+  "folder": "10.1177_0022002707302790",
+  "sidebar": {
+    "Tables": "Tables",
+    "Appendix": "Appendix",
+    "Steps": "Steps"
+  },
+  "steps": [
+    {
+      "id": "analysis_data",
+      "type": "transform",
+      "label": "Analysis dataset",
+      "description": "Recode outcomes, treatments, and covariates from JCRDATA.dta",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/analysis_data.rds"
+      ],
+      "code": "code/analysis_data.R"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Measures of reintegration",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "code/tab_2.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 3.79,
+      "timed_out": false,
+      "runtime_label": "3.8s"
+    },
+    {
+      "id": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Correlation matrix of measures of reintegration",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html"
+      ],
+      "code": "code/tab_3.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 6.17,
+      "timed_out": false,
+      "runtime_label": "6.2s"
+    },
+    {
+      "id": "tab_4",
+      "type": "table",
+      "label": "Table 4",
+      "description": "Nonprogram determinants of reintegration success",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_4.html"
+      ],
+      "code": "code/tab_4.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 2.75,
+      "timed_out": false,
+      "runtime_label": "2.8s"
+    },
+    {
+      "id": "tab_5",
+      "type": "table",
+      "label": "Table 5",
+      "description": "Impact of DDR program on reintegration",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_5.html"
+      ],
+      "code": "code/tab_5.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 3.22,
+      "timed_out": false,
+      "runtime_label": "3.2s"
+    },
+    {
+      "id": "tab_6",
+      "type": "table",
+      "label": "Table 6",
+      "description": "Impact of DDR program on reintegration by type",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_6.html"
+      ],
+      "code": "code/tab_6.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 3.72,
+      "timed_out": false,
+      "runtime_label": "3.7s"
+    },
+    {
+      "id": "tab_7",
+      "type": "table",
+      "label": "Table 7",
+      "description": "Spillover effects",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_7.html"
+      ],
+      "code": "code/tab_7.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 2.32,
+      "timed_out": false,
+      "runtime_label": "2.3s"
+    },
+    {
+      "id": "tab_8",
+      "type": "table",
+      "label": "Table 8",
+      "description": "Selection into the DDR program",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_8.html"
+      ],
+      "code": "code/tab_8.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 4.94,
+      "timed_out": false,
+      "runtime_label": "4.9s"
+    },
+    {
+      "id": "tab_a",
+      "type": "table",
+      "label": "Appendix",
+      "description": "Summary statistics for independent variables",
+      "family": "Appendix",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_a.html"
+      ],
+      "code": "code/tab_a.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 0.43,
+      "timed_out": false,
+      "runtime_label": "0.4s"
+    }
+  ]
+}

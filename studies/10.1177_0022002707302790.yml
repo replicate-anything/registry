@@ -1,0 +1,29 @@
+# Lightweight registry stub for a folder-backed study.
+# Generated from study replication.yml by sync_study_to_registry().
+# Registry folder: 10.1177_0022002707302790
+
+paper:
+  doi: https://doi.org/10.1177/0022002707302790
+  title: Demobilization and Reintegration
+  journal: Journal of Conflict Resolution
+  year: 2007
+  author: Humphreys, Macartan and Weinstein, Jeremy M.
+  abstract: |
+    Individual-level analysis of demobilization and reintegration among 1,043 ex-combatants in Sierra Leone. R translation of the authors' Stata replication materials.
+  article_url: https://journals.sagepub.com/doi/10.1177/0022002707302790
+  source_repository:
+  - https://macartan.github.io/code/jcr2007/
+  - http://www.columbia.edu/~mh2245/papers1/jcr2007
+  materials: folder
+  study_repo: replicate-anything/rep-10.1177-0022002707302790
+  study_ref: main
+  study_folder: rep-10.1177-0022002707302790
+repo: replicate-anything/rep-10.1177-0022002707302790
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+collections:
+- IPI
+languages:
+- r
+

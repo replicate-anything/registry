@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-21T10:11:37Z",
+  "generated_at": "2026-12-28T00:51:06Z",
   "schema_version": 3,
-  "n": 17,
+  "n": 18,
   "studies": [
     {
       "folder": "10.1257_aer.91.5.1369",
@@ -524,6 +524,58 @@
       "maintainer_email": "macartan.humphreys@wzb.eu"
     },
     {
+      "folder": "10.1177_0022002707302790",
+      "handle": "10.1177_0022002707302790",
+      "doi": "10.1177/0022002707302790",
+      "key": "10.1177/0022002707302790",
+      "title": "Demobilization and Reintegration",
+      "authors": "Humphreys, Macartan and Weinstein, Jeremy M.",
+      "year": "2007",
+      "journal": "Journal of Conflict Resolution",
+      "citation_label": "Humphreys and Weinstein (2007) \"Demobilization and Reintegration\"",
+      "collections": [
+        "IPI"
+      ],
+      "languages": [
+        "r"
+      ],
+      "engines": {
+        "r": true,
+        "stata": false,
+        "python": false,
+        "mathematica": false
+      },
+      "notes": {
+        "data_unavailable": false,
+        "missing_engine": false
+      },
+      "audit": {
+        "audited": true,
+        "passed": true,
+        "ground_truth": true,
+        "seconds": 6.17,
+        "timed_out": false,
+        "runtime_label": "6.2s"
+      },
+      "related_upstream": [],
+      "related_downstream": [],
+      "article_url": "https://journals.sagepub.com/doi/10.1177/0022002707302790",
+      "repo": "replicate-anything/rep-10.1177-0022002707302790",
+      "study_url": "https://github.com/replicate-anything/rep-10.1177-0022002707302790",
+      "source_repository": "https://macartan.github.io/code/jcr2007/",
+      "source_repository_kind": "personal",
+      "source_repositories": [
+        "https://macartan.github.io/code/jcr2007/",
+        "http://www.columbia.edu/~mh2245/papers1/jcr2007"
+      ],
+      "source_repository_kinds": {
+        "https://macartan.github.io/code/jcr2007/": "personal",
+        "http://www.columbia.edu/~mh2245/papers1/jcr2007": "personal"
+      },
+      "maintainer_name": "Macartan Humphreys",
+      "maintainer_email": "macartan.humphreys@wzb.eu"
+    },
+    {
       "folder": "10.1017_s0003055426101749",
       "handle": "10.1017_s0003055426101749",
       "doi": "10.1017/s0003055426101749",
@@ -925,6 +977,10 @@
       {
         "value": "10.1257/aer.20250166",
         "label": "Hahn et al (2026) A Welfare..."
+      },
+      {
+        "value": "10.1177/0022002707302790",
+        "label": "Humphreys and Weinstein (2007) Demobilization..."
       },
       {
         "value": "10.1017/s0003055426101749",

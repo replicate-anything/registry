@@ -2287,10 +2287,10 @@ display: block;
 </style>
 </div>
 <p>This is the user-facing registry health report. It is <strong>generated</strong> from saved audit jobs after each registry audit write (full or partial). Do not hand-edit the HTML. A stale report date compared with job <code>last_checked_at</code> means the recompile hook did not run.</p>
-<p>Runnable jobs stop at the cap recorded on each job. This portfolio includes jobs audited at 120s and later timeout reruns at 1200s. The tables below list Cap (s) for each job. Incomplete or unavailable steps are <strong>Skipped</strong>. Failures are recorded and the audit continues.</p>
-<p><strong>Started:</strong> 2026-12-20T20:32:43Z<br>
-<strong>Finished:</strong> 2026-12-21T09:07:45Z<br>
-<strong>Jobs last checked:</strong> 2026-12-21T09:07:45Z</p>
+<p>Runnable jobs stop at the cap recorded on each job. This portfolio includes jobs audited at 30s, 120s, and 1200s. The tables below list Cap (s) for each job. Incomplete or unavailable steps are <strong>Skipped</strong>. Failures are recorded and the audit continues.</p>
+<p><strong>Started:</strong> 2026-12-28T00:47:21Z<br>
+<strong>Finished:</strong> 2026-12-28T00:47:54Z<br>
+<strong>Jobs last checked:</strong> 2026-12-28T00:47:54Z</p>
 <section id="portfolio-summary" class="level2">
 <h2 class="anchored" data-anchor-id="portfolio-summary">Portfolio summary</h2>
 <table class="caption-top table table-sm table-striped small">
@@ -2310,7 +2310,7 @@ Count
 Studies
 </td>
 <td style="text-align:right;">
-18
+19
 </td>
 </tr>
 <tr>
@@ -2318,7 +2318,7 @@ Studies
 Jobs
 </td>
 <td style="text-align:right;">
-176
+184
 </td>
 </tr>
 <tr>
@@ -2326,7 +2326,7 @@ Jobs
 Successful
 </td>
 <td style="text-align:right;">
-164
+172
 </td>
 </tr>
 <tr>
@@ -2363,7 +2363,7 @@ Substantive failed
 </tr>
 </tbody>
 </table>
-<p><strong>Pass rate (excluding skipped):</strong> 94.3%</p>
+<p><strong>Pass rate (excluding skipped):</strong> 94.5%</p>
 <p>The table below lists each study. Rows follow the registry cover, by first-author last name. Columns record the last check, the number of jobs, and the counts that succeeded, failed, timed out, or were skipped.</p>
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2624,6 +2624,29 @@ A Welfare Analysis of Policies Impacting Climate Change
 </tr>
 <tr>
 <td>
+Demobilization and Reintegration
+</td>
+<td>
+2026-12-28T00:47:54Z
+</td>
+<td>
+8
+</td>
+<td>
+8
+</td>
+<td>
+0
+</td>
+<td>
+0
+</td>
+<td>
+0
+</td>
+</tr>
+<tr>
+<td>
 Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China
 </td>
 <td>
@@ -2820,6 +2843,9 @@ Geissler et al. (2022)
 </button>
 <button type="button" class="study-pill study-pill-issue" role="tab" data-study-target="study-10-1257-aer-20250166" title="A Welfare Analysis of Policies Impacting Climate Change" aria-controls="study-10-1257-aer-20250166" aria-selected="false">
 Hahn et al. (2026)
+</button>
+<button type="button" class="study-pill" role="tab" data-study-target="study-10-1177-0022002707302790" title="Demobilization and Reintegration" aria-controls="study-10-1177-0022002707302790" aria-selected="false">
+Macartan Humphreys, Jeremy M. Weinstein (2007)
 </button>
 <button type="button" class="study-pill" role="tab" data-study-target="study-10-1017-s0003055426101749" title="Portraits of Power: Facial Appearance and the Tacit Domain of Political Selection in China" aria-controls="study-10-1017-s0003055426101749" aria-selected="false">
 Junyan Jiang, Songpo Yang (2026)
@@ -5917,6 +5943,297 @@ TRUE
 </td>
 <td>
 1200
+</td>
+<td>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="study-10-1177-0022002707302790" class="study-detail" role="tabpanel">
+<h3 class="anchored">
+Demobilization and Reintegration
+</h3>
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr>
+<th>
+Object
+</th>
+<th>
+ID
+</th>
+<th>
+Type
+</th>
+<th>
+Engine
+</th>
+<th>
+Status
+</th>
+<th>
+Run OK
+</th>
+<th>
+Substantive
+</th>
+<th>
+Seconds
+</th>
+<th>
+Cap (s)
+</th>
+<th>
+Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Table 2
+</td>
+<td>
+tab_2
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+3.79
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Table 3
+</td>
+<td>
+tab_3
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+6.17
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Table 4
+</td>
+<td>
+tab_4
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+2.75
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Table 5
+</td>
+<td>
+tab_5
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+3.22
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Table 6
+</td>
+<td>
+tab_6
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+3.72
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Table 7
+</td>
+<td>
+tab_7
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+2.32
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Table 8
+</td>
+<td>
+tab_8
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+4.94
+</td>
+<td>
+30
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Appendix
+</td>
+<td>
+tab_a
+</td>
+<td>
+table
+</td>
+<td>
+r
+</td>
+<td>
+OK
+</td>
+<td>
+TRUE
+</td>
+<td>
+TRUE
+</td>
+<td>
+0.43
+</td>
+<td>
+30
 </td>
 <td>
 </td>
