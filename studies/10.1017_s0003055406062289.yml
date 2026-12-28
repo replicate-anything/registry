@@ -24,6 +24,7 @@ maintainer:
   email: macartan.humphreys@wzb.eu
 collections:
 - APSR
+- M
 languages:
 - stata
 - r

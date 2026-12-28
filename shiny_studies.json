@@ -534,7 +534,8 @@
       "journal": "American Political Science Review",
       "citation_label": "Humphreys and Weinstein (2006) \"Handling and Manhandling Civilians in Civil War\"",
       "collections": [
-        "APSR"
+        "APSR",
+        "M"
       ],
       "languages": [
         "stata",
