@@ -22,7 +22,7 @@ maintainer:
   name: Macartan Humphreys
   email: macartan.humphreys@wzb.eu
 collections:
-- IPI
+- M
 languages:
 - r
 

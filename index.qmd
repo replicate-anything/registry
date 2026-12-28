@@ -161,22 +161,38 @@ format_authors <- function(authors) {
   paste(readable_authors(authors), collapse = ", ")
 }
 
-shorten_authors <- function(authors) {
-  parts <- parse_bib_authors(authors)
-  readable <- readable_authors(authors)
-  if (length(readable) == 0L) {
+author_family_from_name <- function(name) {
+  name <- trimws(as.character(name %||% ""))
+  name <- sub("^\\{(.*)\\}$", "\\1", name)
+  if (!nzchar(name)) {
     return("")
   }
-  full <- paste(readable, collapse = ", ")
-  if (length(parts) > 3L || nchar(full) > 40L) {
-    family <- first_author_family(authors)
-    if (!nzchar(family)) {
-      family <- readable[[1]]
-    }
-    paste0(family, " et al.")
-  } else {
-    full
+  if (grepl(",", name, fixed = TRUE)) {
+    return(trimws(sub(",.*$", "", name)))
   }
+  name
+}
+
+shorten_authors <- function(authors) {
+  parts <- parse_bib_authors(authors)
+  if (length(parts) == 0L) {
+    return("")
+  }
+  if (length(parts) == 1L && !grepl(",", parts[[1]], fixed = TRUE)) {
+    return(parts[[1]])
+  }
+  families <- vapply(parts, author_family_from_name, character(1))
+  families <- families[nzchar(families)]
+  if (length(families) == 0L) {
+    return("")
+  }
+  if (length(families) == 1L) {
+    return(families[[1]])
+  }
+  if (length(families) == 2L) {
+    return(paste(families, collapse = " and "))
+  }
+  paste0(families[[1]], " et al.")
 }
 
 authors_cell <- function(authors) {

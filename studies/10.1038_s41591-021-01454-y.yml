@@ -19,6 +19,7 @@ maintainer:
   email: macartan.humphreys@wzb.eu
 collections:
 - IPI
+- M
 languages:
 - r
 

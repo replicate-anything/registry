@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:51:06Z",
+  "generated_at": "2026-12-28T10:42:50Z",
   "schema_version": 3,
   "n": 18,
   "studies": [
@@ -269,7 +269,7 @@
       "journal": "Sociological Methods & Research",
       "citation_label": "Dawid et al (2022) \"Bounding Causes of Effects With Mediators\"",
       "collections": [
-        "IPI"
+        "M"
       ],
       "languages": [
         "r"
@@ -430,7 +430,7 @@
       "journal": "PLOS ONE",
       "citation_label": "Geissler et al (2022) \"Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany\"",
       "collections": [
-        "IPI"
+        "M"
       ],
       "languages": [
         "r"
@@ -534,7 +534,7 @@
       "journal": "Journal of Conflict Resolution",
       "citation_label": "Humphreys and Weinstein (2007) \"Demobilization and Reintegration\"",
       "collections": [
-        "IPI"
+        "M"
       ],
       "languages": [
         "r"
@@ -565,12 +565,10 @@
       "source_repository": "https://macartan.github.io/code/jcr2007/",
       "source_repository_kind": "personal",
       "source_repositories": [
-        "https://macartan.github.io/code/jcr2007/",
-        "http://www.columbia.edu/~mh2245/papers1/jcr2007"
+        "https://macartan.github.io/code/jcr2007/"
       ],
       "source_repository_kinds": {
-        "https://macartan.github.io/code/jcr2007/": "personal",
-        "http://www.columbia.edu/~mh2245/papers1/jcr2007": "personal"
+        "https://macartan.github.io/code/jcr2007/": "personal"
       },
       "maintainer_name": "Macartan Humphreys",
       "maintainer_email": "macartan.humphreys@wzb.eu"
@@ -688,7 +686,7 @@
       "journal": "Proceedings of the National Academy of Sciences",
       "citation_label": "Pedersen et al (2026) \"Digital literacy alters engagement with emotionally manipulative political content on social media\"",
       "collections": [
-        "IPI"
+        "M"
       ],
       "languages": [
         "r"
@@ -738,7 +736,7 @@
       "journal": "",
       "citation_label": "ReplicateEverything Team (2026a) \"Minimal folder-backed template study\"",
       "collections": [
-        "IPI"
+        "rE"
       ],
       "languages": [
         "r"
@@ -787,7 +785,9 @@
       "year": "2026b",
       "journal": "",
       "citation_label": "ReplicateEverything Team (2026b) \"Minimal reanalysis template repo\"",
-      "collections": [],
+      "collections": [
+        "rE"
+      ],
       "languages": [
         "r"
       ],
@@ -846,7 +846,8 @@
       "journal": "Nature Medicine",
       "citation_label": "Solís Arce et al (2021) \"COVID-19 vaccine acceptance and hesitancy in low- and middle-income countries\"",
       "collections": [
-        "IPI"
+        "IPI",
+        "M"
       ],
       "languages": [
         "r"
@@ -1033,8 +1034,16 @@
         "label": "IPI"
       },
       {
+        "value": "M",
+        "label": "M"
+      },
+      {
         "value": "PED",
         "label": "PED"
+      },
+      {
+        "value": "rE",
+        "label": "rE"
       },
       {
         "value": "World Bank",

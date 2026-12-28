@@ -13,7 +13,6 @@ paper:
   article_url: https://journals.sagepub.com/doi/10.1177/0022002707302790
   source_repository:
   - https://macartan.github.io/code/jcr2007/
-  - http://www.columbia.edu/~mh2245/papers1/jcr2007
   materials: folder
   study_repo: replicate-anything/rep-10.1177-0022002707302790
   study_ref: main
@@ -23,7 +22,7 @@ maintainer:
   name: Macartan Humphreys
   email: macartan.humphreys@wzb.eu
 collections:
-- IPI
+- M
 languages:
 - r
 
