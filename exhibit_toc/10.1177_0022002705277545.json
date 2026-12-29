@@ -1,0 +1,121 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-29T14:34:05Z",
+  "doi": "10.1177/0022002705277545",
+  "folder": "10.1177_0022002705277545",
+  "sidebar": {
+    "Tables": "Tables",
+    "Steps": "Steps"
+  },
+  "steps": [
+    {
+      "id": "analysis_data",
+      "type": "transform",
+      "label": "Analysis dataset",
+      "description": "Read MH8JCR05.dta and recode pooled conflict termination",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/analysis_data.rds"
+      ],
+      "code": "code/analysis_data.R"
+    },
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Differential effects of oil, diamonds, and agriculture in Africa",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tab_1.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.22,
+      "timed_out": false,
+      "runtime_label": "0.2s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Differential effects of oil, diamonds, and agriculture, global sample",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "code/tab_2.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.48,
+      "timed_out": false,
+      "runtime_label": "0.5s"
+    },
+    {
+      "id": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Resource effects interacted with three measures of state strength",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html"
+      ],
+      "code": "code/tab_3.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.62,
+      "timed_out": false,
+      "runtime_label": "0.6s"
+    },
+    {
+      "id": "tab_4",
+      "type": "table",
+      "label": "Table 4",
+      "description": "Conflict duration with victory and negotiation channels",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_4.html"
+      ],
+      "code": "code/tab_4.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.55,
+      "timed_out": false,
+      "runtime_label": "0.6s"
+    },
+    {
+      "id": "tab_5",
+      "type": "table",
+      "label": "Table 5",
+      "description": "Descriptions and summary statistics for key variables",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_5.html"
+      ],
+      "code": "code/tab_5.R",
+      "build_ok": true,
+      "verified": null,
+      "runtime_seconds": 0.14,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    }
+  ]
+}

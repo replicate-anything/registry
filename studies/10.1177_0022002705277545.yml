@@ -1,0 +1,27 @@
+# Lightweight registry stub for a folder-backed study.
+# Generated from study replication.yml by sync_study_to_registry().
+# Registry folder: 10.1177_0022002705277545
+
+paper:
+  doi: https://doi.org/10.1177/0022002705277545
+  title: Natural Resources, Conflict, and Conflict Resolution
+  journal: Journal of Conflict Resolution
+  year: 2005
+  author: Humphreys, Macartan
+  abstract: |
+    Country-year analysis of natural resources and civil war onset and duration. R translation of the author's Stata replication materials for Tables 1-5.
+  article_url: https://journals.sagepub.com/doi/10.1177/0022002705277545
+  source_repository: https://doi.org/10.1177/0022002705277545
+  materials: folder
+  study_repo: replicate-anything/rep-10.1177-0022002705277545
+  study_ref: main
+  study_folder: rep-10.1177-0022002705277545
+repo: replicate-anything/rep-10.1177-0022002705277545
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+collections:
+- M
+languages:
+- r
+
