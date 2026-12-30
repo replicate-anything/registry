@@ -907,6 +907,93 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
 }
 ```
 
+## Coefficient checks
+
+The table lists audited numbers that differ from the printed paper after rounding, or that move past the recorded tolerance. Default pass remains printed digits or recorded slack. A printed-digit mismatch can still pass when the recorded slack covers the gap; a gap inside printed rounding can still fail if it exceeds that slack.
+
+```{r coefficient-checks}
+#| echo: false
+#| results: asis
+coef_audits <- tryCatch(
+  replicateEverything:::read_registry_coef_audits(registry_root),
+  error = function(e) NULL
+)
+if (is.null(coef_audits) || !is.data.frame(coef_audits) || nrow(coef_audits) == 0) {
+  cat("_No coefficient-audit reports are saved yet._\n")
+} else {
+  as_audit_flag <- function(x) {
+    if (is.null(x)) {
+      return(logical(0))
+    }
+    if (is.logical(x)) {
+      return(x)
+    }
+    y <- toupper(trimws(as.character(x)))
+    out <- rep(NA, length(y))
+    out[y %in% c("TRUE", "T", "1", "YES")] <- TRUE
+    out[y %in% c("FALSE", "F", "0", "NO")] <- FALSE
+    out
+  }
+  printed <- if ("printed_match" %in% names(coef_audits)) {
+    as_audit_flag(coef_audits$printed_match)
+  } else {
+    rep(NA, nrow(coef_audits))
+  }
+  within <- if ("within_tolerance" %in% names(coef_audits)) {
+    as_audit_flag(coef_audits$within_tolerance)
+  } else {
+    rep(NA, nrow(coef_audits))
+  }
+  coef_audits$printed_match <- printed
+  coef_audits$within_tolerance <- within
+  flag <- !(printed %in% TRUE) | (!(within %in% TRUE) & !is.na(within))
+  flagged <- coef_audits[flag %in% TRUE, , drop = FALSE]
+  cat(sprintf(
+    "<p>%s audited claim(s); %s printed-digit deviation(s); %s deviation(s) past recorded tolerance.</p>\n",
+    nrow(coef_audits),
+    sum(!(printed %in% TRUE), na.rm = TRUE),
+    sum(!(within %in% TRUE) & !is.na(within), na.rm = TRUE)
+  ))
+  if (nrow(flagged) == 0) {
+    cat("<p>Every saved claim matches the printed digits and the recorded tolerance.</p>\n")
+  } else {
+    titles <- if (!is.null(jobs) && is.data.frame(jobs) && nrow(jobs) &&
+                  all(c("folder", "title") %in% names(jobs))) {
+      stats::setNames(as.character(jobs$title), as.character(jobs$folder))
+    } else {
+      character(0)
+    }
+    study <- if ("folder" %in% names(flagged) && length(titles)) {
+      unname(titles[as.character(flagged$folder)])
+    } else {
+      rep("", nrow(flagged))
+    }
+    study[is.na(study) | !nzchar(study)] <- as.character(flagged$folder[is.na(study) | !nzchar(study)])
+    show <- data.frame(
+      Study = study,
+      Exhibit = if ("exhibit" %in% names(flagged)) flagged$exhibit else "",
+      Claim = if ("claim_id" %in% names(flagged)) flagged$claim_id else "",
+      Statistic = if ("statistic" %in% names(flagged)) flagged$statistic else "",
+      Published = if ("published" %in% names(flagged)) flagged$published else NA,
+      Displayed = if ("replicated" %in% names(flagged)) flagged$replicated else NA,
+      `Printed digits` = if ("printed_match" %in% names(flagged)) {
+        vapply(flagged$printed_match, tri_label, character(1))
+      } else {
+        rep("NA", nrow(flagged))
+      },
+      `Within tolerance` = if ("within_tolerance" %in% names(flagged)) {
+        vapply(flagged$within_tolerance, tri_label, character(1))
+      } else {
+        rep("NA", nrow(flagged))
+      },
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+    cat(report_kable(show), "\n", sep = "")
+  }
+}
+```
+
 ```{=html}
 <script>
 (function () {

@@ -126,7 +126,7 @@ A stale HTML date versus `last_checked_at` in `audit_jobs.csv` means the recompi
 
 | Goal | Call |
 |------|------|
-| Light refresh (index + Shiny cache + seed + summary) | `refresh_registry(...)` |
+| Light refresh (index + Shiny cache + seed + bake ticks + summary + audit HTML) | `refresh_registry(...)` |
 | Live replications (full or subset) | `refresh_registry(audit = TRUE)` / `audit = <dois>`, or `audit_everything(...)` / Quarto |
 | Read-only portfolio health | `audit_report(...)` |
 
