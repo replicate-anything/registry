@@ -1,0 +1,29 @@
+# Lightweight registry stub for a folder-backed study.
+# Generated from study replication.yml by sync_study_to_registry().
+# Registry folder: 10.1111_j.1540-5907.2008.00322.x
+
+paper:
+  doi: https://doi.org/10.1111/j.1540-5907.2008.00322.x
+  title: Who Fights? The Determinants of Participation in Civil War
+  journal: American Journal of Political Science
+  year: 2008
+  author: Humphreys, Macartan and Weinstein, Jeremy M.
+  abstract: |
+    Individual-level analysis of participation in the RUF and CDF during Sierra Leone's civil war. R translation of the authors' posted Stata replication materials for Tables 1-3, Figure 1, and the appendix summary statistics.
+  article_url: https://onlinelibrary.wiley.com/doi/10.1111/j.1540-5907.2008.00322.x
+  source_repository:
+  - https://macartan.github.io/code/2009_AJPS.zip
+  - https://macartan.github.io/projects/sierra-leone-excombatants/
+  materials: folder
+  study_repo: replicate-anything/rep-10.1111-j.1540-5907.2008.00322.x
+  study_ref: main
+  study_folder: rep-10.1111-j.1540-5907.2008.00322.x
+repo: replicate-anything/rep-10.1111-j.1540-5907.2008.00322.x
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+collections:
+- M
+languages:
+- r
+

@@ -1,0 +1,123 @@
+{
+  "schema": "study_exhibit_toc",
+  "schema_version": 2,
+  "generated_at": "2026-12-31T13:49:56Z",
+  "doi": "10.1111/j.1540-5907.2008.00322.x",
+  "folder": "10.1111_j.1540-5907.2008.00322.x",
+  "sidebar": {
+    "Tables": "Tables",
+    "Figures": "Figures",
+    "Appendix": "Appendix",
+    "Steps": "Steps"
+  },
+  "steps": [
+    {
+      "id": "analysis_data",
+      "type": "transform",
+      "label": "Analysis dataset",
+      "description": "Read RECRUIT_SIMPLE.dta and store numeric analysis columns",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/analysis_data.rds"
+      ],
+      "code": "code/analysis_data.R"
+    },
+    {
+      "id": "tab_1",
+      "type": "table",
+      "label": "Table 1",
+      "description": "Self-reported reasons for joining the RUF and CDF",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_1.html"
+      ],
+      "code": "code/tab_1.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 2.07,
+      "timed_out": false,
+      "runtime_label": "2.1s"
+    },
+    {
+      "id": "tab_2",
+      "type": "table",
+      "label": "Table 2",
+      "description": "Determinants of RUF and CDF participation",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_2.html"
+      ],
+      "code": "code/tab_2.R",
+      "build_ok": false,
+      "verified": false,
+      "runtime_seconds": 138.84,
+      "timed_out": false,
+      "runtime_label": "139s"
+    },
+    {
+      "id": "tab_3",
+      "type": "table",
+      "label": "Table 3",
+      "description": "Grievance and selective-incentive interactions",
+      "family": "Tables",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_3.html"
+      ],
+      "code": "code/tab_3.R",
+      "build_ok": false,
+      "verified": false,
+      "runtime_seconds": 552.03,
+      "timed_out": false,
+      "runtime_label": "552s"
+    },
+    {
+      "id": "fig_1",
+      "type": "figure",
+      "label": "Figure 1",
+      "description": "Simulated first differences for RUF abduction and volunteering",
+      "family": "Figures",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/fig_1.png"
+      ],
+      "code": "code/fig_1.R",
+      "build_ok": true,
+      "verified": true,
+      "runtime_seconds": 215.5,
+      "timed_out": false,
+      "runtime_label": "216s"
+    },
+    {
+      "id": "tab_a1",
+      "type": "table",
+      "label": "Appendix",
+      "description": "Weighted summary statistics for the analysis variables",
+      "family": "Appendix",
+      "engine": "r",
+      "shiny_run": true,
+      "incomplete": false,
+      "outputs": [
+        "outputs/tab_a1.html"
+      ],
+      "code": "code/tab_a1.R",
+      "build_ok": false,
+      "verified": false,
+      "runtime_seconds": 0.13,
+      "timed_out": false,
+      "runtime_label": "0.1s"
+    }
+  ]
+}
