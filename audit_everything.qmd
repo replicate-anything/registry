@@ -46,6 +46,11 @@ has_coef_reader <- requireNamespace("replicateEverything", quietly = TRUE) &&
     "read_registry_coef_audits",
     envir = asNamespace("replicateEverything"),
     inherits = FALSE
+  ) &&
+  exists(
+    "list_registry_mismatch_memos",
+    envir = asNamespace("replicateEverything"),
+    inherits = FALSE
   )
 if (!has_coef_reader) {
   monorepo <- Sys.getenv("REPLICATE_MONOREPO", unset = "")
@@ -918,6 +923,35 @@ if (!exists("results") || !is.data.frame(results) || nrow(results) == 0) {
 }
 ```
 
+## Deviation memos
+
+Study repos may keep `notes/mismatches.md` with explained and unexplained deviations, each split into major and minor deviations. The notes below are copies of those memos.
+
+```{r deviation-memos}
+#| echo: false
+#| results: asis
+memos <- tryCatch(
+  replicateEverything:::list_registry_mismatch_memos(registry_root),
+  error = function(e) NULL
+)
+if (is.null(memos) || !is.data.frame(memos) || nrow(memos) == 0) {
+  cat("_No study deviation memos are saved yet._\n")
+} else {
+  for (i in seq_len(nrow(memos))) {
+    cat(sprintf(
+      "<h3 id=\"deviation-memo-%s\">%s</h3>\n",
+      gsub("[^A-Za-z0-9_-]", "-", memos$folder[[i]]),
+      html_escape(memos$title[[i]])
+    ))
+    cat(sprintf(
+      "<p><a href=\"%s\">Open memo</a></p>\n",
+      html_escape(memos$href[[i]])
+    ))
+    cat(replicateEverything:::mismatch_memo_to_html(memos$text[[i]]), "\n", sep = "")
+  }
+}
+```
+
 ## Coefficient checks
 
 The table lists audited numbers that differ from the printed paper after rounding, or that move past the recorded tolerance. Default pass remains printed digits or recorded slack. A printed-digit mismatch can still pass when the recorded slack covers the gap; a gap inside printed rounding can still fail if it exceeds that slack.
@@ -968,23 +1002,43 @@ if (is.null(coef_audits) || !is.data.frame(coef_audits) || nrow(coef_audits) == 
   if (nrow(flagged) == 0) {
     cat("<p>Every saved claim matches the printed digits and the recorded tolerance.</p>\n")
   } else {
-    titles <- if (!is.null(jobs) && is.data.frame(jobs) && nrow(jobs) &&
-                  all(c("folder", "title") %in% names(jobs))) {
-      stats::setNames(as.character(jobs$title), as.character(jobs$folder))
-    } else {
-      character(0)
+    titles <- character(0)
+    if (!is.null(jobs) && is.data.frame(jobs) && nrow(jobs) && "title" %in% names(jobs)) {
+      if ("folder" %in% names(jobs) && any(nzchar(as.character(jobs$folder)))) {
+        titles <- stats::setNames(as.character(jobs$title), as.character(jobs$folder))
+      }
+      if ("doi" %in% names(jobs)) {
+        doi_titles <- stats::setNames(as.character(jobs$title), as.character(jobs$doi))
+        titles <- c(titles, doi_titles)
+      }
     }
-    study <- if ("folder" %in% names(flagged) && length(titles)) {
-      unname(titles[as.character(flagged$folder)])
-    } else {
-      rep("", nrow(flagged))
+    study <- rep("", nrow(flagged))
+    if ("folder" %in% names(flagged) && length(titles)) {
+      study <- unname(titles[as.character(flagged$folder)])
+    }
+    if ("doi" %in% names(flagged) && length(titles)) {
+      missing_title <- is.na(study) | !nzchar(study)
+      study[missing_title] <- unname(titles[as.character(flagged$doi[missing_title])])
     }
     study[is.na(study) | !nzchar(study)] <- as.character(flagged$folder[is.na(study) | !nzchar(study)])
+    memo_folders <- tryCatch(
+      replicateEverything:::list_registry_mismatch_memos(registry_root)$folder,
+      error = function(e) character(0)
+    )
+    study_html <- html_escape(study)
+    if ("folder" %in% names(flagged) && length(memo_folders)) {
+      has_memo <- as.character(flagged$folder) %in% memo_folders
+      study_html[has_memo] <- sprintf(
+        "<a href=\"#deviation-memo-%s\">%s</a>",
+        gsub("[^A-Za-z0-9_-]", "-", as.character(flagged$folder[has_memo])),
+        html_escape(study[has_memo])
+      )
+    }
     show <- data.frame(
-      Study = study,
-      Exhibit = if ("exhibit" %in% names(flagged)) flagged$exhibit else "",
-      Claim = if ("claim_id" %in% names(flagged)) flagged$claim_id else "",
-      Statistic = if ("statistic" %in% names(flagged)) flagged$statistic else "",
+      Study = study_html,
+      Exhibit = html_escape(if ("exhibit" %in% names(flagged)) flagged$exhibit else ""),
+      Claim = html_escape(if ("claim_id" %in% names(flagged)) flagged$claim_id else ""),
+      Statistic = html_escape(if ("statistic" %in% names(flagged)) flagged$statistic else ""),
       Published = if ("published" %in% names(flagged)) flagged$published else NA,
       Displayed = if ("replicated" %in% names(flagged)) flagged$replicated else NA,
       `Printed digits` = if ("printed_match" %in% names(flagged)) {
@@ -1000,7 +1054,13 @@ if (is.null(coef_audits) || !is.data.frame(coef_audits) || nrow(coef_audits) == 
       check.names = FALSE,
       stringsAsFactors = FALSE
     )
-    cat(report_kable(show), "\n", sep = "")
+    cat(as.character(knitr::kable(
+      show,
+      format = "html",
+      escape = FALSE,
+      row.names = FALSE,
+      table.attr = 'class="caption-top table table-sm table-striped small"'
+    )), "\n", sep = "")
   }
 }
 ```

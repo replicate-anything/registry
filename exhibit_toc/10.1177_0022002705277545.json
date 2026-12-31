@@ -1,7 +1,7 @@
 {
   "schema": "study_exhibit_toc",
   "schema_version": 2,
-  "generated_at": "2026-12-30T23:18:48Z",
+  "generated_at": "2026-12-31T11:23:37Z",
   "doi": "10.1177/0022002705277545",
   "folder": "10.1177_0022002705277545",
   "sidebar": {
@@ -13,7 +13,7 @@
       "id": "analysis_data",
       "type": "transform",
       "label": "Analysis dataset",
-      "description": "Read MH8JCR05.dta and recode pooled conflict termination",
+      "description": "Read MH8JCR05.dta, recode pooled conflict termination, and construct Anocracy",
       "engine": "r",
       "shiny_run": true,
       "incomplete": false,
