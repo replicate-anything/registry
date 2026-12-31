@@ -1,0 +1,6 @@
+"doi","folder","exhibit","claim_id","term","statistic","published","corrected","replicated","abs_diff","pass","known","status","note","html_row","html_col","html_part","digits","tolerance","printed_match","within_tolerance","model","variable","sample","column","treat","outcome","method","html_outcome","html_method"
+"rep-template","rep-template","tab_1","t1_intercept_coef","(Intercept)","coef",0.25,,0.25,0,TRUE,FALSE,"match","","(intercept)","estimate","coef",2,1e-05,TRUE,TRUE,"","","","","","","","",""
+"rep-template","rep-template","tab_1","t1_intercept_se","(Intercept)","se",0.25,,,,FALSE,FALSE,"","","","","se",2,1e-05,,,"","","","","","","","",""
+"rep-template","rep-template","tab_1","t1_nobs","X","nobs",8,,,,FALSE,FALSE,"","","","","nobs",0,0,,,"","","","","","","","",""
+"rep-template","rep-template","tab_1","t1_x_coef","X","coef",0.5,,0.5,0,TRUE,FALSE,"match","","x","estimate","coef",2,1e-05,TRUE,TRUE,"","","","","","","","",""
+"rep-template","rep-template","tab_1","t1_x_se","X","se",0.3535534,,,,FALSE,FALSE,"","","","","se",7,1e-05,,,"","","","","","","","",""

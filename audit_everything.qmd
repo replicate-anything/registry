@@ -41,7 +41,13 @@ if (!file.exists(file.path(registry_root, "index.csv"))) {
   )
 }
 
-if (!requireNamespace("replicateEverything", quietly = TRUE)) {
+has_coef_reader <- requireNamespace("replicateEverything", quietly = TRUE) &&
+  exists(
+    "read_registry_coef_audits",
+    envir = asNamespace("replicateEverything"),
+    inherits = FALSE
+  )
+if (!has_coef_reader) {
   monorepo <- Sys.getenv("REPLICATE_MONOREPO", unset = "")
   if (!nzchar(monorepo)) {
     parent <- normalizePath(file.path(registry_root, ".."), winslash = "/", mustWork = FALSE)
@@ -51,6 +57,9 @@ if (!requireNamespace("replicateEverything", quietly = TRUE)) {
   }
   pkg_path <- if (nzchar(monorepo)) file.path(monorepo, "replicateEverything") else ""
   if (nzchar(pkg_path) && file.exists(file.path(pkg_path, "DESCRIPTION")) &&
+      requireNamespace("pkgload", quietly = TRUE)) {
+    pkgload::load_all(pkg_path, quiet = TRUE)
+  } else if (nzchar(pkg_path) && file.exists(file.path(pkg_path, "DESCRIPTION")) &&
       requireNamespace("devtools", quietly = TRUE)) {
     devtools::load_all(pkg_path, quiet = TRUE)
   }
@@ -64,7 +73,9 @@ if (!requireNamespace("replicateEverything", quietly = TRUE)) {
   )
 }
 
-library(replicateEverything)
+if (!"package:replicateEverything" %in% search()) {
+  library(replicateEverything)
+}
 options(replicateEverything.registry_root = registry_root)
 
 `%||%` <- function(a, b) {

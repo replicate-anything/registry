@@ -1,0 +1,17 @@
+{
+  "schema": "audit_coef",
+  "doi": "10.1017/s0003055403000534",
+  "folder": "10.1017_s0003055403000534",
+  "generated_at": "2026-12-30T23:17:34Z",
+  "truncated": false,
+  "n_written": 15,
+  "max_rows": 400,
+  "max_bytes": 65536,
+  "csv_bytes": 3348,
+  "n_claims": 15,
+  "n_match": 15,
+  "n_fail": 0,
+  "n_known": 0,
+  "n_printed_fail": 0,
+  "n_past_tolerance": 0
+}

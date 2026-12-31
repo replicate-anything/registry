@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:33:52Z",
+  "generated_at": "2026-12-30T23:16:59Z",
   "schema_version": 3,
   "n": 20,
   "studies": [
@@ -550,12 +550,12 @@
         "missing_engine": false
       },
       "audit": {
-        "audited": false,
-        "passed": null,
+        "audited": true,
+        "passed": true,
         "ground_truth": null,
-        "seconds": "NA",
+        "seconds": 0.62,
         "timed_out": false,
-        "runtime_label": ""
+        "runtime_label": "0.6s"
       },
       "related_upstream": [],
       "related_downstream": [],
