@@ -1,7 +1,7 @@
 {
   "schema": "study_exhibit_toc",
   "schema_version": 2,
-  "generated_at": "2026-12-31T13:49:56Z",
+  "generated_at": "2026-12-31T18:13:57Z",
   "doi": "10.1111/j.1540-5907.2008.00322.x",
   "folder": "10.1111_j.1540-5907.2008.00322.x",
   "sidebar": {
@@ -56,7 +56,7 @@
         "outputs/tab_2.html"
       ],
       "code": "code/tab_2.R",
-      "build_ok": false,
+      "build_ok": true,
       "verified": false,
       "runtime_seconds": 138.84,
       "timed_out": false,
@@ -75,7 +75,7 @@
         "outputs/tab_3.html"
       ],
       "code": "code/tab_3.R",
-      "build_ok": false,
+      "build_ok": true,
       "verified": false,
       "runtime_seconds": 552.03,
       "timed_out": false,
@@ -113,7 +113,7 @@
         "outputs/tab_a1.html"
       ],
       "code": "code/tab_a1.R",
-      "build_ok": false,
+      "build_ok": true,
       "verified": false,
       "runtime_seconds": 0.13,
       "timed_out": false,

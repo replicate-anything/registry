@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:32:52Z",
+  "generated_at": "2026-12-31T17:54:25Z",
   "schema_version": 3,
   "n": 21,
   "studies": [
@@ -656,7 +656,7 @@
       "audit": {
         "audited": true,
         "passed": true,
-        "ground_truth": true,
+        "ground_truth": false,
         "seconds": 2.23,
         "timed_out": false,
         "runtime_label": "2.2s"
@@ -705,11 +705,11 @@
       },
       "audit": {
         "audited": true,
-        "passed": true,
+        "passed": false,
         "ground_truth": false,
-        "seconds": 570.99,
+        "seconds": 552.03,
         "timed_out": false,
-        "runtime_label": "571s"
+        "runtime_label": "552s"
       },
       "related_upstream": [],
       "related_downstream": [],

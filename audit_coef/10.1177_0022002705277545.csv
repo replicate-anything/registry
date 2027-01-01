@@ -12,6 +12,7 @@
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_PC_RESERVES_mean","L_PC_RESERVES","mean",0.88,,0.77,0.11,FALSE,FALSE,"fail","","oil reserves/per capita","mean","mean",2,0.015,FALSE,FALSE,"","L_PC_RESERVES","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_PRODUCTION_max","L_PRODUCTION","max",12.28,,10.09,2.19,FALSE,FALSE,"fail","","oil production","max","max",2,0.02,FALSE,FALSE,"","L_PRODUCTION","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_PRODUCTION_mean","L_PRODUCTION","mean",0.29,,0.32,0.03,FALSE,FALSE,"fail","","oil production","mean","mean",2,0.015,FALSE,FALSE,"","L_PRODUCTION","","","","","","",""
+"10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_PRODUCTION_min","L_PRODUCTION","min",0,,-0.02,0.02,FALSE,FALSE,"fail","","oil production","min","min",0,0.02,FALSE,FALSE,"","L_PRODUCTION","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_RESERVES_max","L_RESERVES","max",263.5,,261.5,2,FALSE,FALSE,"fail","","oil reserves","max","max",2,0.02,FALSE,FALSE,"","L_RESERVES","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_RESERVES_mean","L_RESERVES","mean",3.45,,3.76,0.31,FALSE,FALSE,"fail","","oil reserves","mean","mean",2,0.015,FALSE,FALSE,"","L_RESERVES","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_wdiagdp_mean","L_wdiagdp","mean",22.3,,23.38,1.08,FALSE,FALSE,"fail","","agricultural production as a share of gdp","mean","mean",2,0.015,FALSE,FALSE,"","L_wdiagdp","","","","","","",""
@@ -273,4 +274,3 @@
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_instab_max","instab","max",1,,1,0,TRUE,FALSE,"match","","instability","max","max",0,0.02,TRUE,TRUE,"","instab","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_instab_mean","instab","mean",0.15,,0.15,0,TRUE,FALSE,"match","","instability","mean","mean",2,0.015,TRUE,TRUE,"","instab","","","","","","",""
 "10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_instab_min","instab","min",0,,0,0,TRUE,FALSE,"match","","instability","min","min",0,0.02,TRUE,TRUE,"","instab","","","","","","",""
-"10.1177/0022002705277545","10.1177_0022002705277545","tab_5","t5_L_DIAMONDS_max","L_DIAMONDS","max",43.8,,43.8,0,TRUE,FALSE,"match","","diamonds production","max","max",2,0.02,TRUE,TRUE,"","L_DIAMONDS","","","","","","",""
